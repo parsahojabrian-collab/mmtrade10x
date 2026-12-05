@@ -90,3 +90,6 @@ __pycache__/
 .DS_Store
 nowSeconds
 =
+
+# MMTrade isolated maintenance job data
+.mmtrade-maintenance/

@@ -1,0 +1,66 @@
+/* MMTrade10X — Pro Max Suite R3 / Mini App. Non-destructive, scene-safe. */
+:root{
+ --mm-suite-void:#061a1c;--mm-suite-surface:#112b31;--mm-suite-elev:#173a3b;
+ --mm-suite-ink:#effbf7;--mm-suite-muted:#b7d0cf;--mm-suite-border:#36645e;
+ --mm-suite-emerald:#49e5b4;--mm-suite-blue:#79c6fa;--mm-suite-gold:#e1c185;
+ --mm-suite-focus:#94ffe0;--mm-suite-radius:18px;color-scheme:dark;
+}
+html{max-width:100%;-webkit-text-size-adjust:100%}
+html,body{min-width:0;overflow-x:clip}
+body{font-family:var(--mm-font-ui,'DoranFaNum','Vazirmatn',Tahoma,Arial,sans-serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body :is(button,[role=button],a,input,select,textarea){touch-action:manipulation}
+body :is(button,[role=button],a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--mm-suite-focus)!important;outline-offset:3px;scroll-margin:16px}
+body button:disabled{opacity:.58;cursor:not-allowed}
+body :is(input:not([type=checkbox]):not([type=radio]),textarea,select){max-width:100%;min-width:0}
+body :is(h1,h2,h3,h4,p,span,label){overflow-wrap:break-word}
+body :is(img,video,canvas){max-width:100%}
+body :is(.card,.glass-card,.step-card,.home-feature-card,.home-progress,.home-stages,.progress-panel,.academy-modal-panel,.sheet){min-width:0;backface-visibility:hidden}
+/* Main home / profile journey: avoid changing the hero illustration and P74 engine. */
+body .home-progress.card,body .home-stages.card,body .home-feature-card,body .home-support-card{border:1px solid rgba(111,220,188,.32);box-shadow:0 16px 38px rgba(0,0,0,.21);border-radius:20px}
+body .home-progress-track,body .progress-track{overflow:hidden;border-radius:100px}
+body .home-progress-number,body .progress-percent{font-variant-numeric:tabular-nums}
+body .home-feature-card,body .home-support-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+body .home-feature-card:hover,body .home-support-card:hover{transform:translateY(-2px);border-color:rgba(98,240,193,.75);box-shadow:0 20px 44px #0005}
+body .home-section-head,body .home-user-meta{min-width:0}
+body .home-primary-btn,body .next-action,body .home-support-card{min-height:48px}
+/* Academy: title hierarchy, accessible lessons, modal/focus targets. */
+body.academy-page .academy-shell{max-width:1120px;margin-inline:auto;min-width:0}
+body.academy-page .academy-heading{line-height:1.35;text-wrap:balance}
+body.academy-page .academy-stages{min-width:0}
+body.academy-page .academy-modal-panel{border:1px solid #5a8c79;border-radius:21px;box-shadow:0 24px 70px #000a}
+body.academy-page .academy-modal-close{min-width:44px;min-height:44px}
+body.academy-page .academy-cta{min-height:52px}
+/* ePlanet: preserve original state colors, data and checkpoint semantics. */
+body .progress-panel,body .step-card,body .step-dialog{border-radius:18px;border-color:#41655f}
+body .step-card{transition:border-color .15s,transform .15s}
+body .step-card:hover{border-color:#71ceab}
+body .step-card .step-action,body .dialog-primary,body #submitVerification{min-height:46px;border-radius:11px}
+body .steps,body .timeline{min-width:0}
+body .step-content,body .step-meta{overflow-wrap:anywhere}
+body .account-field :is(input,textarea){min-height:46px;font-size:16px}
+/* Support: action cards, accessible sheet and quick action chips. */
+body .main-actions .new-ticket,body .action-grid .glass-card{border-radius:19px;box-shadow:0 15px 35px #0003;min-width:0}
+body .main-actions button,body .action-grid button,body .chips button{min-height:44px}
+body .sheet{border:1px solid #49786f;border-radius:22px 22px 0 0;box-shadow:0 -16px 56px #0008}
+body #sheetBody{overflow-wrap:anywhere}
+/* Custom rendered content / copytrade course / stages. */
+body .r10-hero{border-bottom:1px solid #326157}
+body #r10-content{max-width:1100px;margin-inline:auto;min-width:0;overflow-wrap:anywhere}
+body .wrap .glass,body .wrap .row{max-width:100%;min-width:0}
+body .wrap .list{min-width:0}
+body .wrap .row{scroll-margin-block:15px}
+body .stage .hero,body .stage .tip{border-radius:18px}
+/* Profile: guard fixed-width cards and preserve avatar geometry. */
+body #p77-app,body #profile-view,body #profile-data{max-width:100%;min-width:0}
+body .profile-card,body .profile-panel{border-radius:20px}
+/* Bottom navigation: respect owners' rules and safe areas; no repaint of icons. */
+body :is(.tenx-bottom-nav,.mf-bottom-nav,.p74-nav,.p77-nav){padding-bottom:max(8px,env(safe-area-inset-bottom,0px));}
+/* No overrides on canvas editing/dragging/3D scene coordinates. */
+@media(max-width:600px){
+ body :is(.home-grid,.academy-stages,.action-grid){max-width:100%}
+ body :is(.home-section,.home-progress,.home-stages,.academy-shell,.app-shell){min-width:0}
+ body :is(input,textarea,select){font-size:16px}
+ body .academy-modal-panel,body .sheet{max-width:calc(100vw - 18px)}
+ body .home-feature-card{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){body .home-feature-card,body .home-support-card,body .step-card{transition:none}body .home-feature-card:hover,body .home-support-card:hover{transform:none}}

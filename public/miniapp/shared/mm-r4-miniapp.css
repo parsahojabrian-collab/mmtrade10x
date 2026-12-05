@@ -1,0 +1,75 @@
+/* MMTrade 10X / R4. Dedicated screen design for user journeys.
+   This does not move/alter P74 canvas objects, page-gate logic or bottom-nav coordinates. */
+:root{--mm4-void:#05131e;--mm4-deep:#071b29;--mm4-surface:#0e2c3c;--mm4-raised:#14384a;--mm4-line:#346779;--mm4-text:#f2fffc;--mm4-muted:#a8c7cf;--mm4-mint:#51eec2;--mm4-blue:#80c7ff;--mm4-gold:#e6c28a;--mm4-radius:22px;--mm4-focus:#95ffde}
+/* Restricted to known DOM routes. Do not blanket-retheme all 3D or visual-studio pages. */
+body:has(#support-page),body:has(#pageTitle):has(.step-card),body.academy-page,body:has(#course-index),body:has(#profile-view),body:has(#p77-app){color-scheme:dark}
+/* ePlanet: meaningful progress-first layout, with responsive two-column journey stages. */
+body:has(#pageTitle):has(.step-card){background:radial-gradient(circle at 74% 0,#0a493a 0,transparent 35%),linear-gradient(170deg,#04111b,#0b2730 64%,#071521)!important;color:var(--mm4-text)!important}
+body:has(#pageTitle):has(.step-card) .app-shell{max-width:1160px!important;margin-inline:auto!important;padding-inline:clamp(15px,3vw,35px)!important}
+body:has(#pageTitle):has(.step-card) .topbar{background:#091e2b!important;border:1px solid #285165!important;border-radius:17px!important;padding:12px 19px!important;margin:12px 0 18px!important;min-height:69px!important}
+body:has(#pageTitle):has(.step-card) .hero{border:1px solid #397464!important;border-radius:25px!important;box-shadow:0 20px 70px #0008!important;background:radial-gradient(circle at 25% 60%,#1a655858,transparent 40%),linear-gradient(125deg,#112c3b,#071929)!important;padding:clamp(18px,4vw,39px)!important;overflow:hidden!important}
+body:has(#pageTitle):has(.step-card) .hero-copy h1{font-size:clamp(26px,4.1vw,43px)!important;line-height:1.45!important;letter-spacing:-.7px}
+body:has(#pageTitle):has(.step-card) .progress-panel{background:#102c3b!important;border:1px solid #397764!important;border-radius:21px!important;box-shadow:0 16px 45px #0004!important;padding:clamp(17px,2.8vw,28px)!important;margin:20px 0!important}
+body:has(#pageTitle):has(.step-card) .progress-track{height:10px!important;background:#061b2b!important;box-shadow:inset 0 2px 9px #0007!important;border-radius:99px!important}
+body:has(#pageTitle):has(.step-card) #progressFill{background:linear-gradient(90deg,#31bc9d,#a3fddd)!important;box-shadow:0 0 22px #3ef3b666!important}
+body:has(#pageTitle):has(.step-card) .steps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important;margin:18px 0 28px!important}
+body:has(#pageTitle):has(.step-card) .timeline{display:none!important}
+body:has(#pageTitle):has(.step-card) .step-card{position:relative!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:1fr auto!important;align-items:center!important;gap:13px!important;min-width:0!important;min-height:180px!important;border:1px solid #31586c!important;border-radius:22px!important;padding:22px!important;background:linear-gradient(145deg,#112d3e,#091b2b)!important;box-shadow:0 18px 48px #0005!important;transform:none!important;overflow:hidden!important}
+body:has(#pageTitle):has(.step-card) .step-card::before{content:"";position:absolute;right:0;top:20px;bottom:20px;width:3px;border-radius:6px;background:linear-gradient(#5bf6c8,#399ac6);opacity:.78}
+body:has(#pageTitle):has(.step-card) .step-icon{width:62px!important;height:62px!important;min-width:62px!important;border:1px solid #468d77!important;border-radius:15px!important;box-shadow:0 0 25px #3deabb13!important;grid-column:1;grid-row:1}
+body:has(#pageTitle):has(.step-card) .step-content{min-width:0!important;grid-column:2;grid-row:1}
+body:has(#pageTitle):has(.step-card) .step-content h3{font-size:clamp(16px,2vw,20px)!important;color:#f3fff9!important;line-height:1.5!important}
+body:has(#pageTitle):has(.step-card) .step-content p{color:#b0cbd7!important;font-size:13px!important}
+body:has(#pageTitle):has(.step-card) .step-action{grid-column:1/-1!important;grid-row:2!important;width:100%!important;min-height:46px!important;justify-content:center!important;border:1px solid #4cb999!important;border-radius:12px!important;background:linear-gradient(120deg,#228b73,#40cbac)!important;color:#effff9!important;font-size:14px!important;font-weight:800!important;box-shadow:none!important}
+body:has(#pageTitle):has(.step-card) .step-action:disabled{opacity:.6!important}
+body:has(#pageTitle):has(.step-card) .completion{border-radius:21px!important;border:1px solid #427569!important;background:#0d2e34!important}
+/* Support: main ticket CTA becomes the high-priority action, secondary actions form a cohesive grid. */
+body:has(#support-page){background:linear-gradient(165deg,#051520,#0a2d35 70%,#061622)!important;color:var(--mm4-text)!important}
+body:has(#support-page) .page{max-width:1060px!important;margin-inline:auto!important;padding-inline:clamp(14px,3vw,30px)!important}
+body:has(#support-page) .hero{border-radius:26px!important;min-height:245px!important;border:1px solid #367e72!important;background:radial-gradient(circle at 22% 70%,#26696788,transparent 36%),linear-gradient(115deg,#112f42,#071c2a)!important;box-shadow:0 17px 58px #0007!important;margin-top:14px!important}
+body:has(#support-page) .hero h1{font-size:clamp(28px,4.1vw,40px)!important;line-height:1.4!important}
+body:has(#support-page) .main-actions{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:15px!important;align-items:stretch!important;margin:22px 0!important}
+body:has(#support-page) .main-actions .new-ticket{border:1px solid #5ae6b3!important;min-height:190px!important;border-radius:22px!important;background:linear-gradient(130deg,#16725f,#0b4557)!important;box-shadow:0 15px 44px #0006!important;display:flex!important;align-items:center!important;padding:25px!important;gap:18px!important}
+body:has(#support-page) .main-actions .action-grid{display:grid!important;grid-template-columns:1fr!important;gap:15px!important}
+body:has(#support-page) .action-grid .glass-card{display:flex!important;align-items:center!important;gap:12px!important;justify-content:flex-start!important;padding:20px!important;border:1px solid #34687a!important;border-radius:18px!important;background:linear-gradient(135deg,#15384b,#0c2131)!important;box-shadow:0 13px 35px #0004!important;min-width:0!important}
+body:has(#support-page) .quick-help{background:linear-gradient(145deg,#122e3b,#0b2430)!important;border:1px solid #387c71!important;border-radius:20px!important;padding:clamp(18px,3vw,28px)!important;box-shadow:0 17px 50px #0004!important}
+body:has(#support-page) .quick-help .chips{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+body:has(#support-page) .quick-help .chips button{border-radius:12px!important;min-height:45px!important;border:1px solid #467c82!important;background:#113b48!important;color:#d8fffa!important;padding:9px 15px!important}
+body:has(#support-page) .sheet{background:#091d2c!important;border:1px solid #43897d!important;border-radius:25px 25px 0 0!important;box-shadow:0 -22px 65px #0009!important}
+/* Academy index: readable steps and right-sized lesson cards. */
+body.academy-page{background:linear-gradient(155deg,#04131e,#0b302f 70%,#061821)!important}
+body.academy-page .academy-shell{max-width:1200px!important;padding-inline:clamp(16px,2.8vw,33px)!important}
+body.academy-page .academy-header{background:linear-gradient(140deg,#153a43,#0b1a29)!important;border-radius:25px!important;border:1px solid #4b9377!important;box-shadow:0 23px 70px #0007!important;margin-top:14px!important;padding:clamp(18px,3vw,34px)!important}
+body.academy-page .academy-stages-wrap{border:1px solid #315f64!important;border-radius:22px!important;background:#0c2732!important;padding:clamp(14px,2.3vw,26px)!important;box-shadow:0 16px 45px #0004!important}
+body.academy-page .academy-stages{gap:14px!important;min-width:0!important}
+body.academy-page .academy-modal-panel{background:#092431!important;border:1px solid #5d9e8a!important;border-radius:24px!important;box-shadow:0 25px 85px #000a!important}
+body.academy-page .academy-cta{border-radius:14px!important;min-height:53px!important}
+/* Seven copytrade lessons: grid that remains a list on small screens. */
+body:has(#course-index) {background:radial-gradient(circle at 85% -10%,#12554988,transparent 34%),#061522!important}
+body:has(#course-index) #course-index{max-width:1050px!important;margin-inline:auto!important;padding:clamp(14px,2.8vw,28px)!important}
+body:has(#course-index) #course-index .hd{border-radius:23px!important;border:1px solid #4a917f!important;background:linear-gradient(145deg,#122f43,#091e2d)!important;overflow:hidden!important}
+body:has(#course-index) #course-index .list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;align-items:stretch!important}
+body:has(#course-index) #course-index .list .row{display:flex!important;min-width:0!important;min-height:117px!important;border-radius:18px!important;background:linear-gradient(140deg,#15384a,#0b2534)!important;border:1px solid #326e75!important;padding:16px!important;box-shadow:0 14px 40px #0005!important}
+body:has(#course-index) #course-index .list .row .t{color:#f4fffd!important;line-height:1.6!important}
+body:has(#course-index) #course-index .list .row .ic{max-width:62px!important;max-height:70px!important;object-fit:contain!important}
+/* Profile/info journey — do not override P74 home canvas/absolute object positioning. */
+body:has(#profile-view) #profile-view:not(.hide) .card,body:has(#p77-app) .profile-card{background:linear-gradient(145deg,#132f41,#0a2032)!important;border:1px solid #3b7d79!important;border-radius:21px!important;box-shadow:0 18px 45px #0005!important}
+body:has(#profile-view) #profile-view:not(.hide) .row{gap:14px!important}
+/* Shared readability and interaction rules, screen-scoped only. */
+body:has(#support-page,#pageTitle,#course-index) :is(button,a,[role=button]):focus-visible,body.academy-page :is(button,a,[role=button]):focus-visible{outline:3px solid #a1ffdf!important;outline-offset:3px!important}
+body:has(#support-page,#pageTitle,#course-index) :is(button,a,[role=button]){touch-action:manipulation}
+@media(max-width:720px){
+ body:has(#pageTitle):has(.step-card) .steps{grid-template-columns:1fr!important;gap:13px!important}
+ body:has(#pageTitle):has(.step-card) .step-card{min-height:145px!important;padding:16px!important}
+ body:has(#pageTitle):has(.step-card) .step-icon{width:52px!important;height:52px!important;min-width:52px!important}
+ body:has(#support-page) .main-actions{grid-template-columns:1fr!important}
+ body:has(#support-page) .main-actions .new-ticket{min-height:130px!important;padding:17px!important}
+ body:has(#support-page) .main-actions .action-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body:has(#support-page) .action-grid .glass-card{flex-direction:column!important;text-align:center!important;padding:15px 10px!important}
+ body:has(#course-index) #course-index .list{grid-template-columns:1fr!important}
+ body.academy-page .academy-header{padding:16px!important;border-radius:17px!important}
+}
+@media(max-width:390px){body:has(#support-page) .main-actions .action-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){body:has(#support-page,#pageTitle,#course-index) *,body.academy-page *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Preserve native hidden/visibility contracts from each module. */
+body:has(#pageTitle):has(.step-card) .step-card[hidden],body:has(#pageTitle):has(.step-card) .step-card.hide,body:has(#support-page) .main-actions[hidden],body:has(#course-index) #course-index[hidden]{display:none!important}

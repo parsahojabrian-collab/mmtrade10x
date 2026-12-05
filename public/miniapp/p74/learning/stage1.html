@@ -1,33 +1,42 @@
-<!doctype html><html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061b13">
-<title>MMTrade10X | مرحله ۱ ـ آشنایی با بازارها</title>
-<link rel="stylesheet" href="./stage.css?v=STAGE1_V1"><link rel="stylesheet" href="./reference-r3.css?v=R3"><link rel="stylesheet" href="./reference-r4.css?v=R4"><script src="/miniapp/p74/studio/page-gate.js?v=R10" data-mm-page-r10="1"></script>
-
-<!-- MATIN_FUTURE_NAVIGATION_R1_CSS -->
-<link rel="stylesheet" href="/miniapp/p74/mf-navigation.css?v=MF_NAV_R1">
-
-<!-- MMU_BOTTOM_NAV_R4_BEGIN -->
-<link rel="stylesheet" href="/miniapp/shared/mm-bottom-nav.css?v=MMU_R6_SUPERADMIN_STUDIO">
-<script defer src="/miniapp/shared/mm-bottom-nav.js?v=MMU_R6_SUPERADMIN_STUDIO"></script>
-<!-- MMU_BOTTOM_NAV_R4_END -->
-</head><body>
-<main class="stage" id="app">
-<header><span class="stage-pill">مرحله ۱ از ۳</span><div class="brand">MMTrade<b>10X</b></div><a class="back" href="/miniapp/index.html" aria-label="بازگشت به هوم">‹</a></header>
-<div class="eyebrow">آکادمی چالش 10X</div><h1 class="heading">آشنایی با چالش و بازارها</h1>
-<p class="subhead">۷ درس کوتاه و کاربردی؛ برای سبزشدن نشانگر هر درس، «مطالعه کردم» را تأیید کن.</p>
-<section class="hero" id="hero" aria-label="کندل‌های سبز و قرمز نمایشی"><span class="hero-note">کندل‌ها نمایشی‌اند، قیمت واقعی نیست</span></section>
-<section class="progressbox"><div class="progresscircle" id="progressPercent">۰٪</div><div class="progress-info"><strong id="progressLabel">آموزش‌های تأییدشده: ۰ از ۷</strong><small>وضعیت مطالعه روی حساب تلگرام شما ذخیره می‌شود.</small><div class="progressbar"><span id="progressFill"></span></div></div></section>
-<p class="learn-status" id="status" role="status" aria-live="polite">در حال بررسی حساب تلگرام...</p>
-<div class="lesson-heading"><h2>آموزش‌های مرحله اول</h2><small>۷ درس کاربردی</small></div>
-<div class="lessons" id="lessons"></div>
-<div class="tip"><b>هشدار ریسک:</b> معاملات فارکس، طلا و کریپتو ممکن است به زیان قابل‌توجه منجر شوند. عنوان 10X به معنای وعده سود یا بازده تضمینی نیست.</div>
-<button class="next" id="next" type="button" disabled>🔒 مرحله ۲ قفل است — ۷ درس را کامل کن</button>
-<p class="demo-note">تکمیل هر درس با تأیید شما در دیتابیس MMTrade ثبت می‌شود. بازکردن صرفِ درس، آن را کامل نمی‌کند.</p>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="هفت درس آموزشی مرحله اول چالش MMTrade 10X با ثبت پیشرفت در حساب تلگرام">
+<title>مرحله اول آموزش | چالش 10X MMTrade</title>
+<style>
+:root{color-scheme:dark;--bg:#071b16;--panel:#12362a;--ink:#f2f6f1;--muted:#b1c8ba;--accent:#7ef3b4;--gold:#e7c38f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#194936 0%,#071b16 48%,#06110f 100%);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85;min-height:100dvh}
+main{max-width:760px;margin:0 auto;padding:20px 15px calc(36px + env(safe-area-inset-bottom))}
+a{color:var(--accent)}.topnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;font-size:12px}.topnav a{color:var(--muted);text-decoration:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:265px;padding:30px 22px;border-radius:26px;border:1px solid #427454;background:linear-gradient(145deg,#14392e,#0b211c 64%,#071b16);box-shadow:0 18px 50px #0005}
+.hero:before{content:'';position:absolute;inset:-80px -100px auto auto;width:320px;height:320px;border-radius:50%;background:#2a8b5b44;filter:blur(60px);pointer-events:none}
+.hero-copy{position:relative;z-index:1;max-width:490px}.eyebrow{font-size:11px;color:var(--gold);font-weight:bold;letter-spacing:1px}.hero h1{font-size:clamp(24px,6vw,36px);line-height:1.5;margin:6px 0}.hero p{font-size:13px;color:#d3e4d6;margin:0 0 4px}
+.object{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%) rotate(var(--rot));opacity:var(--opacity);z-index:var(--z);pointer-events:auto}.object .content{display:block;text-align:center}.orb,.light-ring{display:block;width:80px;height:80px;max-width:100%;border-radius:50%;background:radial-gradient(circle,#9cf9c1a1,#21a56e18 65%,transparent 75%);box-shadow:0 0 50px #39ffa640}.light-ring{border:6px solid #81f0b188;background:transparent}.coin{font-size:clamp(25px,6vw,55px);color:var(--gold);text-shadow:0 0 30px #f2bd7a}.label-art{font-size:11px;color:var(--gold);letter-spacing:1px}.bar-group,.candlestick-row{display:flex;align-items:end;gap:4px;height:76px;justify-content:center}.bar-group i,.candle{display:inline-block;width:8px;height:var(--bar,60%);border-radius:3px;background:#72ecab}.candle{height:var(--ch,65%);position:relative}.candle.down{background:#ff907c}.candle i{position:absolute;top:-6px;left:50%;height:calc(100% + 12px);border-left:1px solid currentColor}.candle b{display:none}.object.float{animation:float 3s ease-in-out infinite}.object.pulse{animation:pulse 3s ease-in-out infinite}.object.spin{animation:spin 11s linear infinite}.object.rise{animation:float 4s ease-in-out infinite}.object.shimmer{animation:pulse 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -9px}}@keyframes pulse{50%{opacity:.55}}@keyframes spin{to{rotate:360deg}}
+.card{border:1px solid #365e4a;border-radius:20px;background:linear-gradient(155deg,#153c30,#0b241c);padding:18px;margin-top:16px;box-shadow:0 12px 30px #0002}.card h2{font-size:17px;margin:0 0 10px}.card p{font-size:12px;color:var(--muted)}
+.progress-labels{display:flex;align-items:center;justify-content:space-between;gap:12px}.progress-labels strong{color:var(--gold);font-size:17px}.progress-track{height:11px;border-radius:12px;background:#05140f;overflow:hidden;border:1px solid #37684f}.progress-track span{display:block;background:linear-gradient(90deg,#36b779,#98edb3);height:100%;width:0;transition:width .25s ease}
+#status{min-height:26px;color:var(--gold);font-size:12px}.lessons{display:grid;gap:10px}.lesson{background:#0b281e;border:1px solid #2c5641;border-radius:15px;overflow:hidden}.lesson.is-read{border-color:#4e9972}.lesson-head{display:flex;align-items:center;gap:11px;text-align:right;width:100%;padding:14px 13px;background:transparent;color:var(--ink);border:0;font:inherit;cursor:pointer}.lesson-head .status{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;flex:none;color:#f1a9a1;background:#803f3544;border:1px solid #aa6659}.lesson.is-read .status{color:#83f6b8;background:#246b4844;border-color:#408e65}.lesson-icon{font-size:21px;width:26px;text-align:center}.lesson-title{flex:1;font-size:13px;font-weight:bold}.lesson-chevron{font-size:26px;line-height:1;transition:transform .2s}.lesson.open .lesson-chevron{transform:rotate(-90deg)}.answer{display:none;padding:0 15px 15px;border-top:1px solid #2c5641}.lesson.open .answer{display:block}.answer p{font-size:12px;margin:11px 0;color:#d5e6da}.answer .key{color:#edcc98}
+button{touch-action:manipulation}.confirm,#next{display:block;width:100%;border:1px solid #8bdbad;background:linear-gradient(110deg,#8af4b8,#51c68f);border-radius:12px;color:#063724;font-weight:bold;font-size:13px;padding:13px;cursor:pointer}.confirm:disabled,#next:disabled{cursor:not-allowed;opacity:.5}.next{margin-top:15px}.fine{font-size:11px;color:#a9c6b5;text-align:center;margin:14px 0 0}
+@media(max-width:520px){.hero{min-height:265px;padding:27px 18px}.hero p{max-width:240px}.object{filter:saturate(.9)}.card{padding:15px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<main>
+  <nav class="topnav" aria-label="ناوبری"><a href="/miniapp/index.html">خانه</a><span>MMTRADE / 10X ACADEMY</span></nav>
+  <header class="hero" id="hero">
+    <div class="hero-copy"><span class="eyebrow">10X ACADEMY · STAGE 01</span><h1>مرحله اول آموزش</h1><p>هفت درس ضروری برای شروع آگاهانه در بازارهای مالی.</p><p>پیشرفت فقط پس از تأیید مطالعه هر درس در حساب شما ثبت می‌شود.</p><p>پس از پایان هر درس، دکمه «مطالعه کردم» را بزن.</p></div>
+  </header>
+  <section class="card" aria-label="پیشرفت دوره"><div class="progress-labels"><h2>پیشرفت آموزش</h2><strong id="progressPercent">۰٪</strong></div><div class="progress-track" role="progressbar" aria-label="درصد پیشرفت"><span id="progressFill"></span></div><p id="progressLabel">آموزش‌های تأییدشده: ۰ از ۷</p><p id="status" role="status" aria-live="polite">در حال بررسی وضعیت شما…</p></section>
+  <section class="card" aria-label="درس‌ها"><h2>محتوای مرحله اول</h2><div id="lessons" class="lessons"></div></section>
+  <div class="next"><button id="next" type="button" disabled>🔒 مرحله ۲ قفل است</button></div>
+  <p class="fine">هیچ آموزش یا استراتژی‌ای بازدهی تضمینی ندارد؛ ریسک معاملات را در نظر بگیرید.</p>
 </main>
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script defer src="./stage1.js?v=STAGE1_V1"></script><script defer src="./reference-r3.js?v=R3"></script><script defer src="./reference-r4.js?v=R4"></script><script defer src="/miniapp/p74/studio/bridge.js?v=MMVS_PUBLISHED_FOLD_R1" data-mmvs-bridge="R3"></script>
-<script defer src="/miniapp/p74/studio/spatial-bridge.js?v=MMVS_LAYER_V2_PILOT_20261110" data-mmvs-spatial="R4"></script>
-<script defer src="/miniapp/p74/studio/link-resolver.js?v=MMR6" data-mmtrade-route-r6="1"></script>
-
-<!-- MATIN_FUTURE_NAVIGATION_R1_JS -->
-<script defer src="/miniapp/p74/mf-navigation.js?v=MF_NAV_R1"></script>
-</body></html>
+<script src="./stage1.js"></script>
+</body>
+</html>

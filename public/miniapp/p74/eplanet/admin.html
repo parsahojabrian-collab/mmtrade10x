@@ -1,5 +1,42 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061710"><title>مدیریت ePlanet | MMTrade</title><link rel="stylesheet" href="admin.css"></head><body><main>
+<!doctype html><html lang="fa" dir="rtl" data-mm-r4-module="eplanet"><head>
+<!-- MMTRADE_TYPE_RETIRE_R1 -->
+<link rel="stylesheet" href="/miniapp/shared/mm-global-type-r1.css?v=R1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061710"><title>مدیریت ePlanet | MMTrade</title><link rel="stylesheet" href="admin.css"><!-- MMTRADE_GLOBAL_PROMAX_R5_HTML -->
+<link rel="stylesheet" href="/miniapp/shared/mm-promax-global-r5.css?v=5">
+
+<!-- MM_SUITE_R3_BEGIN --><link rel="stylesheet" href="/miniapp/shared/mm-suite-r3-miniapp.css?v=20261114R3"><!-- MM_SUITE_R3_END -->
+<link rel="stylesheet" href="/miniapp/p74/mm-uux-r1/mm-uiux-promax-r1.css?v=UIUX_PROMAX_R1_P74">
+<link rel="stylesheet" href="/miniapp/p74/mm-uux-r3/mm-r3.css?v=R3_20261118">
+<script defer src="/miniapp/p74/mm-uux-r3/mm-r3.js?v=R3_20261118"></script>
+<link rel="stylesheet" href="/miniapp/p74/mm-uux-r4/mm-r4.css?v=R4_20261118">
+<script defer src="/miniapp/p74/mm-uux-r4/mm-r4.js?v=R4_20261118"></script>
+</head><body data-mm-promax="r5" data-mmpro-section="eplanet"><main>
 <header><b>MMTRADE 10X</b><span>مدیریت محتوای ePlanet</span></header>
 <section class="panel"><h1>ورود مدیر ارشد</h1><p>توکن نشست مدیر ارشد را وارد کنید؛ توکن در مرورگر ذخیره نمی‌شود.</p><input id="token" type="password" autocomplete="off" placeholder="Session token"><button id="load">اتصال و بارگذاری</button><small id="msg"></small></section>
 <section class="panel" id="editor" hidden><h2>ویرایش محتوای صفحه</h2><label>عنوان اصلی<input id="title"></label><label>زیرعنوان<input id="subtitle"></label><label>لینک ثبت‌نام<input id="registerUrl" dir="ltr"></label><label>تصویر اصلی (URL یا مسیر assets)<input id="heroImage" dir="ltr"></label><div id="steps"></div><button id="save">ذخیره تنظیمات</button></section>
-<section class="panel" id="requests" hidden><h2>درخواست‌های در انتظار تأیید</h2><div id="queue"></div><button id="reload">به‌روزرسانی درخواست‌ها</button></section></main><script src="admin.js"></script></body></html>
+<section class="panel" id="requests" hidden><h2>درخواست‌های در انتظار تأیید</h2><div id="queue"></div><button id="reload">به‌روزرسانی درخواست‌ها</button></section><!-- MMTRADE_EPLANET_IB_PANEL_R1_BEGIN -->
+<section class="panel" id="ib-panel" hidden>
+ <h2>اتصال API همکاران ePlanet (IB)</h2>
+ <p>این بخش صرفاً برای مدیریت همکاری و گزارش‌های IB است. رمز بروکر فقط در سرور نگهداری می‌شود؛ نتیجه معاملات یا مرحله کپی‌ترید را تأیید نمی‌کند.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+  <button type="button" id="ib-session">وضعیت اتصال</button>
+  <button type="button" id="ib-connect">اتصال به بروکر</button>
+  <button type="button" id="ib-links">لینک‌های ارجاع</button>
+  <button type="button" id="ib-landing-pages">صفحات ثبت‌نام</button>
+ </div>
+ <label>کد 2FA (در صورت درخواست بروکر)
+ <input id="ib-otp" type="password" autocomplete="one-time-code" inputmode="numeric" maxlength="10" placeholder="کد یک‌بارمصرف" />
+ </label>
+ <button type="button" id="ib-confirm">تأیید 2FA</button>
+ <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0">
+  <label>از تاریخ <input id="ib-from" type="date" /></label>
+  <label>تا تاریخ <input id="ib-to" type="date" /></label>
+  <button type="button" id="ib-performance">گزارش عملکرد</button>
+ </div>
+ <p id="ib-status" role="status" aria-live="polite"></p>
+ <pre id="ib-output" dir="ltr" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto"></pre>
+</section>
+<!-- MMTRADE_EPLANET_IB_PANEL_R1_END -->
+
+</main><script src="admin.js"></script><script src="/miniapp/p74/eplanet/ib-admin.js?v=IB_R1"></script>
+</body></html>

@@ -1,0 +1,108 @@
+/* MMTRADE_GLOBAL_PROMAX_R5: opt-in, scene-safe design layer.
+   Never changes absolute objects, artboards, transforms, scene coordinates or visibility. */
+body[data-mm-promax="r5"] {
+  --mmpro-bg:#071015; --mmpro-panel:#14272c; --mmpro-line:#294547;
+  --mmpro-text:#f0f7f2; --mmpro-muted:#a1b8b2;
+  --mmpro-emerald:#2dcfa0; --mmpro-gold:#d8ad71;
+  --mmpro-focus:#8effd4;
+  color-scheme:dark;
+  -webkit-text-size-adjust:100%; text-rendering:optimizeLegibility;
+  font-kerning:normal; accent-color:var(--mmpro-emerald);
+}
+body[data-mm-promax="r5"] :where(button,input,select,textarea,a,[role="button"]):focus-visible {
+ outline:2px solid var(--mmpro-focus)!important; outline-offset:3px!important;
+}
+body[data-mm-promax="r5"] :where(button, input[type="button"], input[type="submit"], a[role="button"],.btn,.button,.action-btn) {
+ transition:filter .16s ease,box-shadow .16s ease,border-color .16s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+@media (hover:hover) {
+  body[data-mm-promax="r5"] :where(button, input[type="submit"], .btn,.button,.action-btn):not(:disabled):hover {
+    filter:brightness(1.065);
+  }
+}
+body[data-mm-promax="r5"] :where(button,.btn,.button,.action-btn):disabled {cursor:not-allowed;opacity:.62;}
+body[data-mm-promax="r5"] :where(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  transition:border-color .16s ease,box-shadow .16s ease;
+  min-width:0; max-width:100%;
+}
+body[data-mm-promax="r5"] :where(input:not([type="checkbox"]):not([type="radio"]),select,textarea):focus {
+  border-color:var(--mmpro-emerald);
+}
+/* Small, visual system-wide enhancements only; each original scene and hero stays intact. */
+body[data-mm-promax="r5"] :where(.card,.panel,.stat-card,.metric-card,.form-card,.glass-card):not(.p74-object):not(.p74-stage):not([data-mmpro-ignore]) {
+  border-color:color-mix(in srgb, var(--mmpro-line) 68%, transparent);
+  box-shadow:0 9px 28px rgb(0 0 0 / .13);
+}
+body[data-mm-promax="r5"] :where(.badge,.tag,.status-pill,.chip) {
+  font-variant-numeric:tabular-nums; letter-spacing:0;
+}
+body[data-mm-promax="r5"] :where(table) {font-variant-numeric:tabular-nums;}
+body[data-mm-promax="r5"] :where(table th) {font-weight:650;}
+body[data-mm-promax="r5"] :where(.table,.table-wrap,.tbl) {max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;}
+body[data-mm-promax="r5"] :where(.error,.form-error,[role="alert"]){overflow-wrap:anywhere;}
+body[data-mm-promax="r5"] :where(.card,.panel,.stat-card,.metric-card,.form-card) :where(button,.btn,input[type="submit"]) {
+  min-height:40px;
+}
+body[data-mm-promax="r5"] :where(.card,.panel,.stat-card,.metric-card,.form-card) :where(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  min-height:40px;
+}
+/* Dedicated interface zones; avoid home hero and canvas art objects. */
+body[data-mm-promax="r5"][data-mmpro-section="eplanet"] :where(.card,.step,.panel,.form-card):not(.p74-object) {border-radius:max(12px,1rem);}
+body[data-mm-promax="r5"][data-mmpro-section="support"] :where(.ticket,.ticket-card,.message,.message-box) {overflow-wrap:anywhere;}
+body[data-mm-promax="r5"][data-mmpro-section="academy"] :where(.lesson-card,.course-card,.quiz-card) {border-color:var(--mmpro-line);}
+body[data-mm-promax="r5"][data-mmpro-section="profile"] :where(.profile-card,.info-card) {border-color:var(--mmpro-line);}
+body[data-mm-promax="r5"][data-mmpro-section="studio"] :where(.inspector,.property-panel,.tool-panel) {scrollbar-color:#41776b transparent;}
+@media (max-width:700px){
+  body[data-mm-promax="r5"] :where(.card,.panel,.form-card) :where(button,.btn,input[type="submit"]) {min-height:44px;}
+  body[data-mm-promax="r5"] :where(.table,.table-wrap,.tbl) { -webkit-overflow-scrolling:touch; }
+}
+@media (prefers-reduced-motion:reduce){
+  body[data-mm-promax="r5"] :where(button,a,.btn,.button,.action-btn,input,textarea,select){transition:none!important;animation-duration:.01ms!important;}
+}
+/* ── R5 domain adapters: preserve original artistic scenes; refine interaction surfaces. ── */
+body[data-mm-promax="r5"][data-mmpro-section="eplanet"] :where(.progress-panel,.step-card,.step-dialog) {
+  border:1px solid color-mix(in srgb,var(--mmpro-emerald) 27%,#304841);
+  box-shadow:0 14px 36px rgb(0 0 0 / .22);
+}
+body[data-mm-promax="r5"][data-mmpro-section="eplanet"] :where(.step-action,.dialog-primary) {
+  border-radius:12px; box-shadow:0 5px 18px rgb(18 176 124 / .16);
+}
+body[data-mm-promax="r5"][data-mmpro-section="eplanet"] :where(.progress-head,.step-content) {
+  overflow-wrap:anywhere;
+}
+body[data-mm-promax="r5"][data-mmpro-section="academy"] :where(.lesson-card,.course-card,.notice-card,.academy-modal-panel,.academy-cta) {
+  border-radius:16px;
+  border-color:color-mix(in srgb,var(--mmpro-line) 70%,var(--mmpro-emerald));
+  box-shadow:0 12px 34px rgb(0 0 0 / .19);
+}
+body[data-mm-promax="r5"][data-mmpro-section="academy"] :where(.go,.academy-modal-actions button,.academy-modal-close) {
+  -webkit-tap-highlight-color:transparent;
+}
+body[data-mm-promax="r5"][data-mmpro-section="challenge"] :where(.course-row,.chapter,.lesson-section,.modal,.next-preview) {
+  border-color:color-mix(in srgb,var(--mmpro-line) 65%,var(--mmpro-emerald));
+}
+body[data-mm-promax="r5"][data-mmpro-section="challenge"] :where(.enroll-btn,.next-btn,.round-btn,.hero-circle) {
+  -webkit-tap-highlight-color:transparent;
+}
+body[data-mm-promax="r5"][data-mmpro-section="support"] :where(.glass-card,.mm-textbox,.sheet,.dialog) {
+  border-color:color-mix(in srgb,#2f5b4c 74%,var(--mmpro-emerald));
+  box-shadow:0 11px 33px rgb(0 0 0 / .2);
+}
+body[data-mm-promax="r5"][data-mmpro-section="support"] :where(.new-ticket,.quick-help,.chips button) {
+  -webkit-tap-highlight-color:transparent;
+}
+body[data-mm-promax="r5"][data-mmpro-section="studio"] :where(.side,.inspector,.spatial-panel,.pane,.page-list) {
+  border-color:color-mix(in srgb,#305044 72%,var(--mmpro-emerald));
+}
+body[data-mm-promax="r5"][data-mmpro-section="studio"] :where(.toolbar,.spatial-tools,.actions) :where(button) {
+  border-radius:10px;
+}
+@media(max-width:700px){
+  body[data-mm-promax="r5"][data-mmpro-section="eplanet"] :where(.step-action,.dialog-primary),
+  body[data-mm-promax="r5"][data-mmpro-section="academy"] :where(.go,.academy-cta),
+  body[data-mm-promax="r5"][data-mmpro-section="challenge"] :where(.enroll-btn,.next-btn),
+  body[data-mm-promax="r5"][data-mmpro-section="support"] :where(.new-ticket) {
+    touch-action:manipulation;
+  }
+}

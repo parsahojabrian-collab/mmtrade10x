@@ -147,7 +147,7 @@
       const size = bounds(w, h, effectiveLimits);
       const resized = size.width !== w || size.height !== h;
       if (hasServerNativeType && !resized && source.size <= 48 * 1024)
-        return summary(file, file, w, h, false);
+        return summary(file, source, w, h, false);
       canvas = document.createElement('canvas');
       canvas.width = size.width;
       canvas.height = size.height;
@@ -178,9 +178,9 @@
       const minGain = (mime === 'image/jpeg' || mime === 'image/webp') ? .20 : .05;
       if (!selected || (hasServerNativeType && !resized &&
           selected.size >= file.size * (1 - minGain) && file.size <= MAX_UPLOAD))
-        return summary(file, file, w, h, false);
+        return summary(file, source, w, h, false);
       if (selected.size > MAX_UPLOAD) {
-        if (hasServerNativeType && file.size <= MAX_UPLOAD) return summary(file, file, w, h, false);
+        if (hasServerNativeType && file.size <= MAX_UPLOAD) return summary(file, source, w, h, false);
         throw Error('با حفظ کیفیت، حجم تصویر به زیر سقف ۱۲ مگابایت نرسید');
       }
       const validExt = selected.type === 'image/webp' ? '.webp' : selected.type === 'image/png' ? '.png' : '.jpg';
@@ -192,7 +192,7 @@
       if (!hasServerNativeType) throw e;
       if (file.size <= MAX_UPLOAD && /بازکردن|Canvas|مرورگر فعال نیست|encode/i.test(String(e.message))) {
         progress('بهینه‌سازی در این مرورگر پشتیبانی نشد؛ نسخه اصلی سالم حفظ شد');
-        return summary(file, file, 0, 0, false);
+        return summary(file, source, 0, 0, false);
       }
       throw e;
     } finally {

@@ -2,7 +2,7 @@
 /* P74_HOME_MATCH_R2: native Telegram Home + same-origin standalone preview. No WebGL, no remote code. */
 (function(){'use strict';
 if(window.__P74_HOME_LOADED__)return;window.__P74_HOME_LOADED__=true;
-const VERSION='P76_TOUCH_RESIZE_R2', MARK='#p74-home-config';
+const VERSION='MMTRADE_HOME_STAGE_FIX_20261118', MARK='#p74-home-config';
 const params=new URLSearchParams(location.search), isPreview=params.get('p74Preview')==='1'||/\/p74\/preview\.html$/.test(location.pathname);
 const pathname=location.pathname.replace(/\/$/,'');
 const isHome=pathname==='/miniapp'||pathname==='/miniapp/index.html';
@@ -313,13 +313,14 @@ function normalized(raw){
 }
 function extract(blocks){for(const b of Array.isArray(blocks)?blocks:[]){if(b?.type==='element'&&b.selector===MARK&&typeof b.text==='string'){try{const val=JSON.parse(b.text);if(val.version===74)return val}catch(e){}}}return null}
 function elem(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-const SVG={home:'<path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',academy:'<path d="m2 9 10-6 10 6-10 6zM5 12v7c4 3 10 3 14 0v-7M22 9v9"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',play:'<path d="m8 5 11 7-11 7z"/>',arrow:'<path d="m14 5 7 7-7 7"/>'};
+const SVG={home:'<path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',academy:'<path d="m2 9 10-6 10 6-10 6zM5 12v7c4 3 10 3 14 0v-7M22 9v9"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',play:'<path d="m8 5 11 7-11 7z"/>',arrow:'<path d="m14 5 7 7-7 7"/>',rocket:'<path d="M12 2c4 2 6 6 6 10l-6 6-6-6c0-4 2-8 6-10zM9 19 6 22m12 0-3-3M9 10h6"/><circle cx="12" cy="8" r="1"/>',flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',chevron:'<path d="m15 6-6 6 6 6"/>',video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>'};
+const faNum=v=>String(v??'').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 function icon(which){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.innerHTML=SVG[which]||SVG.home;return svg}
-let current=null,lastPayload=null,lastPreviewCfg=null;
+let current=null,lastPayload=null,lastPreviewCfg=null,canonicalPublishedHome=null;
 function pctValue(payload){const count=current?.stepCount||5;
- if(isPreview&&!payload)return {pct:40,note:`نمونه: ۲ از ${count} مرحله تکمیل شده`,sample:true};
+ if(isPreview&&!payload)return {pct:40,note:`نمونه: ۲ از ${faNum(count)} مرحله تکمیل شده`,sample:true};
  const p=payload?.progress;const candidates=[p?.challenge?.pct,p?.challengeProgress?.pct,p?.challenge?.percentage];
- for(const value of candidates){if(typeof value==='number'&&Number.isFinite(value)){const pct=Math.max(0,Math.min(100,Math.round(value)));return {pct,note:`پیشرفت ثبت‌شده: ${pct}٪`,sample:false}}}
+ for(const value of candidates){if(typeof value==='number'&&Number.isFinite(value)){const pct=Math.max(0,Math.min(100,Math.round(value)));return {pct,note:`پیشرفت ثبت‌شده: ${faNum(pct)}٪`,sample:false}}}
  return {pct:null,note:'داده پیشرفت چالش هنوز از سامانه دریافت نشده است',sample:false};
 }
 function completedStages(payload,count){
@@ -394,10 +395,32 @@ function wireStepDrag(link,mountain,index){
 }
 function makeLink(cls,url,label){const x=elem('a',cls,label);x.href=safeUrl(url)||'/miniapp/challenge.html';return x}
 function showModal(videoUrl,posterUrl){const root=document.getElementById('p74-app');if(!root)return;root.querySelector('.p74-modal')?.remove();const modal=elem('div','p74-modal'),body=elem('div','p74-modal-body'),head=elem('div','p74-modal-head');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','ویدیوی معرفی چالش');head.append(elem('strong','', 'ویدیوی معرفی چالش'));const close=elem('button','p74-modal-close','بستن ✕');close.type='button';head.append(close);body.append(head);const url=safeUrl(videoUrl);if(url){const video=elem('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=window.MMTradeObjectModel.assetUrl(posterUrl)||DEFAULT.videoPoster;video.src=url;video.addEventListener('error',()=>{if(!body.querySelector('.p74-modal-msg')){const msg=elem('p','p74-modal-msg','پخش داخل تلگرام انجام نشد. می‌توانید ویدیو را از لینک اصلی باز کنید.');const a=makeLink('',url,'باز کردن لینک ویدیو');a.target='_blank';a.rel='noopener noreferrer';msg.append(a);body.append(msg)}});body.append(video);setTimeout(()=>{if(modal.isConnected)video.play().catch(()=>{})},0)}else{body.append(elem('p','p74-modal-msg','لینک ویدیوی معرفی هنوز تنظیم نشده است.'))}modal.append(body);root.append(modal);const shut=()=>{body.querySelector('video')?.pause();modal.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')shut()};document.addEventListener('keydown',esc);close.addEventListener('click',shut);modal.addEventListener('click',e=>{if(e.target===modal)shut()});close.focus()}
+/* MMTRADE_UUPM_NATIVE_HOMESTEPS_BEGIN */
+function mmNativeWords(value){
+ return String(value||'').normalize('NFKC').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[كي]/g,ch=>ch==='ك'?'ک':'ی')
+ .replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).filter(word=>word.length>=3);
+}
+function mmNativeDuplicateText(content,steps){
+ const words=mmNativeWords(content);
+ if(words.length<2)return false;
+ const set=new Set(words);
+ return steps.some(step=>{
+   const title=mmNativeWords(step.title);
+   if(title.length<2)return false;
+   const common=new Set(title.filter(word=>set.has(word))).size;
+   return common>=2 && common/Math.min(set.size,new Set(title).size)>=0.65;
+ });
+}
+/* MMTRADE_UUPM_NATIVE_HOMESTEPS_END */
 function renderObjects(stage,cfg,editMode){
  const model=window.MMTradeObjectModel;
  const layer=elem('div','p74-objects-layer');layer.setAttribute('aria-label','آبجکت‌های صحنه');
+ let duplicateTextHidden=0;
  for(const item of cfg.objects){if(!model.allowedOn(item,cfg.stepCount))continue;
+  const isRepeatedStageText=!editMode && (item.type==='text'||item.type==='flag') &&
+    item.y<83 && item.y+item.h>45 &&
+    (mmNativeDuplicateText(item.content,cfg.steps)||mmNativeDuplicateText(item.name,cfg.steps));
+  if(isRepeatedStageText){duplicateTextHidden++;continue;}
   const outer=elem('div','p74-object');outer.dataset.objectId=item.id;outer.dataset.objectType=item.type;
   outer.style.left=item.x+'%';outer.style.top=item.y+'%';outer.style.width=item.w+'%';outer.style.height=item.h+'%';
   outer.style.opacity=String(item.opacity);outer.style.zIndex=String(item.z);
@@ -434,35 +457,39 @@ function renderObjects(stage,cfg,editMode){
  }
  if(editMode){layer.classList.add('p74-objects-edit');stage.classList.add('p74-page-objects-edit');}
  stage.append(layer);
+ stage.dataset.mmNativeDuplicateTextHidden=String(duplicateTextHidden);
 }
 function render(raw,payload){
  if(!window.MMTradeObjectModel){pendingRender={raw,payload};ensureObjectModel().then(()=>{const r=pendingRender;pendingRender=null;if(r)render(r.raw,r.payload)}).catch(()=>{console.warn('MMTrade Object Studio unavailable');if(!isPreview)document.documentElement.classList.remove('p74-enabled')});return;}
 const cfg=normalized(raw);if(!cfg.enabled){document.getElementById('p74-app')?.remove();document.documentElement.classList.remove('p74-enabled');return}current=cfg;lastPayload=payload||lastPayload;let root=document.getElementById('p74-app');if(!root){root=elem('div');root.id='p74-app';root.dataset.version=VERSION;document.body.append(root)}root.replaceChildren();const scroll=elem('div','p74-scroll');const stage=elem('main','p74-page');stage.setAttribute('dir','rtl');scroll.append(stage);root.append(scroll);
 const bg=cfg.backgrounds[String(cfg.stepCount)]||`/miniapp/p74/assets/mountain_steps_${cfg.stepCount}.webp`;
 stage.style.setProperty('--p76-background',`url('${bg}')`);stage.dataset.stepCount=String(cfg.stepCount);
-const brand=elem('header','p74-brand');const logo=elem('img','p74-emblem');logo.src='/miniapp/p74/assets/emblem.webp';logo.alt='نشان MM';logo.decoding='async';logo.fetchPriority='high';brand.append(logo,elem('strong','p74-brand-name',cfg.brand),elem('p','p74-brand-sub',cfg.tagline));stage.append(brand);
+const brand=elem('header','p74-brand');const logo=elem('img','p74-emblem');logo.src='/miniapp/p74/assets/emblem.webp';logo.alt='نشان MM';logo.decoding='async';logo.fetchPriority='high';const cube=elem('div','p74-header-cube');cube.setAttribute('aria-hidden','true');cube.append(elem('i','p74-cube-face p74-cube-front'),elem('i','p74-cube-face p74-cube-top'),elem('i','p74-cube-face p74-cube-right'),logo);brand.append(cube,elem('strong','p74-brand-name',cfg.brand),elem('p','p74-brand-sub',cfg.tagline));stage.append(brand);
 const hero=elem('section','p74-hero');hero.setAttribute('aria-label','معرفی چالش');
  const poster=window.MMTradeObjectModel.assetUrl(cfg.videoPoster)||DEFAULT.videoPoster;
  hero.style.backgroundImage=`url("${poster}")`;
  hero.style.width=cfg.videoFrameWidth+'%';hero.style.height=cfg.videoFrameHeight+'%';hero.style.top=cfg.videoFrameTop+'%';
- hero.style.left=((100-cfg.videoFrameWidth)/2)+'%';const copyArea=elem('div','p74-hero-copy');copyArea.append(elem('span','p74-overline',cfg.heroEyebrow),elem('strong','p74-hero-title',cfg.heroTitle),elem('strong','p74-hero-desc',cfg.heroSubtitle),elem('span','p74-hero-underline'));hero.append(copyArea);const play=elem('button','p74-play');play.type='button';play.setAttribute('aria-label','پخش ویدیوی معرفی');play.append(icon('play'));play.addEventListener('click',()=>showModal(cfg.videoUrl,cfg.videoPoster));hero.append(play,elem('span','p74-video-badge','▣ '+cfg.videoDuration));stage.append(hero);
+ hero.style.left=((100-cfg.videoFrameWidth)/2)+'%';const copyArea=elem('div','p74-hero-copy');copyArea.append(elem('span','p74-overline',cfg.heroEyebrow),elem('strong','p74-hero-title',cfg.heroTitle),elem('strong','p74-hero-desc',cfg.heroSubtitle),elem('span','p74-hero-underline'));hero.append(copyArea);const play=elem('button','p74-play');play.type='button';play.setAttribute('aria-label','پخش ویدیوی معرفی');play.append(icon('play'));play.addEventListener('click',()=>showModal(cfg.videoUrl,cfg.videoPoster));const badge=elem('span','p74-video-badge',faNum(cfg.videoDuration));badge.prepend(icon('video'));hero.append(play,badge);stage.append(hero);
 const title=elem('h2','p74-journey-title');title.textContent=cfg.journeyTitle;const sub=elem('p','p74-journey-sub',cfg.journeySubtitle);stage.append(title,sub);
 // Decorative cube and coin are now independent, configurable object layers.
 const mountain=elem('section','p74-mountain-area');mountain.setAttribute('aria-label',`مسیر ${cfg.stepCount} مرحله‌ای چالش`);
 const completed=isPreview?new Set([1,2]):completedStages(payload,cfg.stepCount);let currentStep=1;while(currentStep<=cfg.stepCount&&completed.has(currentStep))currentStep++;
 const editorDrag=isPreview&&params.get('stepEdit')==='1';if(editorDrag)root.classList.add('p75-editing');else root.classList.remove('p75-editing');
-for(let i=cfg.stepCount-1;i>=0;i--){const step=cfg.steps[i];const link=makeLink('p74-step',i===0?'/miniapp/p74/learning/academy-home.html':i===1?'/miniapp/p74/learning/stage2.html':step.href);const pos=safePosition(step.position,autoPositions(cfg.stepCount)[i]);
-link.dataset.step=String(i+1);link.dataset.state=completed.has(i+1)?'completed':(i+1===currentStep?'current':'upcoming');
+for(let i=cfg.stepCount-1;i>=0;i--){const step=cfg.steps[i];const link=makeLink('p74-step',i===0?'https://mmtrade10x.ir/mmtrade10x':i===1?'/copytrade-academy':i===3?'/eplanet':step.href);const pos=safePosition(step.position,autoPositions(cfg.stepCount)[i]);
+link.dataset.step=String(i+1);link.dataset.compact=step.title.length>18?'1':'0';link.title='مرحله '+(i+1)+': '+step.title;link.dataset.state=completed.has(i+1)?'completed':(i+1===currentStep?'current':'upcoming');
 link.setAttribute('aria-label','مرحله '+(i+1)+': '+step.title);link.style.top=pos.top+'%';link.style.right=pos.right+'%';link.style.width=pos.width+'%';link.style.height=pos.height+'%';
-link.append(elem('span','p74-step-number',String(i+1)),elem('span','p74-step-label',step.title),elem('span','p74-step-icon',i===0?'▷':i===1?'▤':i===2?'▥':i===3?'♢':'↗'));
+const isActivationStep=i===3 && /شروع\s*فعالیت/u.test(step.title);
+const stepLabel=elem('span','p74-step-label',isActivationStep?'شروع فعالیت':step.title);
+if(isActivationStep){stepLabel.classList.add('p74-step-label-group');stepLabel.append(elem('small','p74-step-label-sub','اتصال کپی‌ترید'));}
+link.append(elem('span','p74-step-number',String(i+1)),stepLabel,(()=>{const s=elem('span','p74-step-icon');s.append(icon(['flag','book','target','shield','trend'][Math.min(i,4)]));return s})());
 if(editorDrag)wireStepDrag(link,mountain,i);mountain.append(link)}
 stage.append(mountain);renderObjects(stage,cfg,editorDrag);
-const progress=pctValue(payload);const progressCard=makeLink('p74-progress',cfg.progressHref);progressCard.setAttribute('aria-label','مشاهده پیشرفت چالش');const ring=elem('div','p74-ring');ring.style.setProperty('--pct',String(progress.pct??0));ring.append(elem('span','',progress.pct===null?'—':progress.pct+'%'));const pc=elem('div','p74-progress-content');pc.append(elem('strong','',cfg.progressTitle),elem('small','',progress.note));progressCard.append(elem('span','p74-progress-arrow','‹'),pc,ring);stage.append(progressCard);
-const cta=makeLink('p74-cta',cfg.ctaHref);cta.append(elem('span','p74-cta-chevron','❯'),elem('span','p74-cta-text',cfg.ctaText),elem('span','p74-cta-icon','🚀'));stage.append(cta);
+const progress=pctValue(payload);const progressCard=makeLink('p74-progress',cfg.progressHref);progressCard.setAttribute('aria-label','مشاهده پیشرفت چالش');const ring=elem('div','p74-ring');ring.style.setProperty('--pct',String(progress.pct??0));ring.append(elem('span','',progress.pct===null?'—':progress.pct+'%'));const pc=elem('div','p74-progress-content');pc.append(elem('strong','',cfg.progressTitle),elem('small','',progress.note));const parrow=elem('span','p74-progress-arrow');parrow.append(icon('chevron'));progressCard.append(parrow,pc,ring);stage.append(progressCard);
+const cta=makeLink('p74-cta',cfg.ctaHref);const cchev=elem('span','p74-cta-chevron');cchev.append(icon('chevron'));cta.append(cchev,elem('span','p74-cta-text',cfg.ctaText),icon('rocket'));stage.append(cta);
 if(isPreview){const nav=elem('nav','p74-nav');nav.setAttribute('aria-label','منوی اصلی Mini App');for(let i=0;i<3;i++){const n=cfg.nav[i];const a=makeLink('',n.href);if(i===0)a.setAttribute('aria-current','page');a.append(icon(['home','academy','profile'][i]),elem('span','',n.title));nav.append(a)}root.append(nav);}
 if(isPreview&&editorDrag)enablePageEditor(stage,cfg);
  if(isPreview)root.dataset.preview='1';return root}
-function receivePublished(e){if(isPreview)return;Promise.resolve(window.__MM_PAGE_GATE_READY__).then(()=>{if(window.__MM_PAGE_GATE_REDIRECT__||window.__MM_PAGE_ENGINE__!=='p74')return;const data=e?.detail||{};const meta=extract(data.blocks);if(!meta){document.getElementById('p74-app')?.remove();document.documentElement.classList.remove('p74-enabled');return}document.documentElement.classList.add('p74-enabled');render(meta,data)});}
+function receivePublished(e){if(isPreview)return;Promise.resolve(window.__MM_PAGE_GATE_READY__).then(()=>{if(window.__MM_PAGE_GATE_REDIRECT__||window.__MM_PAGE_ENGINE__!=='p74')return;const data=e?.detail||{};const meta=canonicalPublishedHome||extract(data.blocks);if(!meta){document.getElementById('p74-app')?.remove();document.documentElement.classList.remove('p74-enabled');return}document.documentElement.classList.add('p74-enabled');render(meta,data)});}
 window.addEventListener('tenx:data',receivePublished);
 /* MM_P74_ENTRY_R103_CLIENT_BEGIN */
 // Recover the published home even when Telegram initData is absent or
@@ -476,16 +503,16 @@ window.addEventListener('tenx:data',receivePublished);
     if (window.__MM_PAGE_ENGINE__ && window.__MM_PAGE_ENGINE__ !== 'p74') {
       diag.status='another_engine_selected'; return;
     }
-    if (document.getElementById('p74-app')) { diag.status='already_rendered'; return; }
     diag.status='fetching_published_home';
     fetch('/public/p74-home-config',{cache:'no-store',credentials:'same-origin'})
       .then(function(res){if(!res.ok)throw Error('HTTP_'+res.status);return res.json()})
       .then(function(data){
-        if (document.getElementById('p74-app')) { diag.status='already_rendered'; return; }
         if (!data || data.enabled !== true || !data.config || data.config.version !== 74) {
           diag.status = 'not_published'; return;
         }
-        receivePublished({detail:{blocks:[{
+        canonicalPublishedHome=data.config;
+        const activePayload=lastPayload&&typeof lastPayload==='object'?lastPayload:{};
+        receivePublished({detail:{...activePayload,blocks:[{
           type:'element',selector:MARK,text:JSON.stringify(data.config)
         }]}});
         diag.status = document.getElementById('p74-app') ? 'rendered' : 'render_failed';

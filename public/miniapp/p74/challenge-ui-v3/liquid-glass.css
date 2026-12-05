@@ -1,0 +1,118 @@
+/* MMTRADE 10X — V3 Liquid Glass surface system.
+   Independent visual layer: underlying lesson logic is untouched.
+   Uses real backdrop-filter where supported, with a readable fallback. */
+:root{
+  --lg-frost:rgba(9,35,29,.34);
+  --lg-ice:rgba(220,255,245,.47);
+  --lg-rim:rgba(155,255,219,.40);
+  --lg-reflection:rgba(245,255,252,.31);
+  --lg-depth:rgba(0,12,9,.55);
+}
+/* A restrained ambient scene behind the cards gives the frost something to refract. */
+.lessons-section{isolation:isolate}
+.lessons-section:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:-34px 0 -45px;
+  background:
+    radial-gradient(ellipse 140px 260px at 8% 15%,rgba(25,248,180,.16),transparent 80%),
+    radial-gradient(ellipse 180px 250px at 95% 50%,rgba(50,180,220,.17),transparent 72%),
+    radial-gradient(ellipse 190px 290px at 4% 83%,rgba(79,239,142,.14),transparent 76%),
+    url('./assets/mountains.webp') center 69% / 150% auto no-repeat;
+  opacity:.51;
+  filter:saturate(1.25);
+}
+.lesson-list{gap:11px}
+.lesson-card{
+  isolation:isolate;overflow:hidden;
+  border:1px solid rgba(180,255,222,.51);
+  border-top-color:rgba(244,255,255,.76);
+  border-bottom-color:rgba(15,223,140,.47);
+  border-radius:22px;
+  background:
+    linear-gradient(115deg,rgba(194,255,228,.085) 0%,rgba(4,36,30,.36) 31%,rgba(6,67,49,.23) 65%,rgba(205,255,237,.07) 100%);
+  box-shadow:
+    inset 0 1.25px 0 rgba(255,255,255,.58),
+    inset 0 -1px 0 rgba(48,241,166,.26),
+    inset 12px 0 20px -17px rgba(179,255,226,.28),
+    0 8px 19px rgba(0,0,0,.31),
+    0 1px 15px rgba(19,251,143,.11);
+  -webkit-backdrop-filter:blur(19px) saturate(185%) brightness(1.11);
+  backdrop-filter:blur(19px) saturate(185%) brightness(1.11);
+  transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+/* The reflection is part of the glass, not a glowing overlay obscuring copy. */
+.lesson-card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.07) 13%,transparent 27%,transparent 72%,rgba(137,255,217,.10) 100%),
+    radial-gradient(ellipse 115% 46% at 52% -18%,rgba(246,255,252,.24),transparent 74%),
+    linear-gradient(90deg,rgba(220,255,241,.075),transparent 18%,transparent 78%,rgba(162,255,226,.04));
+  mix-blend-mode:screen;
+}
+.lesson-card:after{
+  content:"";position:absolute;z-index:2;pointer-events:none;
+  height:1px;bottom:0;right:9%;left:9%;
+  background:linear-gradient(90deg,transparent,rgba(103,255,183,.58),rgba(244,255,255,.82),rgba(88,250,160,.50),transparent);
+  box-shadow:0 0 9px rgba(34,242,154,.31)
+}
+.lesson-card:hover,.lesson-card:focus-within{
+  border-color:rgba(227,255,243,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(0,0,0,.35),0 0 17px rgba(20,255,169,.23);
+}
+.lesson-card.open{border-color:rgba(242,221,166,.80);box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 8px 22px #0007,0 0 15px rgba(81,244,186,.18)}
+.lesson-head{background:transparent;min-height:84px;height:auto;padding-block:8px}
+.lesson-title{color:#f7fff9;text-shadow:0 2px 6px rgba(0,9,7,.95),0 1px 1px #000;font-weight:900}
+.lesson-visual{filter:saturate(1.05) drop-shadow(0 8px 9px rgba(0,9,8,.37))}
+.lesson-number{
+  background:linear-gradient(140deg,rgba(239,221,170,.33),rgba(3,41,32,.62) 31%,rgba(0,24,17,.46) 69%,rgba(239,201,135,.17));
+  border-color:rgba(255,220,155,.74);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.53),0 2px 8px #0008;
+}
+.lesson-toggle{
+  border-color:rgba(180,255,222,.75);
+  background:linear-gradient(145deg,rgba(248,255,251,.19),rgba(8,94,64,.47) 38%,rgba(0,35,23,.63));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 3px 8px rgba(0,8,5,.43),0 0 7px rgba(19,255,142,.20);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.lesson-body{
+  position:relative;
+  background:linear-gradient(130deg,rgba(1,25,20,.69),rgba(3,49,34,.47));
+  border-top:1px solid rgba(214,255,235,.19);
+  -webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px);
+}
+.complete-btn{background:linear-gradient(160deg,rgba(122,255,200,.36),rgba(1,87,52,.58));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(179,255,216,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.23)}
+/* The chapter title and CTA share the material, but maintain their hierarchy. */
+.chapter-label{
+  background:linear-gradient(120deg,rgba(241,255,250,.13),rgba(0,35,27,.57) 25%,rgba(6,74,49,.38) 75%,rgba(247,255,252,.11));
+  border-color:rgba(249,218,153,.72);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.42),inset 0 -1px 8px rgba(85,255,166,.22);
+  -webkit-backdrop-filter:blur(21px) saturate(155%);backdrop-filter:blur(21px) saturate(155%);
+}
+.cta-main{
+  background:linear-gradient(145deg,rgba(253,255,253,.18),rgba(2,83,57,.62) 22%,rgba(0,25,19,.65) 67%,rgba(13,120,74,.46));
+  border-color:rgba(248,223,173,.85);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.65),inset 0 -3px 14px rgba(9,220,134,.45),0 8px 18px #0009,0 0 21px rgba(0,234,135,.42);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+}
+.next-trigger{
+  background:linear-gradient(125deg,rgba(222,255,241,.12),rgba(0,41,30,.51) 33%,rgba(4,87,54,.39) 90%);
+  border:1px solid rgba(198,255,222,.65);
+  box-shadow:inset 0 1px 0 rgba(248,255,252,.49),0 6px 20px #0008,0 0 12px rgba(0,240,139,.18);
+  -webkit-backdrop-filter:blur(19px) saturate(165%);backdrop-filter:blur(19px) saturate(165%);
+}
+.next-body,.menu-panel,.modal{
+  background:linear-gradient(140deg,rgba(237,255,248,.15),rgba(3,46,33,.76) 24%,rgba(1,26,19,.78) 92%);
+  border-color:rgba(200,255,220,.48);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+}
+.orb-btn{
+  background:linear-gradient(145deg,rgba(240,255,253,.20),rgba(13,83,62,.40) 40%,rgba(3,36,25,.68));
+  border-color:rgba(212,255,232,.67);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.57),0 2px 10px rgba(0,0,0,.43);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ .lesson-card{background:linear-gradient(125deg,#103f32f2,#05271df2 72%,#134a36f2)}
+ .chapter-label,.cta-main,.next-trigger{background-color:#062d20ef}
+}
+@media (prefers-reduced-motion:reduce){.lesson-card{transition:none}}

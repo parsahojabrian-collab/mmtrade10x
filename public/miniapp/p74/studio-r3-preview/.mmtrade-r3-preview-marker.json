@@ -1,0 +1,8 @@
+{
+  "identity": "MMTRADE_STUDIO_R3_PREVIEW_R1",
+  "sha256": {
+    "index.html": "33b38909c83779795947c20eb719a1cf1e6ba04ca88d1fbe8b6c3f80a950acfe",
+    "style.css": "dff24e7f9e43e4f4ca4cc736251e8fdfb54a34e2a04b02d3af92d156bf29e34f",
+    "app.js": "174d4b9f909a4782a73fbfd86ceb65548bbadc6ece745f98c13450d152e6114a"
+  }
+}

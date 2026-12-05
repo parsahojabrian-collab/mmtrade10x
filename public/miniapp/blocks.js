@@ -127,6 +127,7 @@ function block(b,pr){switch(b.type){
 case 'heading':return el('h2','',b.text);
 case 'text':return el('p','muted btxt',b.text);
 case 'divider':return el('hr','bdiv');
+case 'html':var custom=el('section','tenx-custom-html');if(!window.TenxSafeHtml||typeof window.TenxSafeHtml.append!=='function')return null;window.TenxSafeHtml.append(custom,b.html||'');return custom;
 case 'image':if(!ok(b.url))return null;var im=el('img','bimg');im.src=b.url;im.alt=b.alt||'';return im;
 case 'button':if(!ok(b.url))return null;return link(el('a','bbtn',b.text),b.url);
 case 'banner':var c=el('section','card');c.append(el('h2','gold',b.title));if(b.text)c.append(el('p','muted btxt',b.text));if(b.url&&ok(b.url))c.append(link(el('a','bbtn','مشاهده'),b.url));return c;
@@ -211,6 +212,10 @@ var target=b.selector.indexOf('mm10-risk')!==-1
   ?document.querySelector('#mmtrade10x-view .mm10-risk')
   :document.querySelector(b.selector);
 if(!target)return;
+// MMTRADE_HOME_STUDIO_SINGLE_OWNER_R5: generic published elements must not
+// inject old text/overrides into native Home mountain steps.
+if(slug==='index' && target.closest &&
+   target.closest('#p74-app .p74-mountain-area'))return;
 // TENX_V9_8_PUBLISHED_DELETE
 if(b.deleted===true){target.remove();return;}
 if(b.hidden===true){

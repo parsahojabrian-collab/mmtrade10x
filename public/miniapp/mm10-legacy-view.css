@@ -1,0 +1,1291 @@
+/* MM10_LEGACY_VIEW_R1: extracted verbatim, in original order, from index.html inline <style> blocks (2026-11-19).
+   Only renders on index.html?view=mmtrade10x&adminPreview=1 (normal users are redirected to p74/mmtrade-r3-preview). */
+
+
+/* TENX_MM10_PREMIUM_V2 */
+#mmtrade10x-view {
+  --mm-green:#22df88;
+  --mm-gold:#dfb96c;
+  background:
+    radial-gradient(ellipse at 50% 0%,#0d3926 0%,transparent 48%),
+    #050b09 !important;
+  color:#f5fff9 !important;
+  padding:18px 14px 115px !important;
+  min-height:100vh;
+  font-family:inherit;
+}
+#mmtrade10x-view .mm10-hero {
+  position:relative;
+  overflow:hidden;
+  border:1px solid #2a6044;
+  border-radius:24px;
+  background:linear-gradient(135deg,#08150e,#123623 55%,#060b09);
+  padding:22px 18px;
+  min-height:218px;
+  box-shadow:0 12px 36px #0008,inset 0 1px #ffffff12;
+}
+.mm10-hero:before {
+  content:"";
+  position:absolute;
+  width:220px;height:220px;
+  border-radius:50%;
+  background:#12dc7130;
+  filter:blur(65px);
+  top:-90px;left:-60px;
+  pointer-events:none;
+}
+.mm10-hero .mm10-eyebrow {
+  color:#65efaa;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+.mm10-hero h1 {
+  color:white;
+  font-size:29px;
+  font-weight:900;
+  margin:12px 0 8px;
+  direction:ltr;
+  text-align:right;
+}
+.mm10-hero p {
+  color:#c0d6c9;
+  line-height:1.9;
+  font-size:13px;
+  max-width:220px;
+}
+.mm10-bull {
+  position:absolute;
+  left:15px;top:38px;
+  font-size:76px;
+  line-height:1;
+  filter:sepia(1) saturate(3) hue-rotate(350deg)
+         drop-shadow(0 0 18px #e0b45c65);
+  transform:scaleX(-1);
+}
+.mm10-chart {
+  position:absolute;
+  left:0;bottom:0;
+  width:100%;height:80px;
+  opacity:.65;
+  pointer-events:none;
+}
+.mm10-progress-card {
+  margin-top:13px;
+  padding:18px;
+  border-radius:18px;
+  border:1px solid #285c40;
+  background:linear-gradient(120deg,#101f17,#09140e);
+}
+.mm10-progress-card .mm10-label {
+  color:#d8eee0;
+  font-size:13px;
+  margin-bottom:9px;
+}
+#mm10-progress {
+  font-size:15px;
+  font-weight:800;
+  color:#53eca0 !important;
+}
+.mm10-track {
+  height:7px;
+  background:#24392e;
+  border-radius:99px;
+  overflow:hidden;
+  margin-top:13px;
+}
+.mm10-fill {
+  height:100%;
+  width:0;
+  border-radius:99px;
+  background:linear-gradient(90deg,#078b52,#43f4a0);
+  transition:width .55s ease;
+}
+#mm10-lessons {
+  margin-top:18px;
+}
+#mm10-lessons details {
+  background:linear-gradient(125deg,#101c16,#0a1410) !important;
+  border:1px solid #284635 !important;
+  border-radius:17px !important;
+  padding:17px 15px !important;
+  margin:11px 0 !important;
+  box-shadow:0 6px 20px #0004;
+  transition:border-color .25s,transform .25s;
+}
+#mm10-lessons details[open] {
+  border-color:#31d789 !important;
+  background:linear-gradient(135deg,#122b1d,#09150f) !important;
+}
+#mm10-lessons summary {
+  color:#f5fff8;
+  font-size:14px;
+  line-height:1.8;
+  font-weight:800 !important;
+  cursor:pointer;
+}
+#mm10-lessons details p {
+  color:#b9d0c1 !important;
+  font-size:13px;
+  line-height:2.1 !important;
+}
+#mm10-lessons button {
+  width:100%;
+  min-height:44px;
+  background:linear-gradient(90deg,#098c55,#16cb79) !important;
+  color:#fff !important;
+  border:0 !important;
+  border-radius:13px !important;
+  font-weight:800;
+  cursor:pointer;
+}
+.mm10-intro {
+  color:#b5cabc;
+  margin:22px 3px 5px;
+  font-size:14px;
+  font-weight:800;
+}
+.mm10-risk {
+  background:#19170e;
+  border:1px solid #655128;
+  border-radius:16px;
+  padding:16px;
+  margin-top:18px;
+  color:#e7d5a7;
+  line-height:2;
+  font-size:12px;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .mm10-hero {animation:mm10Enter .5s ease-out both}
+  #mm10-lessons details {animation:mm10Enter .35s ease-out both}
+  @keyframes mm10Enter {
+    from {opacity:0;transform:translateY(9px)}
+    to {opacity:1;transform:translateY(0)}
+  }
+}
+@media(max-width:360px) {
+  .mm10-bull {font-size:57px;top:54px}
+  .mm10-hero h1 {font-size:24px}
+}
+
+
+
+
+/* TENX_MM10_PREMIUM_V3 */
+#mmtrade10x-view {
+  padding:12px 14px 190px !important;
+  overflow-x:hidden;
+}
+#mmtrade10x-view .mm10-hero {
+  min-height:185px !important;
+  padding:18px !important;
+  border-radius:22px !important;
+  background:
+    radial-gradient(ellipse at 18% 40%,#28552b 0%,transparent 48%),
+    linear-gradient(120deg,#07100b,#10291a 65%,#050a07) !important;
+}
+#mmtrade10x-view .mm10-hero h1 {
+  font-family:Arial,sans-serif !important;
+  font-size:27px !important;
+  font-weight:900 !important;
+  letter-spacing:-.7px;
+  direction:ltr !important;
+  unicode-bidi:isolate;
+  text-align:right !important;
+  margin:8px 0 7px !important;
+  position:relative;
+  z-index:2;
+}
+#mmtrade10x-view .mm10-eyebrow {
+  font-family:Arial,sans-serif;
+  font-size:10px !important;
+  letter-spacing:1px !important;
+  position:relative;
+  z-index:2;
+}
+#mmtrade10x-view .mm10-hero p {
+  font-size:12px !important;
+  line-height:1.8 !important;
+  max-width:65% !important;
+  position:relative;
+  z-index:2;
+}
+#mmtrade10x-view .mm10-bull {
+  display:none !important;
+}
+#mmtrade10x-view .mm10-bull-art {
+  position:absolute;
+  left:0;
+  top:19px;
+  width:43%;
+  height:130px;
+  opacity:.96;
+  pointer-events:none;
+  filter:drop-shadow(0 0 15px #d4a34a55);
+}
+#mmtrade10x-view .mm10-chart {
+  height:48px !important;
+  opacity:.45 !important;
+}
+#mmtrade10x-view .mm10-progress-card {
+  margin-top:11px !important;
+  padding:14px 16px !important;
+  border-radius:16px !important;
+}
+#mmtrade10x-view .mm10-progress-card .mm10-label {
+  font-size:12px !important;
+  margin-bottom:4px !important;
+}
+#mmtrade10x-view #mm10-progress {
+  font-size:14px !important;
+  margin:4px 0 !important;
+}
+#mmtrade10x-view .mm10-track {
+  margin-top:10px !important;
+}
+#mmtrade10x-view .mm10-intro {
+  margin:18px 2px 7px !important;
+  font-size:13px !important;
+}
+#mmtrade10x-view #mm10-lessons details {
+  margin:8px 0 !important;
+  padding:12px 13px !important;
+  border-radius:14px !important;
+}
+#mmtrade10x-view #mm10-lessons summary {
+  font-size:13px !important;
+  line-height:1.7 !important;
+  min-height:30px;
+}
+#mmtrade10x-view #mm10-lessons details p {
+  font-size:12px !important;
+  line-height:1.9 !important;
+  margin:11px 0 !important;
+}
+#mmtrade10x-view #mm10-lessons button {
+  min-height:42px !important;
+  font-size:12px !important;
+}
+#mmtrade10x-view .mm10-risk {
+  margin-top:14px !important;
+  font-size:11px !important;
+}
+@media(max-width:380px) {
+  #mmtrade10x-view .mm10-hero h1 {
+    font-size:23px !important;
+  }
+  #mmtrade10x-view .mm10-bull-art {
+    width:39%;
+  }
+}
+
+
+
+
+/* TENX_MM10_3D_SCENE_V1 */
+
+#mmtrade10x-view .mm10-hero {
+  min-height:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#040b08!important;
+}
+
+#mmtrade10x-view .mm10-hero > :not(.mm3d-wrap) {
+  display:none!important;
+}
+
+#mmtrade10x-view .mm3d-wrap {
+  position:relative;
+  height:310px;
+  width:100%;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 65%,#145538 0%,transparent 58%),
+    radial-gradient(ellipse at 50% 0%,#153e2c 0%,transparent 65%),
+    #040a08;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+#mmtrade10x-view .mm3d-wrap::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent 45%,#030a08 100%);
+  z-index:1;
+}
+
+#mmtrade10x-view .mm3d-stage {
+  position:absolute;
+  top:10px;
+  left:0;
+  right:0;
+  height:210px;
+  perspective:700px;
+  overflow:hidden;
+}
+
+#mmtrade10x-view .mm3d-world {
+  position:absolute;
+  width:260px;
+  height:190px;
+  left:50%;
+  top:44%;
+  margin-left:-130px;
+  margin-top:-95px;
+  transform-style:preserve-3d;
+  transform:rotateX(-21deg) rotateY(-25deg);
+  will-change:transform;
+}
+
+#mmtrade10x-view .mm3d-grid {
+  position:absolute;
+  width:320px;
+  height:320px;
+  left:-30px;
+  top:-65px;
+  transform:rotateX(90deg) translateZ(-38px);
+  background:
+    linear-gradient(#20d98a30 1px,transparent 1px),
+    linear-gradient(90deg,#20d98a30 1px,transparent 1px);
+  background-size:24px 24px;
+  border:1px solid #29d58b60;
+  box-shadow:0 0 45px #1aff8750;
+}
+
+#mmtrade10x-view .mm3d-platform {
+  position:absolute;
+  width:150px;
+  height:76px;
+  left:55px;
+  top:69px;
+  transform-style:preserve-3d;
+  transform:translateZ(4px);
+}
+
+#mmtrade10x-view .mm3d-platform-face {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    135deg,#b78b3d,#ffdf8c,#745019
+  );
+  border:1px solid #ffe4a1;
+  transform:rotateX(90deg);
+  box-shadow:0 0 30px #e0b45b40;
+}
+
+#mmtrade10x-view .mm3d-candle {
+  position:absolute;
+  width:13px;
+  transform-style:preserve-3d;
+}
+
+#mmtrade10x-view .mm3d-candle .body {
+  position:absolute;
+  width:13px;
+  height:100%;
+  background:linear-gradient(
+    90deg,#065c39,#22e18d,#0b7048
+  );
+  border:1px solid #57ffc0;
+  box-shadow:0 0 12px #21e48a65;
+}
+
+#mmtrade10x-view .mm3d-candle.red .body {
+  background:linear-gradient(
+    90deg,#6a1c27,#ef5160,#842332
+  );
+  border-color:#ff8891;
+  box-shadow:0 0 12px #ee4d6060;
+}
+
+#mmtrade10x-view .mm3d-candle .wick {
+  position:absolute;
+  width:2px;
+  height:calc(100% + 17px);
+  top:-8px;
+  left:6px;
+  background:#c2dfcf;
+  z-index:-1;
+}
+
+#mmtrade10x-view .mm3d-candle .side {
+  position:absolute;
+  width:8px;
+  height:100%;
+  left:12px;
+  background:#0a5137;
+  transform-origin:left center;
+  transform:rotateY(90deg);
+}
+
+#mmtrade10x-view .mm3d-candle.red .side {
+  background:#6a2631;
+}
+
+#mmtrade10x-view .mm3d-tenx {
+  position:absolute;
+  left:65px;
+  top:43px;
+  width:140px;
+  text-align:center;
+  font:900 57px/1 Arial,sans-serif;
+  letter-spacing:-4px;
+  color:#f4d58c;
+  text-shadow:
+    0 2px #997039,
+    0 5px #67451f,
+    0 8px #302010,
+    0 0 24px #edbc5b70;
+  transform:translateZ(55px);
+  direction:ltr;
+}
+
+#mmtrade10x-view .mm3d-halo {
+  position:absolute;
+  left:50%;
+  top:25px;
+  width:180px;
+  height:180px;
+  margin-left:-90px;
+  border:1px solid #4affaa35;
+  border-radius:50%;
+  box-shadow:
+    0 0 50px #20de8640,
+    inset 0 0 35px #17cb7640;
+  pointer-events:none;
+}
+
+#mmtrade10x-view .mm3d-info {
+  position:absolute;
+  bottom:14px;
+  left:15px;
+  right:15px;
+  z-index:2;
+  text-align:center;
+}
+
+#mmtrade10x-view .mm3d-info strong {
+  display:block;
+  color:#fff;
+  font:900 25px Arial,sans-serif;
+  direction:ltr;
+  letter-spacing:-.5px;
+}
+
+#mmtrade10x-view .mm3d-info span {
+  display:block;
+  color:#b7d7c4;
+  font-size:12px;
+  margin-top:7px;
+}
+
+#mmtrade10x-view .mm3d-hint {
+  position:absolute;
+  top:12px;
+  right:13px;
+  z-index:2;
+  color:#a6d8b9;
+  font-size:10px;
+  border:1px solid #376b4e;
+  border-radius:30px;
+  padding:6px 10px;
+  background:#081b12b8;
+}
+
+@media(max-width:380px) {
+  #mmtrade10x-view .mm3d-wrap {
+    height:285px;
+  }
+  #mmtrade10x-view .mm3d-stage {
+    transform:scale(.88);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #mmtrade10x-view .mm3d-world {
+    will-change:auto;
+  }
+}
+
+
+
+/* TENX_MM10_BRAND_LOGO_V1 */
+#mmtrade10x-view .mm3d-brand {
+ position:absolute;
+ left:0;
+ top:43px;
+ width:270px;
+ height:135px;
+ transform:translateZ(60px);
+ filter:drop-shadow(0 7px 4px #0009)
+        drop-shadow(0 0 9px #36f48155);
+ pointer-events:none;
+}
+#mmtrade10x-view .mm3d-brand svg {
+ display:block;
+ width:100%;
+ height:100%;
+ overflow:visible;
+}
+
+
+/* TENX_MM10_UPLOADED_LOGO_V1 */
+#mmtrade10x-view .mm3d-real-logo{
+ position:absolute;
+ width:235px;
+ max-height:130px;
+ object-fit:contain;
+ left:12px;
+ top:35px;
+ transform:translateZ(60px);
+ filter:drop-shadow(0 8px 9px #000a)
+        drop-shadow(0 0 12px #20e78555);
+ pointer-events:none;
+}
+
+
+/* TENX_MM10_CINEMATIC_CANDLES_V2 */
+
+/* Locked cinematic camera */
+#mmtrade10x-view .mm3d-stage {
+  pointer-events:none !important;
+  perspective:850px !important;
+  perspective-origin:50% 38% !important;
+}
+
+#mmtrade10x-view .mm3d-world {
+  transform:
+    rotateX(-17deg)
+    rotateY(-19deg) !important;
+  transform-style:preserve-3d !important;
+  transition:none !important;
+  animation:none !important;
+  pointer-events:none !important;
+}
+
+#mmtrade10x-view .mm3d-hint {
+  display:none !important;
+}
+
+/* Volumetric candle bodies */
+#mmtrade10x-view .mm3d-candle {
+  transform:translateZ(22px) !important;
+  transform-style:preserve-3d !important;
+  filter:
+    drop-shadow(3px 7px 4px rgba(0,0,0,.65));
+}
+
+#mmtrade10x-view .mm3d-candle:nth-of-type(3n) {
+  transform:translateZ(5px) scale(.93) !important;
+  opacity:.82;
+}
+
+#mmtrade10x-view .mm3d-candle:nth-of-type(4n) {
+  transform:translateZ(43px) scale(1.07) !important;
+  z-index:3;
+}
+
+#mmtrade10x-view .mm3d-candle .body {
+  box-sizing:border-box;
+  border-radius:2px;
+  background:
+    linear-gradient(90deg,
+      #063f2d 0%,
+      #0d8255 16%,
+      #53ffc0 38%,
+      #159d69 67%,
+      #063d2c 100%) !important;
+  border:1px solid rgba(135,255,204,.8) !important;
+  box-shadow:
+    inset 2px 0 3px rgba(255,255,255,.18),
+    inset -3px 0 5px rgba(0,0,0,.48),
+    0 0 13px rgba(24,229,132,.22),
+    5px 9px 9px rgba(0,0,0,.45) !important;
+  transform:translateZ(4px);
+}
+
+#mmtrade10x-view .mm3d-candle.red .body {
+  background:
+    linear-gradient(90deg,
+      #45121d 0%,
+      #9c253c 17%,
+      #ff8793 38%,
+      #d64058 67%,
+      #49101c 100%) !important;
+  border-color:rgba(255,145,158,.75) !important;
+  box-shadow:
+    inset 2px 0 3px rgba(255,255,255,.14),
+    inset -3px 0 5px rgba(0,0,0,.5),
+    0 0 12px rgba(239,65,85,.2),
+    5px 9px 9px rgba(0,0,0,.45) !important;
+}
+
+#mmtrade10x-view .mm3d-candle .side {
+  width:9px !important;
+  background:
+    linear-gradient(90deg,#063c2b,#116c4a,#042b20)
+    !important;
+  box-shadow:inset -2px 0 3px #0008;
+}
+
+#mmtrade10x-view .mm3d-candle.red .side {
+  background:
+    linear-gradient(90deg,#48131e,#8a2838,#330d17)
+    !important;
+}
+
+#mmtrade10x-view .mm3d-candle .wick {
+  width:2px !important;
+  background:
+    linear-gradient(90deg,#5e9c82,#dcfff0)
+    !important;
+  box-shadow:0 0 4px #a6ffd044;
+}
+
+/* Glossy candle top */
+#mmtrade10x-view .mm3d-candle .body::before {
+  content:"";
+  position:absolute;
+  left:-1px;
+  top:-5px;
+  width:100%;
+  height:7px;
+  background:
+    linear-gradient(135deg,#8affd0,#086b47);
+  transform:rotateX(68deg);
+  transform-origin:bottom;
+  border-radius:2px;
+  opacity:.85;
+}
+
+#mmtrade10x-view .mm3d-candle.red .body::before {
+  background:
+    linear-gradient(135deg,#ff9fa8,#832338);
+}
+
+/* Cinematic atmosphere */
+#mmtrade10x-view .mm3d-wrap {
+  isolation:isolate;
+}
+
+#mmtrade10x-view .mm3d-wrap::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(
+      ellipse at 28% 40%,
+      rgba(21,201,120,.13),transparent 56%),
+    radial-gradient(
+      ellipse at 77% 33%,
+      rgba(215,160,62,.075),transparent 49%);
+}
+
+#mmtrade10x-view .mm3d-real-logo {
+  z-index:8 !important;
+  filter:
+    drop-shadow(0 12px 12px rgba(0,0,0,.75))
+    drop-shadow(0 0 12px rgba(45,233,135,.24))
+    !important;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #mmtrade10x-view .mm3d-world,
+  #mmtrade10x-view .mm3d-candle {
+    animation:none !important;
+  }
+}
+
+
+/* TENX_MM10_LOGO_ONLY_V3 */
+#mmtrade10x-view .mm3d-wrap{
+  height:200px!important;
+  min-height:200px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  position:relative!important;
+}
+#mmtrade10x-view .mm3d-stage,
+#mmtrade10x-view .mm3d-halo,
+#mmtrade10x-view .mm3d-hint,
+#mmtrade10x-view .mm3d-info,
+#mmtrade10x-view .mm3d-wrap::before,
+#mmtrade10x-view .mm3d-wrap::after{
+  display:none!important;
+}
+#mmtrade10x-view .mm10-logo-only{
+  display:block;
+  width:min(92%,420px);
+  height:auto;
+  max-height:180px;
+  object-fit:contain;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  filter:none;
+}
+
+
+/* TENX_MM10_BORDERLESS_LOGO_V4 */
+#mmtrade10x-view .mm3d-wrap,
+#mmtrade10x-view .mm3d-wrap.mm3d-wrap,
+#mmtrade10x-view .mm3d-hero,
+#mmtrade10x-view .mm3d-stage {
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+
+#mmtrade10x-view .mm3d-wrap {
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+}
+
+#mmtrade10x-view .mm10-logo-only {
+  display:block!important;
+  width:100%!important;
+  max-width:440px!important;
+  max-height:none!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  background:transparent!important;
+}
+
+#mmtrade10x-view .mm3d-wrap::before,
+#mmtrade10x-view .mm3d-wrap::after,
+#mmtrade10x-view .mm3d-hero::before,
+#mmtrade10x-view .mm3d-hero::after {
+  display:none!important;
+  content:none!important;
+}
+
+
+/* TENX_MM10_LOGO_CLEAN_FAST_V5 */
+
+#mmtrade10x-view .mm10-hero,
+#mmtrade10x-view .mm3d-wrap {
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+
+#mmtrade10x-view .mm10-hero::before,
+#mmtrade10x-view .mm10-hero::after,
+#mmtrade10x-view .mm3d-wrap::before,
+#mmtrade10x-view .mm3d-wrap::after {
+  content:none!important;
+  display:none!important;
+}
+
+#mmtrade10x-view .mm10-logo-only {
+  display:block!important;
+  width:100%!important;
+  max-width:440px!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:3/1;
+  object-fit:contain!important;
+  margin:0 auto!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+
+#mmtrade10x-view .mm3d-stage,
+#mmtrade10x-view .mm3d-halo,
+#mmtrade10x-view .mm3d-hint,
+#mmtrade10x-view .mm3d-info {
+  display:none!important;
+}
+
+
+/* TENX_MM10_LAYOUT_CONTENT_V6 */
+
+#mmtrade10x-view {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+  padding:12px 14px calc(180px + env(safe-area-inset-bottom, 0px))!important;
+  overflow-x:clip!important;
+}
+
+#mmtrade10x-view,
+#mmtrade10x-view *,
+#mmtrade10x-view *::before,
+#mmtrade10x-view *::after {
+  box-sizing:border-box!important;
+}
+
+#mmtrade10x-view .mm10-hero,
+#mmtrade10x-view .mm10-progress-card,
+#mmtrade10x-view .mm10-intro,
+#mmtrade10x-view #mm10-lessons,
+#mmtrade10x-view .mm10-risk {
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  transform:none!important;
+}
+
+#mmtrade10x-view .mm10-hero {
+  margin-top:0!important;
+  margin-bottom:10px!important;
+}
+
+#mmtrade10x-view .mm3d-wrap {
+  width:100%!important;
+  max-width:100%!important;
+  overflow:visible!important;
+}
+
+#mmtrade10x-view .mm10-logo-only {
+  display:block!important;
+  width:100%!important;
+  max-width:440px!important;
+  height:auto!important;
+  object-fit:contain!important;
+  margin:0 auto!important;
+}
+
+#mmtrade10x-view .mm10-progress-card {
+  margin-top:8px!important;
+  margin-bottom:14px!important;
+  padding:16px!important;
+  border-radius:18px!important;
+}
+
+#mmtrade10x-view .mm10-intro {
+  text-align:center!important;
+  margin-top:16px!important;
+  margin-bottom:12px!important;
+  padding:0 4px!important;
+  line-height:1.8!important;
+}
+
+#mmtrade10x-view #mm10-lessons {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  margin-top:0!important;
+  padding:0!important;
+}
+
+#mmtrade10x-view #mm10-lessons details {
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:16px!important;
+  border-radius:18px!important;
+  transform:none!important;
+  overflow-wrap:anywhere!important;
+}
+
+#mmtrade10x-view #mm10-lessons summary {
+  font-size:14px!important;
+  line-height:1.9!important;
+  text-align:right!important;
+  overflow-wrap:anywhere!important;
+}
+
+#mmtrade10x-view #mm10-lessons details p {
+  font-size:13px!important;
+  line-height:2!important;
+  text-align:right!important;
+  margin:14px 0!important;
+  overflow-wrap:anywhere!important;
+}
+
+#mmtrade10x-view #mm10-lessons button {
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-height:48px!important;
+  margin:12px 0 0!important;
+  font-size:14px!important;
+  border-radius:13px!important;
+}
+
+#mmtrade10x-view .mm10-risk {
+  margin-top:16px!important;
+}
+
+@media (max-width:380px) {
+  #mmtrade10x-view {
+    padding-left:12px!important;
+    padding-right:12px!important;
+  }
+  #mmtrade10x-view #mm10-lessons details {
+    padding:14px!important;
+  }
+}
+
+
+/* TENX_MM10_LUXURY_CHALLENGE_V7 */
+
+#mmtrade10x-view .mm10-v7-dashboard {
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:16px auto 14px;
+  padding:16px;
+  border-radius:20px;
+  border:1px solid rgba(64,215,140,.30);
+  background:
+    radial-gradient(circle at 100% 0%,
+      rgba(35,165,94,.16),transparent 55%),
+    linear-gradient(145deg,#11231a,#08130e);
+  box-shadow:0 10px 32px rgba(0,0,0,.24);
+  direction:rtl;
+}
+
+#mmtrade10x-view .mm10-v7-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+#mmtrade10x-view .mm10-v7-heading {
+  color:#f3fff7;
+  font-size:14px;
+  font-weight:900;
+}
+
+#mmtrade10x-view .mm10-v7-percent {
+  color:#d8bd79;
+  font-size:17px;
+  font-weight:900;
+  direction:ltr;
+}
+
+#mmtrade10x-view .mm10-v7-subtitle {
+  color:#a8c8b4;
+  font-size:12px;
+  line-height:1.9;
+  margin:8px 0 12px;
+}
+
+#mmtrade10x-view .mm10-v7-stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+
+#mmtrade10x-view .mm10-v7-stat {
+  min-width:0;
+  padding:11px 5px;
+  text-align:center;
+  border-radius:13px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(110,192,143,.12);
+}
+
+#mmtrade10x-view .mm10-v7-stat strong {
+  display:block;
+  color:#52e7a1;
+  font-size:21px;
+  font-weight:900;
+}
+
+#mmtrade10x-view .mm10-v7-stat span {
+  display:block;
+  color:#9fbdab;
+  font-size:11px;
+  margin-top:3px;
+}
+
+#mmtrade10x-view .mm10-v7-next {
+  margin-top:12px;
+  padding:11px 12px;
+  border-radius:12px;
+  border:1px solid rgba(216,189,121,.24);
+  background:rgba(216,189,121,.055);
+  color:#e9d6a5;
+  font-size:12px;
+  line-height:1.9;
+}
+
+#mmtrade10x-view #mm10-lessons details {
+  position:relative;
+  border-color:#284635!important;
+  transition:border-color .2s ease,
+             box-shadow .2s ease,
+             background .2s ease;
+}
+
+#mmtrade10x-view #mm10-lessons details.mm10-v7-active {
+  border-color:#35d68c!important;
+  background:linear-gradient(135deg,
+    #153423,#091710)!important;
+  box-shadow:0 0 0 1px rgba(47,206,129,.13),
+             0 10px 28px rgba(0,0,0,.24)!important;
+}
+
+#mmtrade10x-view #mm10-lessons details.mm10-v7-done {
+  border-color:rgba(55,169,109,.42)!important;
+}
+
+#mmtrade10x-view #mm10-lessons details.mm10-v7-upcoming {
+  opacity:.88;
+}
+
+#mmtrade10x-view #mm10-lessons details summary {
+  display:list-item;
+  padding:2px 0;
+}
+
+#mmtrade10x-view .mm10-v7-complete {
+  margin:14px 0;
+  padding:17px 14px;
+  border-radius:17px;
+  text-align:center;
+  border:1px solid rgba(216,189,121,.42);
+  background:linear-gradient(135deg,#222417,#10241a);
+  color:#ead9a8;
+  line-height:2;
+}
+
+#mmtrade10x-view .mm10-v7-complete strong {
+  display:block;
+  font-size:16px;
+  color:#f8e6b9;
+}
+
+#mmtrade10x-view .mm10-v7-complete span {
+  display:block;
+  font-size:12px;
+  color:#c7d6c6;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #mmtrade10x-view #mm10-lessons details {
+    transition:none!important;
+    animation:none!important;
+  }
+}
+
+
+/* TENX_MM10_V7_1_UI_POLISH */
+
+#mmtrade10x-view .mm10-progress-card {
+  display:none!important;
+}
+
+#mmtrade10x-view .mm10-hero {
+  margin-bottom:10px!important;
+}
+
+#mmtrade10x-view .mm10-v7-dashboard {
+  margin:10px auto 18px!important;
+}
+
+#mmtrade10x-view .mm10-v7-heading {
+  font-size:14px!important;
+  line-height:1.8!important;
+}
+
+#mmtrade10x-view .mm10-v7-subtitle {
+  font-size:12px!important;
+  line-height:1.9!important;
+}
+
+#mmtrade10x-view .mm10-v7-next {
+  font-size:12px!important;
+  line-height:1.9!important;
+}
+
+#mmtrade10x-view .mm10-intro {
+  margin:15px auto 12px!important;
+}
+
+#mmtrade10x-view .mm10-v7-complete {
+  margin:15px auto!important;
+  padding:15px 13px!important;
+}
+
+#mmtrade10x-view .mm10-risk {
+  margin-top:15px!important;
+  padding:14px!important;
+  font-size:12px!important;
+  line-height:1.9!important;
+}
+
+#mmtrade10x-view .mm10-risk h2,
+#mmtrade10x-view .mm10-risk h3,
+#mmtrade10x-view .mm10-risk strong {
+  font-size:14px!important;
+  line-height:1.8!important;
+}
+
+@media(max-width:380px) {
+  #mmtrade10x-view .mm10-v7-dashboard {
+    padding:13px!important;
+  }
+  #mmtrade10x-view .mm10-v7-stats {
+    gap:6px!important;
+  }
+  #mmtrade10x-view .mm10-v7-stat {
+    padding:9px 3px!important;
+  }
+}
+
+
+/* TENX_MM10_V7_2_ORDER_FIX */
+#mmtrade10x-view .mm10-hero {margin-bottom:10px!important}
+#mmtrade10x-view .mm10-v7-dashboard {
+  margin:8px auto 15px!important;
+}
+#mmtrade10x-view .mm10-intro {
+  margin:8px auto 13px!important;
+  text-align:center!important;
+}
+#mmtrade10x-view #mm10-lessons {
+  margin-top:0!important;
+}
+#mmtrade10x-view .mm10-v7-complete {
+  margin:14px auto!important;
+}
+#mmtrade10x-view .mm10-risk {
+  max-width:100%!important;
+  margin:14px auto 0!important;
+  padding:13px 14px!important;
+  font-size:12px!important;
+  line-height:1.9!important;
+}
+
+
+/* TENX_MM10_MOBILE_SPACING_FIX_V1 */
+@media (max-width: 760px) {
+  body:has(#mmtrade10x-view:not([hidden])) .home-shell {
+    padding-bottom: 0 !important;
+  }
+
+  #mmtrade10x-view:not([hidden]) {
+    min-height: 0 !important;
+    height: auto !important;
+    padding-bottom: calc(
+      115px + env(safe-area-inset-bottom, 0px)
+    ) !important;
+    margin-bottom: 0 !important;
+  }
+
+  #mmtrade10x-view #mm10-lessons {
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+
+/* TENX_MM10_VIEWPORT_FIX_P28 */
+
+/*
+ * Scope all layout changes to the active MMTrade10X page.
+ * Other views share the same HTML entry point.
+ */
+
+@media (max-width:760px) {
+
+  body:has(#mmtrade10x-view:not([hidden]))
+  #mmtrade10x-view:not([hidden]) {
+    display:block !important;
+    position:relative !important;
+    box-sizing:border-box !important;
+
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+
+    height:auto !important;
+    min-height:100vh !important;
+    min-height:100svh !important;
+
+    margin:0 !important;
+
+    padding-top:12px !important;
+    padding-left:12px !important;
+    padding-right:12px !important;
+    padding-bottom:calc(
+      190px + env(safe-area-inset-bottom, 0px)
+    ) !important;
+
+    overflow-x:clip !important;
+    overflow-y:visible !important;
+    transform:none !important;
+  }
+
+  body:has(#mmtrade10x-view:not([hidden]))
+  #mmtrade10x-view:not([hidden])
+  #mm10-lessons {
+    display:flex !important;
+    flex-direction:column !important;
+    width:100% !important;
+    max-width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+  }
+
+  body:has(#mmtrade10x-view:not([hidden]))
+  #mmtrade10x-view:not([hidden])
+  .mm10-v7-dashboard {
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+  }
+
+  body:has(#mmtrade10x-view:not([hidden]))
+  #mmtrade10x-view:not([hidden])
+  .mm10-logo-only {
+    max-width:100% !important;
+    height:auto !important;
+  }
+
+}
+
+
+/* TENX_HIDE_RISK_SECTION_P34 */
+#mmtrade10x-view .mm10-risk {
+    display: none !important;
+}

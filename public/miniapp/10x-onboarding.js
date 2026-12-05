@@ -41,6 +41,8 @@
   function close() {
     if (backdrop) backdrop.remove();
     backdrop = null;
+    // MMTRADE_ONBOARD_NAV_R5: restore navigation only after the sheet closes.
+    document.documentElement.classList.remove('mmtrade-onboarding-open');
     document.body.style.overflow = '';
   }
 
@@ -208,6 +210,8 @@
     }
 
     backdrop.append(sheet);
+    // Set before mounting: even a dynamically inserted nav inherits the rule.
+    document.documentElement.classList.add('mmtrade-onboarding-open');
     document.body.append(backdrop);
     document.body.style.overflow = 'hidden';
     render();

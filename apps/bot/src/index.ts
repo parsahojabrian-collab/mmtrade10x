@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { Bot, InlineKeyboard, Keyboard } from 'grammy';
 import { PrismaClient } from '@prisma/client';
 import { canonicalPhone, phoneVariants } from '../../../packages/shared/src/phone.js';
+import { botProgress, renderBotScreen, renderBotText, type BotScreen } from './bot-ui.js';
 
 type RegistrationStage = 'STARTED' | 'CHANNELS_PENDING' | 'CONSENT_PENDING' | 'PHONE_PENDING' | 'REGISTERED' | 'MINI_APP_PENDING' | 'COMPLETE';
 const RegistrationStage = { STARTED: 'STARTED', CHANNELS_PENDING: 'CHANNELS_PENDING', CONSENT_PENDING: 'CONSENT_PENDING', PHONE_PENDING: 'PHONE_PENDING', REGISTERED: 'REGISTERED', MINI_APP_PENDING: 'MINI_APP_PENDING', COMPLETE: 'COMPLETE' } as const;
@@ -13,6 +14,14 @@ if (!token) { console.error('TELEGRAM_BOT_TOKEN is missing. Copy .env.example to
 const apiRoot = process.env.TELEGRAM_API_ROOT?.trim();
 const bot = new Bot(token, apiRoot ? { client: { apiRoot } } : undefined);
 const prisma = new PrismaClient();
+// R2 presentation-only bridge. Preserve all original Telegram reply_markup payloads.
+async function uiReply(ctx: any, message: string, extra?: Record<string, any>) {
+  return ctx.reply(renderBotText(String(message)), { ...(extra || {}), parse_mode: 'HTML' });
+}
+async function uiScreen(ctx: any, screen: BotScreen, extra?: Record<string, any>) {
+  return ctx.reply(renderBotScreen(screen), { ...(extra || {}), parse_mode: 'HTML' });
+}
+
 // TENX_DYNAMIC_BOT_MENU_V1
 // TENX_BUILTIN_BUTTONS_V1
 type BuiltInButton = {
@@ -49,6 +58,7 @@ type DynamicBotConfig = {
     blocks?: BotMenuBlock[];
   }[];
   builtInButtons: BuiltInButton[];
+  botMessages: Record<string, string>;
 };
 
 const DEFAULT_BUILTIN_BUTTONS: BuiltInButton[] = [
@@ -95,7 +105,8 @@ const DEFAULT_DYNAMIC_CONFIG: DynamicBotConfig = {
   },
   autoReplies: [],
   customMenu: [],
-  builtInButtons: DEFAULT_BUILTIN_BUTTONS
+  builtInButtons: DEFAULT_BUILTIN_BUTTONS,
+  botMessages: {}
 };
 let SETTINGS_CACHE: { at: number; value: BotSettings } | null = null;
 async function getBotSettings(): Promise<BotSettings> {
@@ -163,6 +174,14 @@ async function loadBotSettings(): Promise<BotSettings> {
           ? v.challengeLessonId.slice(0, 128) : '',
         autoReplies: list(v.autoReplies).filter(x => x.keyword) as DynamicBotConfig['autoReplies'],
         customMenu: list(v.customMenu).filter(x => x.label) as DynamicBotConfig['customMenu'],
+        botMessages: (() => {
+          const rawMessages = v.botMessages;
+          if (!rawMessages || typeof rawMessages !== 'object' || Array.isArray(rawMessages)) return {};
+          return Object.fromEntries(Object.entries(rawMessages as Record<string, unknown>)
+            .filter(([key, value]) => /^[a-z0-9_]{3,48}$/.test(key) && typeof value === 'string' && value.trim().length > 0)
+            .slice(0, 120)
+            .map(([key, value]) => [key, String(value).slice(0, 2000)]));
+        })(),
         builtInButtons: (() => {
           const allowed = new Set(DEFAULT_BUILTIN_BUTTONS.map(x => x.id));
           const savedButtons = Array.isArray(v.builtInButtons)
@@ -188,6 +207,18 @@ async function loadBotSettings(): Promise<BotSettings> {
     })()
   };
 }
+
+
+// MMTRADE_BOT_MESSAGES_R7_BEGIN
+function managedBotMessage(id: string, fallback: string, variables: Record<string, string> = {}): string {
+  const saved = SETTINGS_CACHE?.value.dynamicConfig.botMessages?.[id];
+  let message = typeof saved === 'string' && saved.trim() ? saved : fallback;
+  for (const [key, value] of Object.entries(variables)) {
+    message = message.replaceAll('{{' + key + '}}', String(value));
+  }
+  return message;
+}
+// MMTRADE_BOT_MESSAGES_R7_END
 
 function stageLabel(stage: RegistrationStage): string {
   const labels: Record<RegistrationStage, string> = {
@@ -264,31 +295,31 @@ async function sendConsentPrompt(ctx: any, userId: string) {
     .text('✅ موافقم و ادامه می‌دهم').row()
     .text('❌ فعلاً ادامه نمی‌دهم')
     .resized();
-  await ctx.reply('برای ادامه ثبت‌نام، لازم است با پردازش اطلاعاتی که در این مسیر ارسال می‌کنی موافقت کنی. شماره تلفن فقط پس از اقدام خودت و با دکمه رسمی تلگرام دریافت می‌شود. متن سیاست حریم خصوصی باید پیش از استقرار نهایی در وب‌سایت منتشر شود.', { reply_markup: keyboard });
+  await uiScreen(ctx,{title:'رضایت‌نامه ثبت‌نام',description:managedBotMessage("msg_7a1e151dbd08e", '🚀 به MMTRADE 10X خوش اومدی!\n\n🔐 اطلاعات ثبت‌نامت برای مدیریت حساب و ارائه خدمات پردازش می‌شه.\n\nشماره تلفنت فقط با تأیید خودت از طریق تلگرام دریافت می‌شه.\n\n👇 برای ادامه، رضایتت رو تأیید کن.')}, { reply_markup: keyboard });
 }
 async function showMainMenu(ctx: any, user: any) {
+  // MMTRADE_WELCOME_FINAL
   const settings = await getBotSettings();
-  // MMVS_REMOVE_REPLY_KEYBOARD_R1
-  // Remove any persistent Telegram reply keyboard from the user's chat.
-  // A zero-width word-joiner keeps this cleanup message visually empty.
-  await ctx.reply('\u2060', {
-    reply_markup: { remove_keyboard: true }
-  } as any);
+  const card = settings.dynamicConfig.miniAppCard;
 
-  // MMVS_MINIAPP_INLINE_CHAT_CTA_R2
-  const miniCard = settings.dynamicConfig.miniAppCard;
-  if (settings.miniAppUrl && miniCard.enabled) {
-    await ctx.reply(miniCard.message, {
-      reply_markup: {
-        inline_keyboard: [[{
-          text: miniCard.buttonLabel,
-          web_app: { url: settings.miniAppUrl },
-          ...(miniCard.style !== 'default' ? { style: miniCard.style } : {})
-        }]]
-      } as any
-    });
+  if (!settings.miniAppUrl || !card.enabled) {
+    await uiReply(ctx, 'ورود به چالش 10X در حال حاضر در دسترس نیست.');
+    return;
   }
 
+  await uiScreen(ctx, {
+    title: 'به چالش 10X خوش آمدی!',
+    description: 'یک چالش، یک مسیر، یک هدف.\n\nاز اینجا می‌تونی معاملات زنده، آموزش‌های تخصصی، سیستم کپی‌ترید و مسیر پیشرفت خودت در چالش 10X رو دنبال کنی.',
+    hint: ''
+  }, {
+    reply_markup: {
+      inline_keyboard: [[{
+        text: '🚀 ورود به چالش 10X',
+        web_app: { url: settings.miniAppUrl },
+        ...(card.style !== 'default' ? { style: card.style } : {})
+      }]]
+    } as any
+  });
 }
 
 // === TENX_P50_BOT_ATTRIBUTION_V1_START ===
@@ -321,18 +352,30 @@ async function growthAttributeStart(ctx:any,userId:string){
 
 bot.command('start', async ctx => {
   if (!ctx.from) return;
-  if (ctx.chat?.type !== 'private') { await ctx.reply('برای ثبت‌نام و اشتراک‌گذاری امن شماره تلفن، لطفاً ربات را در گفتگوی خصوصی باز کن و /start را بزن.'); return; }  
+  if (ctx.chat?.type !== 'private') { await uiReply(ctx,managedBotMessage("msg_1db89e89dd189", 'برای ثبت‌نام و اشتراک‌گذاری امن شماره تلفن، لطفاً ربات را در گفتگوی خصوصی باز کن و /start را بزن.')); return; }  
   try {
     const user = await upsertTelegramUser(ctx);
     await growthAttributeStart(ctx,user.id).catch(e=>console.error('growth_attribution_failed',e));
     const settings = await getBotSettings();
     const defaultWelcome = `به 10X خوش آمدی، ${ctx.from.first_name || 'دوست عزیز'}!\n\n10X یک مسیر آموزشی برای یادگیری بازار رمزارز، مدیریت ریسک و تمرین مسئولانه است. هیچ سودی تضمین نمی‌شود و معامله‌گری می‌تواند به از دست رفتن سرمایه منجر شود.`;
     const welcome = settings.dynamicConfig.welcomeMessage;
-    await ctx.reply(
-      settings.dynamicConfig.enabled && welcome
-        ? welcome.replace(/\{name\}/g, ctx.from.first_name || 'دوست عزیز')
-        : defaultWelcome
-    );
+
+    // MMTRADE_SINGLE_WELCOME_R1
+    // Registered users receive only the main-menu welcome card.
+    const mainMenuOnStart =
+      user.registrationStatus === RegistrationStatus.REGISTERED ||
+      user.registrationStatus === RegistrationStatus.COMPLETE ||
+      Boolean(user.phone);
+
+    if (!mainMenuOnStart) {
+      await uiReply(ctx,
+        settings.dynamicConfig.enabled && welcome
+          ? welcome.replace(/\{name\}/g, ctx.from.first_name || 'دوست عزیز')
+          : defaultWelcome,
+        { reply_markup: { remove_keyboard: true } } as any
+      );
+    }
+
     if (user.registrationStatus === RegistrationStatus.REGISTERED || user.registrationStatus === RegistrationStatus.COMPLETE) {
       await showMainMenu(ctx, user); return;
     }
@@ -340,12 +383,12 @@ bot.command('start', async ctx => {
     if (membership.setupMissing) {
       if (!settings.allowNoChannels) {
         await setStage(user.id, RegistrationStage.CHANNELS_PENDING, { reason: 'required_channels_not_configured' });
-        await ctx.reply('ثبت‌نام هنوز آماده ادامه نیست؛ کانال‌های الزامی در تنظیمات ربات مشخص نشده‌اند. مدیر پروژه باید REQUIRED_CHANNELS را تنظیم کند.');
+        await uiReply(ctx,managedBotMessage("msg_a4bace1819588", 'ثبت‌نام هنوز آماده ادامه نیست؛ کانال‌های الزامی در تنظیمات ربات مشخص نشده‌اند. مدیر پروژه باید REQUIRED_CHANNELS را تنظیم کند.'));
         return;
       }
     } else if (!membership.ok) {
       await setStage(user.id, RegistrationStage.CHANNELS_PENDING, { missingChannels: membership.missing });
-      await ctx.reply('برای ادامه، ابتدا در کانال‌های الزامی عضو شو و سپس روی «بررسی مجدد عضویت» بزن.', { reply_markup: await channelKeyboard() });
+      await uiReply(ctx,managedBotMessage("msg_a947ea34874c9", 'برای ادامه، ابتدا در کانال‌های الزامی عضو شو و سپس روی «بررسی مجدد عضویت» بزن.'), { reply_markup: await channelKeyboard() });
       return;
     }
     if (user.phone) {
@@ -354,7 +397,7 @@ bot.command('start', async ctx => {
       await showMainMenu(ctx, ready); return;
     }
     await sendConsentPrompt(ctx, user.id);
-  } catch (error) { console.error('start handler failed', error); await ctx.reply('در اجرای درخواست خطایی رخ داد. چند لحظه دیگر دوباره /start را بزن.'); }
+  } catch (error) { console.error('start handler failed', error); await uiReply(ctx,managedBotMessage("msg_3d55d397e7009", 'در اجرای درخواست خطایی رخ داد. چند لحظه دیگر دوباره /start را بزن.')); }
 });
 
 bot.callbackQuery('noop', async ctx => { await ctx.answerCallbackQuery({ text: 'این لینک هنوز توسط مدیر تنظیم نشده است.' }); });
@@ -365,17 +408,17 @@ hearsBuiltin('membership_check', async (ctx: any) => {
     if (!ctx.from) return;
       const result = await checkMembership(ctx, user.id, ctx.from.id);
     if (result.setupMissing && !settings.allowNoChannels) {
-      await ctx.reply('کانال‌های الزامی هنوز در تنظیمات ربات تعریف نشده‌اند.');
+      await uiReply(ctx,managedBotMessage("msg_0cc3bc7660439", 'کانال‌های الزامی هنوز در تنظیمات ربات تعریف نشده‌اند.'));
       return;
     }
     if (!result.ok) {
-      await ctx.reply(`هنوز عضویت همه کانال‌ها تأیید نشده است. موارد نیازمند بررسی: ${result.missing.join(', ')}`, { reply_markup: await channelKeyboard() });
+      await uiReply(ctx,managedBotMessage("membership_missing", "هنوز عضویت همه کانال‌ها تأیید نشده است. موارد نیازمند بررسی: {{missing}}", { missing: result.missing.join(', ') }), { reply_markup: await channelKeyboard() });
       return;
     }
     await sendConsentPrompt(ctx, user.id);
   } catch (error) {
     console.error('membership check failed', error);
-    await ctx.reply('بررسی عضویت انجام نشد. لطفاً بعداً تلاش کن.');
+    await uiReply(ctx,managedBotMessage("msg_7229760725352", 'بررسی عضویت انجام نشد. لطفاً بعداً تلاش کن.'));
   }
 });
 
@@ -385,10 +428,10 @@ bot.callbackQuery('check_membership', async ctx => {
     const user = await upsertTelegramUser(ctx);
     const settings = await getBotSettings();
     const result = await checkMembership(ctx, user.id, ctx.from.id);
-    if (result.setupMissing && !settings.allowNoChannels) { await ctx.reply('کانال‌های الزامی هنوز در تنظیمات ربات تعریف نشده‌اند.'); return; }
-    if (!result.ok) { await ctx.reply(`هنوز عضویت همه کانال‌ها تأیید نشده است. موارد نیازمند بررسی: ${result.missing.join(', ')}`, { reply_markup: await channelKeyboard() }); return; }
+    if (result.setupMissing && !settings.allowNoChannels) { await uiReply(ctx,managedBotMessage("msg_0cc3bc7660439", 'کانال‌های الزامی هنوز در تنظیمات ربات تعریف نشده‌اند.')); return; }
+    if (!result.ok) { await uiReply(ctx,managedBotMessage("membership_missing", "هنوز عضویت همه کانال‌ها تأیید نشده است. موارد نیازمند بررسی: {{missing}}", { missing: result.missing.join(', ') }), { reply_markup: await channelKeyboard() }); return; }
     await sendConsentPrompt(ctx, user.id);
-  } catch (error) { console.error('membership check failed', error); await ctx.reply('بررسی عضویت انجام نشد. لطفاً بعداً تلاش کن.'); }
+  } catch (error) { console.error('membership check failed', error); await uiReply(ctx,managedBotMessage("msg_7229760725352", 'بررسی عضویت انجام نشد. لطفاً بعداً تلاش کن.')); }
 });
 
 hearsBuiltin('consent_yes', async (ctx: any) => {
@@ -398,7 +441,7 @@ hearsBuiltin('consent_no', async (ctx: any) => {
   try {
     const user = await upsertTelegramUser(ctx);
     await setStage(user.id, RegistrationStage.CONSENT_PENDING, { consentDeclined: true });
-    await ctx.reply('بدون رضایت، شماره تلفن دریافت نمی‌شود. هر زمان آماده بودی با /start می‌توانی ادامه بدهی.');
+    await uiReply(ctx,managedBotMessage("msg_668ec34b8f199", 'بدون رضایت، شماره تلفن دریافت نمی‌شود. هر زمان آماده بودی با /start می‌توانی ادامه بدهی.'));
   } catch (error) { console.error('consent decline failed', error); }
 });
 
@@ -410,15 +453,15 @@ async function handleConsentYes(ctx: any) {
     const settings = await getBotSettings();
     if ((membership.setupMissing && !settings.allowNoChannels) || !membership.ok) {
       await setStage(user.id, RegistrationStage.CHANNELS_PENDING, { reason: 'membership_required_before_consent' });
-      await ctx.reply('قبل از ادامه ثبت‌نام، عضویت کانال‌های الزامی باید تأیید شود.', { reply_markup: await channelKeyboard() });
+      await uiReply(ctx,managedBotMessage("msg_7c2d83e015a7a", 'قبل از ادامه ثبت‌نام، عضویت کانال‌های الزامی باید تأیید شود.'), { reply_markup: await channelKeyboard() });
       return;
     }
     const existingConsent = await prisma.userConsent.findFirst({ where: { userId: user.id, type: 'PRIVACY_PROCESSING', channel: 'TELEGRAM', granted: true, wordingVersion: 'telegram-registration-v1' }, select: { id: true } });
     if (!existingConsent) await prisma.userConsent.create({ data: { userId: user.id, type: 'PRIVACY_PROCESSING', channel: 'TELEGRAM', granted: true, wordingVersion: 'telegram-registration-v1' } });
     await setStage(user.id, RegistrationStage.PHONE_PENDING);
     const keyboard = new Keyboard().requestContact(builtinLabel('share_phone')).resized().oneTime();
-    await ctx.reply('برای ثبت‌نام، دکمه زیر را بزن تا شماره تلفنت را مستقیماً از طریق قابلیت رسمی تلگرام ارسال کنی. شماره تایپ‌شده یا شماره شخص دیگر پذیرفته نمی‌شود.', { reply_markup: keyboard });
-  } catch (error) { console.error('consent handling failed', error); await ctx.reply('ثبت رضایت انجام نشد. لطفاً دوباره تلاش کن.'); }
+    await uiReply(ctx,managedBotMessage("msg_0cf7fd7192c42", 'برای ثبت‌نام، دکمه زیر را بزن تا شماره تلفنت را مستقیماً از طریق قابلیت رسمی تلگرام ارسال کنی. شماره تایپ‌شده یا شماره شخص دیگر پذیرفته نمی‌شود.'), { reply_markup: keyboard });
+  } catch (error) { console.error('consent handling failed', error); await uiReply(ctx,managedBotMessage("msg_7dd4884825ccf", 'ثبت رضایت انجام نشد. لطفاً دوباره تلاش کن.')); }
 }
 bot.callbackQuery('consent_yes', async ctx => {
   await ctx.answerCallbackQuery();
@@ -429,27 +472,27 @@ bot.callbackQuery('consent_no', async ctx => {
   try {
     const user = await upsertTelegramUser(ctx);
     await setStage(user.id, RegistrationStage.CONSENT_PENDING, { consentDeclined: true });
-    await ctx.reply('بدون رضایت، شماره تلفن دریافت نمی‌شود. هر زمان آماده بودی با /start می‌توانی ادامه بدهی.');
+    await uiReply(ctx,managedBotMessage("msg_668ec34b8f199", 'بدون رضایت، شماره تلفن دریافت نمی‌شود. هر زمان آماده بودی با /start می‌توانی ادامه بدهی.'));
   } catch (error) { console.error('consent decline failed', error); }
 });
 
 bot.on('message:contact', async ctx => {
   try {
     const contact = ctx.message.contact;
-    if (!contact.user_id || contact.user_id !== ctx.from.id) { await ctx.reply('لطفاً فقط با دکمه رسمی تلگرام شماره متعلق به حساب خودت را به اشتراک بگذار.'); return; }
+    if (!contact.user_id || contact.user_id !== ctx.from.id) { await uiReply(ctx,managedBotMessage("msg_0e909da6aa939", 'لطفاً فقط با دکمه رسمی تلگرام شماره متعلق به حساب خودت را به اشتراک بگذار.')); return; }
     const user = await upsertTelegramUser(ctx);
     const consent = await prisma.userConsent.findFirst({ where: { userId: user.id, type: 'PRIVACY_PROCESSING', granted: true }, orderBy: { createdAt: 'desc' } });
-    if (!consent) { await ctx.reply('ابتدا باید با پردازش اطلاعات موافقت کنی. دستور /start را بزن.'); return; }
+    if (!consent) { await uiReply(ctx,managedBotMessage("msg_e39379d5fe32c", 'ابتدا باید با پردازش اطلاعات موافقت کنی. دستور /start را بزن.')); return; }
     const membership = await checkMembership(ctx, user.id, ctx.from.id);
     const settings = await getBotSettings();
-    if ((membership.setupMissing && !settings.allowNoChannels) || !membership.ok) { await setStage(user.id, RegistrationStage.CHANNELS_PENDING, { reason: 'membership_missing_at_contact' }); await ctx.reply('برای تکمیل ثبت‌نام، عضویت کانال‌های الزامی باید تأیید شود.', { reply_markup: await channelKeyboard() }); return; }
+    if ((membership.setupMissing && !settings.allowNoChannels) || !membership.ok) { await setStage(user.id, RegistrationStage.CHANNELS_PENDING, { reason: 'membership_missing_at_contact' }); await uiReply(ctx,managedBotMessage("msg_df9a98d073745", 'برای تکمیل ثبت‌نام، عضویت کانال‌های الزامی باید تأیید شود.'), { reply_markup: await channelKeyboard() }); return; }
     if (user.phone && (user.registrationStatus === RegistrationStatus.REGISTERED || user.registrationStatus === RegistrationStatus.COMPLETE)) {
-      await ctx.reply('ثبت‌نام شما قبلاً انجام شده است. اطلاعات جدیدی ایجاد نشد.');
+      await uiReply(ctx,managedBotMessage("msg_795b06f956b07", 'ثبت‌نام شما قبلاً انجام شده است. اطلاعات جدیدی ایجاد نشد.'));
       await showMainMenu(ctx, user);
       return;
     }
     const phone = canonicalPhone(contact.phone_number);
-    if (!/^\+?[0-9]{7,15}$/.test(phone)) { await ctx.reply('شماره تلفن معتبر به نظر نمی‌رسد. دوباره از دکمه اشتراک‌گذاری استفاده کن.'); return; }
+    if (!/^\+?[0-9]{7,15}$/.test(phone)) { await uiReply(ctx,managedBotMessage("msg_9e59af05b5a44", 'شماره تلفن معتبر به نظر نمی‌رسد. دوباره از دکمه اشتراک‌گذاری استفاده کن.')); return; }
     const updated = await prisma.$transaction(async tx => {
       const saved = await tx.user.update({ where: { id: user.id }, data: { phone, registrationStatus: RegistrationStatus.REGISTERED, registrationStage: RegistrationStage.REGISTERED, registeredAt: user.registeredAt || new Date(), lastActivityAt: new Date() } });
       await tx.registrationStageEvent.create({ data: { userId: user.id, stage: RegistrationStage.REGISTERED, detail: { phoneSharedViaTelegramContact: true } } });
@@ -485,22 +528,49 @@ bot.on('message:contact', async ctx => {
       await tx.auditLog.create({ data: { userId: user.id, action: 'TELEGRAM_REGISTRATION_COMPLETED', entityType: 'User', entityId: user.id, metadata: { contactShared: true } } });
       return saved;
     });
-    await ctx.reply('✅ ثبت‌نام اولیه با موفقیت ثبت شد. شماره تلفن ذخیره شد و مرحله فعلی حساب به‌روزرسانی شد.', { reply_markup: { remove_keyboard: true } });
+    await uiScreen(ctx,{title:'ثبت‌نام انجام شد',tone:'success',progress:botProgress('REGISTERED'),description:managedBotMessage("msg_4ff3d9666eb66", '✅ ثبت‌نام اولیه با موفقیت ثبت شد. شماره تلفن ذخیره شد و مرحله فعلی حساب به‌روزرسانی شد.')}, { reply_markup: { remove_keyboard: true } });
     await showMainMenu(ctx, updated);
-  } catch (error) { console.error('contact handling failed', error); await ctx.reply('ذخیره ثبت‌نام با خطا مواجه شد. لطفاً دوباره تلاش کن یا با پشتیبانی تماس بگیر.'); }
+  } catch (error) { console.error('contact handling failed', error); await uiReply(ctx,managedBotMessage("msg_f3ee62bb2d725", 'ذخیره ثبت‌نام با خطا مواجه شد. لطفاً دوباره تلاش کن یا با پشتیبانی تماس بگیر.')); }
 });
+
+// MMTRADE_GLOBAL_PROMAX_R5_CALLBACKS_BEGIN
+// Inline shortcuts reuse existing registration stage and support-ticket data contracts.
+bot.callbackQuery('mmpro_status', async ctx => {
+  await ctx.answerCallbackQuery();
+  if (ctx.chat?.type !== 'private' || !ctx.from) return;
+  try {
+    const user=await upsertTelegramUser(ctx);
+    await uiScreen(ctx,{title:'وضعیت ثبت‌نام',progress:botProgress(user.registrationStage),description:managedBotMessage("status_inline", "📝 وضعیت ثبت‌نام: {{stage}}\nآخرین فعالیت: {{time}}", { stage: stageLabel(user.registrationStage), time: user.lastActivityAt.toLocaleString('fa-IR') })});
+  } catch(error) {console.error('mmpro status failed',error);await uiReply(ctx,managedBotMessage("msg_a047eb69b4310", 'نمایش وضعیت موقتاً در دسترس نیست.'));}
+});
+bot.callbackQuery('mmpro_support', async ctx => {
+  await ctx.answerCallbackQuery();
+  if (ctx.chat?.type !== 'private' || !ctx.from) return;
+  try {
+    const user=await upsertTelegramUser(ctx);
+    const open=await prisma.supportTicket.findFirst({
+      where:{userId:user.id,status:{in:['OPEN','IN_PROGRESS','WAITING_USER']}},
+      orderBy:{createdAt:'desc'}
+    });
+    if(open){await uiReply(ctx,managedBotMessage("msg_e59d6517d2c62", '💬 گفتگوی پشتیبانی باز است. پیام خودت را همین‌جا ارسال کن؛ برای بستن گفتگو /closesupport را بزن.'));return;}
+    const ticket=await prisma.supportTicket.create({data:{userId:user.id,subject:'درخواست پشتیبانی تلگرام',status:'OPEN'}});
+    await prisma.supportMessage.create({data:{ticketId:ticket.id,senderType:'SYSTEM',body:'گفتگوی پشتیبانی ایجاد شد.'}});
+    await uiReply(ctx,managedBotMessage("msg_61f379639cbcd", '💬 گفتگوی پشتیبانی ایجاد شد. پیامت را همین‌جا بنویس؛ برای بستن گفتگو /closesupport را بزن.'));
+  }catch(error){console.error('mmpro support failed',error);await uiReply(ctx,managedBotMessage("msg_06237a51a5f65", 'اتصال به پشتیبانی موقتاً در دسترس نیست.'));}
+});
+// MMTRADE_GLOBAL_PROMAX_R5_CALLBACKS_END
 
 hearsBuiltin('registration_status', async (ctx: any) => {
   try {
     const user = await upsertTelegramUser(ctx);
-    await ctx.reply(`وضعیت ثبت‌نام: ${stageLabel(user.registrationStage)}\nشناسه داخلی: ${user.id}\nآخرین فعالیت: ${user.lastActivityAt.toISOString()}`);
-  } catch (error) { console.error('registration status failed', error); await ctx.reply('دریافت وضعیت انجام نشد. لطفاً دوباره تلاش کن.'); }
+    await uiScreen(ctx,{title:'وضعیت ثبت‌نام',progress:botProgress(user.registrationStage),description:managedBotMessage("status_internal", "وضعیت ثبت‌نام: {{stage}}\nشناسه داخلی: {{id}}\nآخرین فعالیت: {{time}}", { stage: stageLabel(user.registrationStage), id: String(user.id), time: user.lastActivityAt.toISOString() })});
+  } catch (error) { console.error('registration status failed', error); await uiReply(ctx,managedBotMessage("msg_5776946c8ae5a", 'دریافت وضعیت انجام نشد. لطفاً دوباره تلاش کن.')); }
 });
 hearsBuiltin('academy', async (ctx: any) => {
   const settings = await getBotSettings();
-  if (!settings.miniAppUrl) { await ctx.reply('آکادمی داخل Mini App باز می‌شود، ولی لینک Mini App هنوز توسط مدیر تنظیم نشده است.'); return; }
+  if (!settings.miniAppUrl) { await uiReply(ctx,managedBotMessage("msg_8e8d31f43c5db", 'آکادمی داخل Mini App باز می‌شود، ولی لینک Mini App هنوز توسط مدیر تنظیم نشده است.')); return; }
   const base = settings.miniAppUrl.endsWith('/') ? settings.miniAppUrl : settings.miniAppUrl + '/';
-  await ctx.reply('آکادمی 10X داخل Mini App باز می‌شود. محتوا آموزشی است و هیچ سودی تضمین نمی‌شود.', {
+  await uiScreen(ctx,{title:'آکادمی 10X',description:managedBotMessage("msg_727116ebc42a5", 'آکادمی 10X داخل Mini App باز می‌شود. محتوا آموزشی است و هیچ سودی تضمین نمی‌شود.')}, {
     reply_markup: new InlineKeyboard().webApp('🎓 ورود به آکادمی', new URL(settings.academyPath || '/academy', base).toString())
   });
 });
@@ -508,13 +578,13 @@ hearsBuiltin('challenge', async (ctx: any) => {
     const settings = await getBotSettings();
     const lessonId = settings.dynamicConfig.challengeLessonId;
     if (!settings.miniAppUrl) {
-      await ctx.reply('لینک Mini App هنوز توسط مدیر تنظیم نشده است.');
+      await uiReply(ctx,managedBotMessage("msg_8cc11f9ea1a98", 'لینک Mini App هنوز توسط مدیر تنظیم نشده است.'));
       return;
     }
     const base = settings.miniAppUrl.endsWith('/') ? settings.miniAppUrl : settings.miniAppUrl + '/';
     if (!lessonId) {
       const academyUrl = new URL(settings.academyPath || '/academy', base).toString();
-      await ctx.reply('برای مشاهده محتوای چالش 10X وارد آکادمی شو. فعالیت در بازارهای مالی با ریسک همراه است و هیچ سودی تضمین نمی‌شود.', {
+      await uiScreen(ctx,{title:'چالش 10X',description:managedBotMessage("msg_0d63891a6cebc", 'برای مشاهده محتوای چالش 10X وارد آکادمی شو. فعالیت در بازارهای مالی با ریسک همراه است و هیچ سودی تضمین نمی‌شود.')}, {
         reply_markup: new InlineKeyboard().webApp('🏆 ورود به آکادمی', academyUrl)
       });
       return;
@@ -522,7 +592,7 @@ hearsBuiltin('challenge', async (ctx: any) => {
     const lessonUrl = new URL('/miniapp/index.html', base);
     lessonUrl.searchParams.set('view', 'academy');
     lessonUrl.searchParams.set('lessonId', lessonId);
-    await ctx.reply('درس معرفی چالش 10X را مشاهده کن. این محتوا تضمین‌کننده سود نیست و فعالیت در بازارهای مالی با ریسک همراه است.', {
+    await uiScreen(ctx,{title:'درس معرفی چالش 10X',description:managedBotMessage("msg_21403d52341b1", 'درس معرفی چالش 10X را مشاهده کن. این محتوا تضمین‌کننده سود نیست و فعالیت در بازارهای مالی با ریسک همراه است.')}, {
       reply_markup: new InlineKeyboard().webApp('🏆 مشاهده درس چالش', lessonUrl.toString())
     });
   });
@@ -536,7 +606,7 @@ hearsBuiltin('support', async (ctx: any) => {
     });
 
     if (existing) {
-      await ctx.reply('یک گفتگوی پشتیبانی باز داری. پیام خودت را همین‌جا بفرست. برای بستن گفتگو از /closesupport استفاده کن.');
+      await uiReply(ctx,managedBotMessage("msg_c593c00c2c732", 'یک گفتگوی پشتیبانی باز داری. پیام خودت را همین‌جا بفرست. برای بستن گفتگو از /closesupport استفاده کن.'));
       return;
     }
 
@@ -546,22 +616,22 @@ hearsBuiltin('support', async (ctx: any) => {
     await prisma.supportMessage.create({
       data: { ticketId: ticket.id, senderType: 'SYSTEM', body: 'گفتگوی پشتیبانی ایجاد شد.' }
     });
-    await ctx.reply('گفتگوی پشتیبانی ایجاد شد. پیام خودت را همین‌جا بفرست. برای بستن گفتگو از /closesupport استفاده کن.');
+    await uiScreen(ctx,{title:'پشتیبانی فعال شد',tone:'success',description:managedBotMessage("msg_2e9d16972a9a7", 'گفتگوی پشتیبانی ایجاد شد. پیام خودت را همین‌جا بفرست. برای بستن گفتگو از /closesupport استفاده کن.')});
   } catch (error) {
     console.error('support ticket create failed', error);
-    await ctx.reply('ایجاد درخواست پشتیبانی انجام نشد. لطفاً دوباره تلاش کن.');
+    await uiReply(ctx,managedBotMessage("msg_5cfd703294b73", 'ایجاد درخواست پشتیبانی انجام نشد. لطفاً دوباره تلاش کن.'));
   }
 });
 
 bot.command('closesupport', async ctx => {
-  try { const user = await upsertTelegramUser(ctx); const ticket = await prisma.supportTicket.findFirst({ where: { userId: user.id, status: { in: ['OPEN','IN_PROGRESS','WAITING_USER'] } }, orderBy: { createdAt: 'desc' } }); if (!ticket) { await ctx.reply('گفتگوی بازی پیدا نشد.'); return; } await prisma.supportTicket.update({ where: { id: ticket.id }, data: { status: 'CLOSED' } }); await prisma.supportMessage.create({ data: { ticketId: ticket.id, senderType: 'SYSTEM', body: 'کاربر گفتگو را بست.' } }); await ctx.reply('گفتگوی پشتیبانی بسته شد. هر زمان لازم بود دوباره از منوی پشتیبانی اقدام کن.'); } catch (error) { console.error('support ticket close failed', error); await ctx.reply('بستن گفتگو انجام نشد.'); }
+  try { const user = await upsertTelegramUser(ctx); const ticket = await prisma.supportTicket.findFirst({ where: { userId: user.id, status: { in: ['OPEN','IN_PROGRESS','WAITING_USER'] } }, orderBy: { createdAt: 'desc' } }); if (!ticket) { await uiReply(ctx,managedBotMessage("msg_b6cbc635e3c85", 'گفتگوی بازی پیدا نشد.')); return; } await prisma.supportTicket.update({ where: { id: ticket.id }, data: { status: 'CLOSED' } }); await prisma.supportMessage.create({ data: { ticketId: ticket.id, senderType: 'SYSTEM', body: 'کاربر گفتگو را بست.' } }); await uiScreen(ctx,{title:'گفتگو بسته شد',tone:'success',description:managedBotMessage("msg_63ceda47a1f3c", 'گفتگوی پشتیبانی بسته شد. هر زمان لازم بود دوباره از منوی پشتیبانی اقدام کن.')}); } catch (error) { console.error('support ticket close failed', error); await uiReply(ctx,managedBotMessage("msg_953e1d42cdce9", 'بستن گفتگو انجام نشد.')); }
 });
 
 hearsBuiltin('miniapp', async (ctx: any) => {
   const settings = await getBotSettings();
   const card = settings.dynamicConfig.miniAppCard;
   if (settings.miniAppUrl && card.enabled) {
-    await ctx.reply(card.message, {
+    await uiReply(ctx,card.message, {
       reply_markup: {
         inline_keyboard: [[{
           text: card.buttonLabel,
@@ -571,7 +641,7 @@ hearsBuiltin('miniapp', async (ctx: any) => {
       } as any
     });
   } else {
-    await ctx.reply('ورود به Mini App فعلاً غیرفعال است یا لینک آن تنظیم نشده است.');
+    await uiReply(ctx,managedBotMessage("msg_388ecb02503f0", 'ورود به Mini App فعلاً غیرفعال است یا لینک آن تنظیم نشده است.'));
   }
 });
 bot.on('message:text', async (ctx, next) => {
@@ -581,7 +651,7 @@ bot.on('message:text', async (ctx, next) => {
     const cfg = (await getBotSettings()).dynamicConfig;
     if (cfg.enabled && cfg.customMenu.some(i => i.enabled && i.label?.trim() === body)) return next();
   } catch { /* ignore */ }
-  try { const user = await upsertTelegramUser(ctx); const ticket = await prisma.supportTicket.findFirst({ where: { userId: user.id, status: { in: ['OPEN','IN_PROGRESS','WAITING_USER'] } }, orderBy: { createdAt: 'desc' } }); if (!ticket) return next(); if (body.length > 3500) { await ctx.reply('پیام پشتیبانی حداکثر ۳۵۰۰ نویسه است. لطفاً کوتاه‌تر ارسال کن.'); return; } await prisma.supportMessage.create({ data: { ticketId: ticket.id, senderType: 'USER', body } }); await prisma.supportTicket.update({ where: { id: ticket.id }, data: { status: 'OPEN' } }); await ctx.reply('پیامت در درخواست پشتیبانی ثبت شد.'); } catch (error) { console.error('support message save failed', error); await ctx.reply('ذخیره پیام پشتیبانی انجام نشد.'); }
+  try { const user = await upsertTelegramUser(ctx); const ticket = await prisma.supportTicket.findFirst({ where: { userId: user.id, status: { in: ['OPEN','IN_PROGRESS','WAITING_USER'] } }, orderBy: { createdAt: 'desc' } }); if (!ticket) return next(); if (body.length > 3500) { await uiReply(ctx,managedBotMessage("msg_40456dac14d56", 'پیام پشتیبانی حداکثر ۳۵۰۰ نویسه است. لطفاً کوتاه‌تر ارسال کن.')); return; } await prisma.supportMessage.create({ data: { ticketId: ticket.id, senderType: 'USER', body } }); await prisma.supportTicket.update({ where: { id: ticket.id }, data: { status: 'OPEN' } }); await uiReply(ctx,managedBotMessage("msg_2767a5ad00ac8", 'پیامت در درخواست پشتیبانی ثبت شد.')); } catch (error) { console.error('support message save failed', error); await uiReply(ctx,managedBotMessage("msg_eaf264c435d9b", 'ذخیره پیام پشتیبانی انجام نشد.')); }
 });
 async function sendDynamicMenuItem(ctx: any, item: DynamicBotConfig['customMenu'][number], settings: BotSettings) {
   const action = item.action || 'reply';
@@ -589,15 +659,15 @@ async function sendDynamicMenuItem(ctx: any, item: DynamicBotConfig['customMenu'
   if (action === 'url' || action === 'web_app') {
     const target = item.url?.trim();
     if (!target || !/^https:\/\//i.test(target)) {
-      await ctx.reply('لینک این گزینه معتبر یا تنظیم نشده است.');
+      await uiReply(ctx,managedBotMessage("msg_155de66d8a141", 'لینک این گزینه معتبر یا تنظیم نشده است.'));
       return;
     }
     if (action === 'web_app') {
-      await ctx.reply('برای ادامه روی دکمه زیر بزن.', {
+      await uiScreen(ctx,{title:item.label||'دسترسی اختصاصی',description:managedBotMessage("msg_25724e6cd27ef", 'برای ادامه روی دکمه زیر بزن.')}, {
         reply_markup: new InlineKeyboard().webApp(item.label || 'ورود', target)
       });
     } else {
-      await ctx.reply(target, {
+      await uiReply(ctx,target, {
         reply_markup: new InlineKeyboard().url(item.label || 'مشاهده لینک', target)
       });
     }
@@ -607,14 +677,14 @@ async function sendDynamicMenuItem(ctx: any, item: DynamicBotConfig['customMenu'
   if (action === 'academy_lesson') {
     const lessonId = item.lessonId?.trim();
     if (!lessonId || !settings.miniAppUrl) {
-      await ctx.reply('درس آکادمی برای این گزینه تنظیم نشده است.');
+      await uiReply(ctx,managedBotMessage("msg_f4096cb0b5031", 'درس آکادمی برای این گزینه تنظیم نشده است.'));
       return;
     }
     const base = settings.miniAppUrl.endsWith('/') ? settings.miniAppUrl : settings.miniAppUrl + '/';
     const target = new URL('/miniapp/index.html', base);
     target.searchParams.set('view', 'academy');
     target.searchParams.set('lessonId', lessonId);
-    await ctx.reply('برای مشاهده درس روی دکمه زیر بزن.', {
+    await uiScreen(ctx,{title:item.label||'درس آکادمی',description:managedBotMessage("msg_42abaa1130074", 'برای مشاهده درس روی دکمه زیر بزن.')}, {
       reply_markup: new InlineKeyboard().webApp('🎓 مشاهده درس', target.toString())
     });
     return;
@@ -622,16 +692,16 @@ async function sendDynamicMenuItem(ctx: any, item: DynamicBotConfig['customMenu'
 
   const blocks = item.blocks || [];
   if (!blocks.length) {
-    if (item.response?.trim()) await ctx.reply(item.response.slice(0, 2000));
-    else await ctx.reply('محتوایی برای این گزینه ثبت نشده است.');
+    if (item.response?.trim()) await uiReply(ctx,item.response.slice(0, 2000));
+    else await uiReply(ctx,managedBotMessage("msg_55300d96f9e8f", 'محتوایی برای این گزینه ثبت نشده است.'));
     return;
   }
 
   for (const block of blocks) {
     if (block.type === 'separator') {
-      await ctx.reply('━━━━━━━━━━━━');
+      await ctx.reply(managedBotMessage("msg_0a48c075c654f", '━━━━━━━━━━━━'));
     } else if (block.type === 'text') {
-      if (block.text?.trim()) await ctx.reply(block.text.slice(0, 2000));
+      if (block.text?.trim()) await uiReply(ctx,block.text.slice(0, 2000));
     } else if (block.type === 'image' || block.type === 'video') {
       const url = block.url?.trim();
       if (!url || !/^https:\/\//i.test(url)) continue;
@@ -643,7 +713,7 @@ async function sendDynamicMenuItem(ctx: any, item: DynamicBotConfig['customMenu'
     } else if (block.type === 'link') {
       const url = block.url?.trim();
       if (url && /^https:\/\//i.test(url)) {
-        await ctx.reply(block.text?.slice(0, 500) || 'لینک:', {
+        await uiReply(ctx,block.text?.slice(0, 500) || 'لینک:', {
           reply_markup: new InlineKeyboard().url('باز کردن لینک', url)
         });
       }
@@ -679,7 +749,7 @@ bot.on('message:text', async (ctx, next) => {
     );
 
     if (autoReply) {
-      await ctx.reply(autoReply.response);
+      await uiReply(ctx,autoReply.response);
       return;
     }
 
@@ -694,7 +764,7 @@ bot.command('menu', async ctx => {
   try {
     const user = await upsertTelegramUser(ctx);
     await showMainMenu(ctx, user);
-  } catch (error) { console.error('menu failed', error); await ctx.reply('نمایش منو انجام نشد. لطفاً دوباره تلاش کن.'); }
+  } catch (error) { console.error('menu failed', error); await uiReply(ctx,managedBotMessage("msg_719cf17ddf05c", 'نمایش منو انجام نشد. لطفاً دوباره تلاش کن.')); }
 });
 bot.catch(error => { console.error('unhandled Telegram update error', error); });
 
@@ -727,7 +797,7 @@ async function processDueAutomations() {
         continue;
       }
       try {
-        await bot.api.sendMessage(job.user.telegramAccount.chatId, 'یادآوری 10X: ثبت‌نامت هنوز کامل نشده است. برای ادامه، ربات را باز کن و /start را بزن. هیچ سودی تضمین نمی‌شود و مدیریت ریسک ضروری است.');
+        await bot.api.sendMessage(job.user.telegramAccount.chatId, renderBotScreen({title:'یادآوری ثبت‌نام',tone:'warning',description:managedBotMessage("followup_reminder", 'یادآوری 10X: ثبت‌نامت هنوز کامل نشده است. برای ادامه، ربات را باز کن و /start را بزن. هیچ سودی تضمین نمی‌شود و مدیریت ریسک ضروری است.')}), {parse_mode:'HTML'});
         await prisma.followUpJob.update({ where: { id: job.id }, data: { status: 'SENT', lastError: null } });
         await prisma.auditLog.create({ data: { userId: job.userId, action: 'REGISTRATION_FOLLOWUP_SENT', entityType: 'FollowUpJob', entityId: job.id } });
       } catch (error) {
@@ -743,7 +813,7 @@ async function processDueAutomations() {
       if (!claim.count) continue;
       if (!item.user.telegramAccount) { await prisma.notification.update({ where: { id: item.id }, data: { status: 'FAILED' } }); continue; }
       try {
-        const text = item.title ? `<b>${escapeHtml(item.title)}</b>\n\n${escapeHtml(item.body)}` : escapeHtml(item.body);
+        const text = renderBotScreen({title:item.title?.trim() || 'اعلان جدید',description:item.body});
         await bot.api.sendMessage(item.user.telegramAccount.chatId, text, { parse_mode: 'HTML' });
         await prisma.notification.update({ where: { id: item.id }, data: { status: 'SENT', sentAt: new Date() } });
       } catch (error) {
@@ -754,7 +824,6 @@ async function processDueAutomations() {
   } catch (error) { console.error('automation worker failed', error); }
   finally { automationBusy = false; }
 }
-function escapeHtml(value: string) { return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
 
 async function main() {
   await prisma.$connect();

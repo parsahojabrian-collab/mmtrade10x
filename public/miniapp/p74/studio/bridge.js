@@ -1,17 +1,22 @@
+/* CH10X_FINAL_STUDIO_R1 CONTENT_BRIDGE */
 /* MMTrade10X Visual Studio bridge R3. Published data comes only from authenticated Telegram /content/page. */
 (()=>{'use strict';if(window.__MMVS_BRIDGE_R1__)return;window.__MMVS_BRIDGE_R1__=true;
 const query=new URLSearchParams(location.search),preview=query.get('visualPreview')==='1';
 const pathname=location.pathname;const isMain=/\/miniapp\/(?:index\.html)?$/.test(pathname)||pathname==='/miniapp';
 /* MMTRADE_AUDIT_FIX_R1_BRIDGE_SLUG: align content bridge with editor page slugs. */
 const view=query.get('view');
-const slug=pathname.includes('/eplanet/')?'eplanet':pathname.includes('/learning/stage2')?'stage2':pathname.includes('/learning/')?'academy':pathname.includes('/profile/')?'profile':pathname.includes('/support/')?'support':pathname.includes('/copytrade-academy/')?'copytrade-academy':pathname.includes('/mmtrade-r3-preview/')?'mmtrade10x':pathname.includes('/copy-trading')?'copy-trading':pathname.includes('/crypto')?'crypto':pathname.includes('/challenge')?'challenge':view==='mmtrade10x'?'mmtrade10x':view==='academy'?'academy':view==='profile'?'profile':'index';
+const slug=pathname.startsWith('/miniapp/p74/challenge10x-guide/')?'challenge10x-guide':pathname.includes('/eplanet/')?'eplanet':pathname.includes('/learning/stage2')?'stage2':pathname.includes('/learning/')?'academy':pathname.includes('/profile/')?'profile':pathname.includes('/support/')?'support':pathname.includes('/copytrade-academy/')?'copytrade-academy':pathname.includes('/mmtrade-r3-preview/')?'mmtrade10x':pathname.includes('/copy-trading')?'copy-trading':pathname.includes('/crypto')?'crypto':pathname.includes('/challenge')?'challenge':view==='mmtrade10x'?'mmtrade10x':view==='academy'?'academy':view==='profile'?'profile':'index';
 const accepted=u=>typeof u==='string'&&(/^(https:\/\/\S+)$/.test(u)||/^\/(?!\/)\S*$/.test(u));
 const shadow={none:'none',soft:'0 2px 10px rgba(0,0,0,.12)',medium:'0 5px 18px rgba(0,0,0,.2)',strong:'0 10px 30px rgba(0,0,0,.3)'};
 const styles={fontSize:v=>v+'px',borderRadius:v=>v+'px',padding:v=>v+'px',margin:v=>v+'px',letterSpacing:v=>v+'px',width:v=>v+'px',maxWidth:v=>v+'px',minHeight:v=>v+'px',fontWeight:v=>v,opacity:v=>v,lineHeight:v=>v,textAlign:v=>v,shadow:v=>shadow[v]};
 let previewBlocks=[],selected=null,popupEl=null,observer=null;
 function safeSelect(s){if(typeof s!=='string'||!s||s.length>500)return null;try{return document.querySelector(s)}catch(e){return null}}
 function applyOne(b){if(!b||b.type!=='element'||!b.selector||b.selector.startsWith('#p74-home-config')||b.selector.startsWith('#p77-profile-config'))return;
-const el=safeSelect(b.selector);if(!el)return;if(b.deleted===true){el.dataset.mmvsHidden='1';el.style.setProperty('display','none','important');return}if(el.dataset.mmvsHidden==='1'){el.style.removeProperty('display');delete el.dataset.mmvsHidden}
+const el=safeSelect(b.selector);if(!el)return;
+ // MMTRADE_HOME_STUDIO_SINGLE_OWNER_R5: native Home steps are managed by
+ // the dedicated step editor, never by legacy generic element overrides.
+ if(slug==='index' && el.closest &&
+    el.closest('#p74-app .p74-mountain-area'))return;if(b.deleted===true){el.dataset.mmvsHidden='1';el.style.setProperty('display','none','important');return}if(el.dataset.mmvsHidden==='1'){el.style.removeProperty('display');delete el.dataset.mmvsHidden}
 if(typeof b.text==='string'){const nodes=[...el.childNodes].filter(n=>n.nodeType===3);if(nodes.length){if(nodes[0].nodeValue!==b.text)nodes[0].nodeValue=b.text;for(const n of nodes.slice(1))if(n.nodeValue!=='')n.nodeValue=''}else if(!el.children.length&&el.textContent!==b.text)el.textContent=b.text;}
 if(typeof b.href==='string'&&el.tagName==='A'&&accepted(b.href))el.setAttribute('href',b.href);
 if(typeof b.src==='string'&&el.tagName==='IMG'&&accepted(b.src))el.setAttribute('src',b.src);
@@ -54,6 +59,12 @@ function pick(e){
 if(window.__MMVS_SPATIAL_EDITING__===true)return;
 let target=e.target;if(!(target instanceof Element))return;if(target.closest('#mmvs-overlay'))return;if(target.closest('[data-mmvs-locked]'))return;
 if(target.matches?.('#p74-app,#mf62-home,#mmvs-root,#app,main.home-shell,.stage-page,.stage-shell'))return;
+const nativeStage=slug==='index'&&target.closest?.('#p74-app .p74-mountain-area .p74-step');
+if(nativeStage){
+ e.preventDefault();e.stopImmediatePropagation();
+ window.parent.postMessage({type:'MMVS_HOME_NATIVE_STEP',step:Number(nativeStage.dataset.step)},location.origin);
+ return;
+}
 const sel=uniqueSelector(target);if(!sel||sel.length>500)return;e.preventDefault();e.stopImmediatePropagation();if(selected)selected.style.removeProperty('outline');selected=target;if(!window.__MMVS_SPATIAL_R4__)selected.style.setProperty('outline','2px dashed #46e7ad','important');
 const textNodes=[...target.childNodes].filter(x=>x.nodeType===3);const info={selector:sel,tag:target.tagName,text:textNodes.length?textNodes[0].nodeValue:target.children.length?'':target.textContent?.slice(0,3000),href:target.getAttribute('href'),src:target.getAttribute('src')};window.parent.postMessage({type:'MMVS_SELECT',element:info},location.origin)}
 

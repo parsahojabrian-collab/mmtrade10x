@@ -1,0 +1,27 @@
+/* MMTRADE R4 — a distinct operational team layout; prior forms/handlers remain intact */
+body.mm-r4-team{background:linear-gradient(150deg,#04101d,#0c2535 64%,#071520)!important;color:#edfbf8!important;font-family:'DoranFaNum',Vazirmatn,Tahoma,Arial,sans-serif!important}
+body.mm-r4-team main{max-width:1400px!important;margin:0 auto!important;padding:clamp(14px,2.6vw,36px)!important}
+body.mm-r4-team .mm-r4-team-brand{display:flex;gap:14px;align-items:center;padding:7px 2px 16px;color:#93d8cb;letter-spacing:2px;font:800 11px/1.5 Arial,sans-serif}
+body.mm-r4-team .mm-r4-team-mark{width:48px;height:48px;display:grid;place-items:center;color:#073529;background:linear-gradient(135deg,#83fbd6,#3bc8a7);font:900 17px/1.2 Arial,sans-serif;letter-spacing:-1px;border-radius:14px;box-shadow:0 13px 28px #24dba83a}
+body.mm-r4-team main>h1{background:radial-gradient(circle at 80% 50%,#27666355,transparent 40%),linear-gradient(120deg,#122e43,#0c1c30)!important;color:#f6fffa!important;border:1px solid #3d6c79!important;border-radius:24px!important;box-shadow:0 20px 58px #0007!important;padding:30px clamp(18px,2.7vw,36px)!important;margin:0 0 19px!important;font-size:clamp(24px,3vw,38px)!important}
+body.mm-r4-team main>h1::after{content:'MMTRADE 10X / TEAM OPERATIONS'!important;color:#73ebc6!important;letter-spacing:1.3px}
+body.mm-r4-team .mm-r4-team-nav{position:sticky;top:0;z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;margin:0 0 20px;background:#0a1a2be9;border:1px solid #305465;border-radius:16px;backdrop-filter:blur(12px);box-shadow:0 12px 35px #0005}
+body.mm-r4-team .mm-r4-team-nav .mm-r4-team-tab{min-height:42px!important;border:1px solid #3b6a6b!important;background:#172f40!important;color:#c8e9e4!important;border-radius:11px!important;padding:9px 17px!important;box-shadow:none!important}
+body.mm-r4-team .mm-r4-team-nav .mm-r4-team-tab:hover,body.mm-r4-team .mm-r4-team-nav .mm-r4-team-tab[aria-current=location]{background:#185345!important;border-color:#5fd0ac!important;color:#f0fff9!important}
+body.mm-r4-team main>.card,body.mm-r4-team #app>.card{background:linear-gradient(150deg,#112a3b,#0b1b2c)!important;border:1px solid #315363!important;border-radius:21px!important;box-shadow:0 18px 50px #0005!important;padding:clamp(16px,2vw,28px)!important}
+body.mm-r4-team .card h2,body.mm-r4-team .card h3{color:#95f3d0!important;border-bottom:1px solid #305e69!important;font-size:18px!important;padding-bottom:12px!important}
+body.mm-r4-team input:not([type=checkbox]):not([type=radio]),body.mm-r4-team textarea,body.mm-r4-team select{background:#071928!important;border:1px solid #3b6570!important;color:#effefa!important;min-height:44px!important;border-radius:12px!important;padding:10px 15px!important;box-shadow:none!important}
+body.mm-r4-team button:not(.mm-r4-team-tab){background:linear-gradient(135deg,#32c39c,#6eebc1)!important;color:#08352c!important;border:1px solid #61ddaf!important;border-radius:12px!important;box-shadow:none!important;font-weight:800!important}
+body.mm-r4-team .wrap{border:1px solid #335a68!important;border-radius:17px!important;max-width:100%;overflow-x:auto;background:#0b1e2e!important}
+body.mm-r4-team th{background:#163649!important;color:#c4e9e8!important;border-bottom:1px solid #365b66!important;padding:14px!important}
+body.mm-r4-team td{background:#101f2f!important;border-bottom:1px solid #274b59!important;color:#e7f5f2!important;padding:13px!important}
+body.mm-r4-team tbody tr:hover td{background:#1b3a49!important}
+body.mm-r4-team .mm-r4-team-tabletools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px;padding:12px;background:#142f3f;border:1px solid #385d68;border-radius:14px}
+body.mm-r4-team .mm-r4-team-tabletools strong{font-size:12px;color:#8bf5ca}
+body.mm-r4-team .mm-r4-team-tabletools input{max-width:330px!important;min-height:39px!important}
+body.mm-r4-team .mm-r4-team-counter{margin-inline-start:auto;font-size:12px;color:#aecbd0}
+body.mm-r4-team .mm-r4-team-hidden{display:none!important}
+body.mm-r4-team :is(button,a,input,select,textarea):focus-visible{outline:3px solid #a5ffe0!important;outline-offset:3px!important}
+body.mm-r4-team #app>.card{scroll-margin-top:100px}
+@media(max-width:680px){body.mm-r4-team main>h1{border-radius:18px!important}body.mm-r4-team .mm-r4-team-nav{position:relative}body.mm-r4-team .mm-r4-team-nav .mm-r4-team-tab{flex:1 1 130px}body.mm-r4-team .mm-r4-team-tabletools input{max-width:100%!important;width:100%}}
+@media(prefers-reduced-motion:reduce){body.mm-r4-team *,body.mm-r4-team *:before,body.mm-r4-team *:after{transition:none!important;animation:none!important}}

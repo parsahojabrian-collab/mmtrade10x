@@ -1,0 +1,18 @@
+
+/* Reserved visual space for Matin and Mohammad Javad.
+   No new header, no background changes. */
+
+.mm-stages {
+  padding-top: clamp(260px, 42svh, 390px) !important;
+}
+
+/* Preserve the normal accordion layout. */
+.mm-stage {
+  position: relative;
+}
+
+@media (max-height: 600px) {
+  .mm-stages {
+    padding-top: 230px !important;
+  }
+}

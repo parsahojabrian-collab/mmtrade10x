@@ -1,0 +1,120 @@
+/* MMTrade10X — Pro Max Suite R3 / Super Admin. Progressive; business logic unchanged. */
+body.mm-admin-shell {
+  --bg:#08121b; --card:#122330; --ink:#edf8f8; --mut:#adc4cc;
+  --line:#2d4b55; --pri:#35cfa2; --ok:#52e7b0;
+  --bad:#ff8d98; --warn:#f0c782; --admin-gold:#e3c28d;
+  --mm-space-1:8px; --mm-space-2:12px; --mm-space-3:18px;
+  --mm-r-card:20px; --mm-r-input:12px; --mm-shadow:0 14px 38px rgba(0,0,0,.22);
+  color-scheme:dark; background:#08121b;
+  background-image:radial-gradient(ellipse 70% 50% at 80% -15%,#1645419c,transparent 70%),radial-gradient(ellipse 55% 40% at 0% 96%,#122838,transparent 70%);
+  font-family:var(--mm-font-ui,'DoranFaNum','Vazirmatn',Tahoma,Arial,sans-serif);
+  color:var(--ink); letter-spacing:0; line-height:1.8;
+}
+body.mm-admin-shell #app:not(.hide){grid-template-columns:260px minmax(0,1fr);min-width:0;gap:0}
+body.mm-admin-shell #app>aside{width:260px;max-width:100%;background:linear-gradient(180deg,#0b202b,#0b1722);border-inline-end:1px solid #2b5159;box-shadow:-10px 0 30px #0002;padding:17px 13px;min-width:0;overscroll-behavior:contain;overflow-y:auto;overflow-x:hidden}
+body.mm-admin-shell #app>aside>h2{font:900 23px/1.5 var(--mm-font-latin,Arial,sans-serif);letter-spacing:.12em;margin:0 0 10px;padding:9px 13px 16px;color:#71ebc8}
+body.mm-admin-shell #app>main{padding:clamp(14px,2.5vw,34px);max-width:100%;min-width:0;overflow-x:clip}
+body.mm-admin-shell #app>main>header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:19px 24px;min-height:102px;margin-bottom:22px;border:1px solid #365762;border-radius:20px;background:linear-gradient(115deg,rgba(27,64,69,.92),rgba(13,31,45,.95));box-shadow:var(--mm-shadow)}
+body.mm-admin-shell #app>main>header h1{font-size:clamp(19px,2.3vw,29px);font-weight:800;line-height:1.5;overflow-wrap:anywhere;color:#f5fffc}
+body.mm-admin-shell #app>main>header .mm-admin-eyebrow{color:#83e8c9;font-size:11px;font-weight:700;letter-spacing:.4px}
+body.mm-admin-shell #app>main>header #who{color:#b7cbd0;font-size:12px;overflow-wrap:anywhere}
+body.mm-admin-shell #app>main #view{min-width:0;max-width:100%;color:#eaf5f3}
+body.mm-admin-shell #view>.card,body.mm-admin-shell #view .card,body.mm-admin-shell #drawer .card{background:linear-gradient(150deg,#132733,#101e2c);border:1px solid #2c4c56;border-radius:var(--mm-r-card);box-shadow:var(--mm-shadow);color:var(--ink)}
+body.mm-admin-shell #view .grid{gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr))}
+body.mm-admin-shell #view .stat{position:relative;isolation:isolate;overflow:hidden;min-height:116px}
+body.mm-admin-shell #view .stat:before{content:"";position:absolute;inset-inline-start:16px;top:14px;width:38px;height:3px;background:linear-gradient(90deg,#4beab7,#6cbcf2);border-radius:30px}
+body.mm-admin-shell #view .stat b{font-size:clamp(23px,2.3vw,31px);color:#f3fdf9;font-variant-numeric:tabular-nums;margin-top:14px}
+body.mm-admin-shell #view h2,body.mm-admin-shell #view h3{line-height:1.5;letter-spacing:-.02em;color:#f2fcfa}
+body.mm-admin-shell .mut,body.mm-admin-shell #view .mut{color:#acc1cc}
+body.mm-admin-shell #view .tag{background:#152f3b;border:1px solid #42626d;color:#d8ecec;font-weight:600;padding:3px 10px}
+body.mm-admin-shell #view .tag.ok{background:#10372e;border-color:#2a7d62;color:#8cf9ce}
+body.mm-admin-shell #view .tag.warn{background:#382e21;border-color:#806039;color:#f7d7a6}
+body.mm-admin-shell #view .tag.bad{background:#38242d;border-color:#894557;color:#ffc3cb}
+body.mm-admin-shell #view .tbl,body.mm-admin-shell #view .wrap{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border-radius:14px;scrollbar-width:thin}
+body.mm-admin-shell #view table{border-collapse:separate;border-spacing:0;max-width:100%;width:100%;font-variant-numeric:tabular-nums}
+body.mm-admin-shell #view thead{background:#193240}
+body.mm-admin-shell #view th{font-size:12px;color:#b8dae0;letter-spacing:.1px;font-weight:750;position:relative}
+body.mm-admin-shell #view th,body.mm-admin-shell #view td{padding:12px 14px;border-bottom:1px solid #284550;vertical-align:middle}
+body.mm-admin-shell #view tbody tr:hover{background:#18333d}
+body.mm-admin-shell #view tbody tr:nth-child(even){background-color:#ffffff04}
+body.mm-admin-shell #view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),body.mm-admin-shell #login input{background:#0a1a26;color:#f0fbf7;border:1px solid #45636d;border-radius:var(--mm-r-input);min-height:44px;padding:10px 13px;max-width:100%;outline-offset:2px}
+body.mm-admin-shell #view :is(input,select,textarea)::placeholder,body.mm-admin-shell #login input::placeholder{color:#8aaab7}
+body.mm-admin-shell :is(input,select,textarea,button,a,[tabindex]):focus-visible{outline:3px solid #8df4d6;outline-offset:3px}
+body.mm-admin-shell #view :is(input[type=checkbox],input[type=radio]){accent-color:#42e0af;min-height:18px;min-width:18px}
+body.mm-admin-shell :is(#view,#app>main>header,#drawer) button{min-height:42px;border-radius:11px;padding:9px 15px;font-weight:700;transition:background-color .16s,border-color .16s,transform .16s;touch-action:manipulation}
+body.mm-admin-shell :is(#view,#app>main>header,#drawer) button:not(.sec):not(.bad){color:#06261f;background:linear-gradient(125deg,#36c79c,#69e8be);border:1px solid #61e5bc}
+body.mm-admin-shell :is(#view,#app>main>header,#drawer) button.sec{background:#18313f;color:#e9f6f4;border:1px solid #436470}
+body.mm-admin-shell :is(#view,#app>main>header,#drawer) button.bad{background:#65333f;color:#fff0f1;border:1px solid #9e5061}
+body.mm-admin-shell :is(#view,#app>main>header,#drawer) button:hover:not(:disabled){filter:brightness(1.11);transform:translateY(-1px)}
+body.mm-admin-shell :is(button,input,select,textarea):disabled{opacity:.52;cursor:not-allowed}
+body.mm-admin-shell #view .row{row-gap:11px;min-width:0}
+body.mm-admin-shell #view .two{grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:16px}
+body.mm-admin-shell #view .msgs{padding:8px 2px;scrollbar-width:thin}
+body.mm-admin-shell #view .m{border:1px solid #305361;border-radius:15px;padding:11px 15px;max-width:min(88%,630px);background:#182e3e}
+body.mm-admin-shell #view .m.ADMIN{background:#1a5b51;border-color:#33947b;color:#f3fff9}
+body.mm-admin-shell #view .m.SYSTEM{background:#1b2935;color:#bdd1d7;border-style:dashed}
+body.mm-admin-shell #view .ti.on{background:#164a43;box-shadow:inset -3px 0 #53e6b8}
+body.mm-admin-shell #app>aside #nav.tenx-p51-tree{display:grid;gap:7px}
+body.mm-admin-shell #app>aside #nav .tenx-p51-group{background:#102632;border:1px solid #2a4c59;border-radius:13px;overflow:hidden}
+body.mm-admin-shell #app>aside #nav .tenx-p51-head{background:transparent;color:#d5e9ec;min-height:44px;border:0;border-radius:0;display:flex;gap:8px;padding:10px 12px;align-items:center;width:100%;font-size:12px;text-align:right;cursor:pointer}
+body.mm-admin-shell #app>aside #nav .tenx-p51-head:hover{background:#1b404b;color:#fff}
+body.mm-admin-shell #app>aside #nav .tenx-p51-count{margin-inline-start:auto;color:#8bcfbf;font-size:11px;font-variant-numeric:tabular-nums}
+body.mm-admin-shell #app>aside #nav .tenx-p51-children{padding:0 5px 7px}
+body.mm-admin-shell #app>aside #nav a{display:block;margin:3px 4px;padding:10px 12px;min-height:42px;border-radius:9px;font-size:12px;font-weight:550;color:#c5dce0;text-decoration:none;overflow-wrap:anywhere}
+body.mm-admin-shell #app>aside #nav a:hover{background:#234854;color:#f4fffe}
+body.mm-admin-shell #app>aside #nav a.on{background:#1b594d;color:#edfff7;box-shadow:inset -3px 0 #69ebbf}
+body.mm-admin-shell #app>aside #nav .tenx-p51-group[data-open="true"]{border-color:#437a72}
+body.mm-admin-shell #drawer{backdrop-filter:blur(8px);background:rgba(2,12,19,.72)}
+body.mm-admin-shell #drawer .card{max-width:min(540px,100%);overflow:auto;border-radius:20px 0 0 20px}
+body.mm-admin-shell #toast{position:fixed;border-radius:13px;border:1px solid #408875;background:#163a37;color:#effff8;padding:13px 19px;box-shadow:0 16px 42px #0008}
+body.mm-admin-shell #login .card{background:linear-gradient(145deg,#162f3c,#0b1c29);border:1px solid #3c686c;border-radius:23px;padding:28px;box-shadow:0 25px 65px #0007}
+body.mm-admin-shell #login button{min-height:46px;background:#43d8ae;color:#05231d;font-weight:800;border-radius:12px}
+/* Suite-specific navigation search: works with dynamically generated P51 tree. */
+body.mm-admin-shell #app>aside .mm-suite-navbox{padding:3px 4px 13px;display:grid;gap:6px}
+body.mm-admin-shell #app>aside .mm-suite-nav-label{font-size:11px;letter-spacing:.4px;font-weight:700;color:#99c7c6}
+body.mm-admin-shell #app>aside input.mm-suite-search{width:100%;min-height:44px;background:#081b28;border:1px solid #3c6672;color:#f6fffc;border-radius:12px;padding:11px 13px;font:inherit;font-size:13px}
+body.mm-admin-shell #app>aside input.mm-suite-search::placeholder{color:#86a8b2}
+body.mm-admin-shell #app>aside .mm-suite-search-info{font-size:11px;color:#83bfb4;min-height:16px}
+body.mm-admin-shell #app>aside #nav.mm-suite-searching .tenx-p51-children{display:block!important;max-height:none!important;visibility:visible!important}
+body.mm-admin-shell #app>aside #nav.mm-suite-searching .mm-suite-filtered{display:none!important}
+body.mm-admin-shell .mmu6-panel,body.mm-admin-shell .r10-manager,body.mm-admin-shell .mmvs-studio{color:var(--ink)}
+body.mm-admin-shell #view :is(.mmu6-panel,.mmu6-preview,.r10-panel){border-color:#3a605f;border-radius:18px}
+body.mm-admin-shell #view :is(.mmu6-head,.r10-hero){border-radius:18px}
+body.mm-admin-shell #view :is(.mmvs-panel,.mmvs-toolbar,.mmvs-sidebar,.mmvs-inspector){border-color:#3d5c66}
+body.mm-admin-shell #view :is(.p74-objects,.p74-canvas,.p74-stage,.mmvs-preview-frame){isolation:isolate}
+body.mm-admin-shell #view :is(.mmvs-panel,.r10-manager,.mmu6-studio) :is(input,select,textarea){font:inherit}
+body.mm-admin-shell .mm-suite-reduced{animation:none!important;transition:none!important}
+@media(max-width:1100px){body.mm-admin-shell #app:not(.hide){grid-template-columns:220px minmax(0,1fr)}body.mm-admin-shell #app>aside{width:220px}body.mm-admin-shell #view .two{grid-template-columns:1fr}}
+@media(max-width:800px){
+ body.mm-admin-shell #app:not(.hide){display:grid;grid-template-columns:minmax(0,1fr)!important}
+ body.mm-admin-shell #app>aside{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;box-shadow:none;padding:10px;border-inline-end:0;border-bottom:1px solid #385b61;border-radius:0}
+ body.mm-admin-shell #app>aside>h2{font-size:17px;display:block;margin-bottom:5px;padding:4px 8px;color:#7feccc}
+ body.mm-admin-shell #app>aside .mm-suite-navbox{max-width:100%;padding:5px 6px 10px}
+ body.mm-admin-shell #app>aside #nav{max-height:min(34vh,300px);overflow:auto!important;display:flex;gap:7px;scrollbar-width:thin}
+ body.mm-admin-shell #app>aside #nav.tenx-p51-tree{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start}
+ body.mm-admin-shell #app>aside #nav .tenx-p51-group{min-width:190px;max-width:230px;flex:0 0 auto}
+ body.mm-admin-shell #app>main{padding:14px 12px}
+ body.mm-admin-shell #app>main>header{padding:14px 16px;border-radius:14px;min-height:0}
+ body.mm-admin-shell #view .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.mm-admin-shell #view .stat{min-height:100px}
+ body.mm-admin-shell #view :is(.card,.mmu6-panel,.mmu6-preview){padding:clamp(11px,3vw,20px)}
+ body.mm-admin-shell #view .row{min-width:0;flex-wrap:wrap}
+ body.mm-admin-shell #view table{font-size:12px}
+ body.mm-admin-shell #view th,body.mm-admin-shell #view td{padding:10px}
+ body.mm-admin-shell #view :is(button,input,textarea,select){max-width:100%}
+ body.mm-admin-shell #view :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}
+ body.mm-admin-shell #drawer .card{border-radius:14px 0 0 14px}
+}
+@media(max-width:440px){body.mm-admin-shell #view .grid{grid-template-columns:1fr}body.mm-admin-shell #app>main>header{display:grid}body.mm-admin-shell #app>main>header h1{font-size:20px}}
+@media(prefers-reduced-motion:reduce){body.mm-admin-shell *,body.mm-admin-shell *::before,body.mm-admin-shell *::after{transition:none!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Existing P54/R5 styles use !important: override shared shells only, never preview geometry. */
+body.mm-admin-shell{--bg:#08121b!important;--card:#122330!important;--ink:#edf8f8!important;--mut:#adc4cc!important;--line:#2d4b55!important;--pri:#35cfa2!important}
+body.mm-admin-shell #app:not(.hide){grid-template-columns:260px minmax(0,1fr)!important}
+body.mm-admin-shell #app>aside{background:linear-gradient(180deg,#0b202b,#0b1722)!important;border-color:#2b5159!important}
+body.mm-admin-shell #app>main>header{background:linear-gradient(115deg,rgba(27,64,69,.92),rgba(13,31,45,.95))!important;border-color:#365762!important;border-radius:20px!important;padding:19px 24px!important}
+body.mm-admin-shell #view .card{background:linear-gradient(150deg,#132733,#101e2c)!important;border-color:#2c4c56!important;border-radius:20px!important}
+body.mm-admin-shell #app>aside #nav .tenx-p51-group{background:#102632!important;border-color:#2a4c59!important}
+body.mm-admin-shell #app>aside #nav a.on{background:#1b594d!important;color:#edfff7!important}
+body.mm-admin-shell #app>aside #nav a.mm-suite-filtered{display:none!important}
+@media(max-width:1100px) and (min-width:801px){body.mm-admin-shell #app:not(.hide){grid-template-columns:220px minmax(0,1fr)!important}}
+@media(max-width:800px){body.mm-admin-shell #app:not(.hide){grid-template-columns:minmax(0,1fr)!important}body.mm-admin-shell #app>aside{position:relative!important;height:auto!important;max-height:none!important;overflow:visible!important;width:100%!important}body.mm-admin-shell #app>main>header{padding:14px 16px!important;border-radius:14px!important}}

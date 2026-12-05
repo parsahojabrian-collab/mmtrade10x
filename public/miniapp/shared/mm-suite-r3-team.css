@@ -1,0 +1,22 @@
+/* MMTrade10X — Pro Max Suite R3 / Team administration. */
+:root{--mm-suite-bg:#09151e;--mm-suite-panel:#142733;--mm-suite-line:#32535c;--mm-suite-accent:#4ddcb1;--mm-suite-muted:#b0c6ca}
+body{background:radial-gradient(ellipse 80% 40% at 75% -14%,#164a44,transparent 70%),var(--mm-suite-bg)!important;color:#f0fbfa!important;font-family:'DoranFaNum','Vazirmatn',Tahoma,Arial,sans-serif!important;line-height:1.85;min-width:0}
+body main{max-width:1260px;margin:auto;padding:clamp(14px,2.5vw,32px);min-width:0}
+body h1{font-weight:850;color:#8af1cf!important;line-height:1.5;font-size:clamp(22px,2.4vw,31px)}
+body h2,body h3{color:#f0fbfa;line-height:1.5}
+body .card{background:linear-gradient(150deg,#132d37,#10212d)!important;border:1px solid var(--mm-suite-line)!important;border-radius:20px!important;box-shadow:0 12px 34px #0003!important;padding:clamp(14px,2.1vw,24px)!important}
+body .muted{color:var(--mm-suite-muted)!important}
+body :is(input:not([type=checkbox]),select,textarea){min-height:44px;background:#0a1c29!important;color:#f3fcfc!important;border:1px solid #466874!important;border-radius:11px!important;padding:11px 13px;max-width:100%;font-size:max(14px,1em)}
+body :is(button,[role=button]){min-height:44px;background:linear-gradient(135deg,#2fc79c,#64e5b9)!important;color:#07231d!important;border:1px solid #54dcb0!important;border-radius:11px!important;font-weight:750;cursor:pointer;touch-action:manipulation;padding:10px 15px}
+body button:disabled{opacity:.55!important;cursor:not-allowed}
+body :is(button,input,select,textarea,a):focus-visible{outline:3px solid #9cf5da!important;outline-offset:3px}
+body .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0}
+body .wrap{max-width:100%;overflow-x:auto;scrollbar-width:thin;border:1px solid #315560;border-radius:14px}
+body table{width:100%;border-collapse:separate;border-spacing:0;max-width:100%;font-variant-numeric:tabular-nums}
+body thead{background:#203e48}
+body th,body td{padding:12px;border-bottom:1px solid #2b4c52;text-align:right;vertical-align:middle}
+body th{color:#b7d4d9;font-weight:700}
+body tbody tr:hover{background:#1b3a40}
+body .ok{color:#75f2bb!important}body .bad{color:#ff9cab!important}
+@media(max-width:700px){body main{padding:12px}body .row>*{max-width:100%}body .card{border-radius:14px!important}body table{font-size:12px}body :is(input,select,textarea){font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{animation-duration:.01ms!important;transition:none!important}}

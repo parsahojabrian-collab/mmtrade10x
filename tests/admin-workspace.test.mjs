@@ -5,14 +5,16 @@ import { runInNewContext } from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const workspace=read('public/miniapp/p74/studio/admin-workspace.js');
 const studio=read('public/miniapp/p74/studio/studio.js');
+const previewGuard=studio.match(/function isPublishedHomePreview\(\)\{[^}]+\}/)?.[0];
+assert.ok(previewGuard, 'published-preview write guard must exist');
 const operations=studio.slice(studio.indexOf('function setOperation('),studio.indexOf('async function loadPopups('));
 function controller(extra={}){
  const controls={save:{},publish:{},reload:{}};
- const scope={reviewSnapshot:null,document:{querySelector:()=>null},busy:false,canWrite:()=>true,page:'index',pageRequestId:1,title:'First',blocks:[{type:'text',text:'First'}],initial:'',
+ const scope={reviewSnapshot:null,previewPublishedHome:false,updatePreviewSourceToggle(){},document:{querySelector:()=>null},busy:false,canWrite:()=>true,page:'index',pageRequestId:1,title:'First',blocks:[{type:'text',text:'First'}],initial:'',
   editor:{hasDraft:true,revision:'a'.repeat(64)},window:{},clone:structuredClone,validateAllBlocks(){},syncDirty(){},toast(){},confirm:()=>true,
   $:id=>controls[id],loadPage:async()=>{},...extra};
  scope.dirty=()=>JSON.stringify({title:scope.title,blocks:scope.blocks})!==scope.initial;
- runInNewContext(operations,scope);return scope;
+ runInNewContext(`${previewGuard}\n${operations}`,scope);return scope;
 }
 
 test('workspace blocks leaving during save and asks before discarding edits',()=>{
@@ -46,9 +48,13 @@ test('content and layout use exactly one publication request with both revision 
  assert.equal(requests.length,1);assert.equal(requests[0].path,'/content/pages/index/publish');
  assert.equal(requests[0].body.spatialExpectedRevision,4);assert.equal(requests[0].body.expectedRevision,'a'.repeat(64));
 });
-test('Object Studio cancellation preserves its unsaved configuration',()=>{
- const admin=read('apps/api/public/admin.html');const start=admin.indexOf('function close(force=false){');const code=admin.slice(start,admin.indexOf('\nfunction validate(){',start));
- const config={brand:'Unsaved'};let removed=false;
- const scope={modal:{remove(){removed=true}},config,operation:false,objectDirty:()=>true,confirm:()=>false};runInNewContext(code,scope);
- assert.equal(scope.close(),false);assert.equal(removed,false);assert.equal(scope.config,config);
+test('management navigation respects the unified workspace unsaved-change guard',async()=>{
+ const admin=read('apps/api/public/admin.html');
+ const navigate=admin.slice(admin.indexOf('async function navigateManagement('),admin.indexOf('async function boot(){'));
+ const calls=[];
+ const scope={window:{MMAdminWorkspace:{canLeave:()=>false}},show:async id=>calls.push(id),selectedStudioPage:'profile'};
+ runInNewContext(navigate,scope);
+ await scope.navigateManagement('objectStudio');
+ assert.deepEqual(calls,[]);
+ assert.equal(scope.selectedStudioPage,'profile');
 });

@@ -1,3 +1,9 @@
+@font-face{font-family:'MM-Peyda-FaNum';src:url('/miniapp/p74/mm-uux-r1/fonts/peyda/fanum/PeydaWebFaNum-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'MM-Peyda-FaNum';src:url('/miniapp/p74/mm-uux-r1/fonts/peyda/fanum/PeydaWebFaNum-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'MM-Peyda-FaNum';src:url('/miniapp/p74/mm-uux-r1/fonts/peyda/fanum/PeydaWebFaNum-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'MM-Peyda-FaNum';src:url('/miniapp/p74/mm-uux-r1/fonts/peyda/fanum/PeydaWebFaNum-ExtraBold.woff2') format('woff2');font-style:normal;font-weight:800;font-display:swap}
+@font-face{font-family:'MM-Peyda-FaNum';src:url('/miniapp/p74/mm-uux-r1/fonts/peyda/fanum/PeydaWebFaNum-Black.woff2') format('woff2');font-style:normal;font-weight:900;font-display:swap}
+
 :root{
   color-scheme:dark;
   --academy-bg:#031710;
@@ -9,11 +15,11 @@
   --academy-gold-bright:#ffe6a3;
   --academy-text:#f7f5eb;
   --academy-muted:#d0d9d0;
-  font-family:Doran,IRANSans,Tahoma,sans-serif;
+  font-family:MM-Peyda-FaNum,Tahoma,sans-serif;
 }
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--academy-bg);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;min-height:100dvh;color:var(--academy-text);background:var(--academy-bg);font-family:Doran,IRANSans,Tahoma,sans-serif;overflow-x:hidden}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--academy-text);background:var(--academy-bg);font-family:MM-Peyda-FaNum,Tahoma,sans-serif;overflow-x:hidden}
 button,a{font:inherit}
 .academy-page{position:relative;isolation:isolate}
 .academy-atmosphere{
@@ -871,3 +877,23 @@ button,a{font:inherit}
     margin-bottom:0!important;
   }
 }
+
+/* R5 native academy layout: reading hierarchy; existing stages and lessons are dynamic. */
+.academy-shell{max-width:1120px;padding-bottom:max(122px,calc(100px + env(safe-area-inset-bottom,0px)))}
+.academy-header{padding-block:clamp(14px,2.5vw,28px);border-bottom:1px solid #94f1c32d}
+.academy-heading h1{font-size:clamp(25px,3.8vw,42px);line-height:1.4;text-wrap:balance}
+.academy-stages-wrap{max-width:980px;min-width:0}
+.academy-stage-card,.stage-card{min-width:0;overflow-wrap:anywhere}
+.academy-cta{min-height:48px;touch-action:manipulation}
+.academy-page :is(button,a):focus-visible{outline:3px solid #9effd5;outline-offset:3px}
+@media(min-width:960px){.academy-shell{padding-inline:32px}.academy-stages{gap:16px}.academy-header{margin-bottom:14px}}
+@media(max-width:380px){.academy-shell{padding-inline:10px}.academy-stages{gap:9px}}
+
+/* MMTRADE UUPM accessibility, real seven-stage flow. */
+.academy-page .academy-stages{min-width:0;gap:clamp(8px,1.3vw,15px)}
+.academy-page .academy-stages :is(button,a){touch-action:manipulation;min-height:44px}
+.academy-page .academy-stages :is(button,a):focus-visible{outline:3px solid #abffe0;outline-offset:3px}
+.academy-page :is(.stage-card,.academy-modal-panel){overflow-wrap:anywhere}
+.academy-page .academy-modal-panel{max-height:calc(100dvh - env(safe-area-inset-top,0px) - 28px);overflow-y:auto;overscroll-behavior:contain;}
+@media(max-width:480px){.academy-page .academy-stages{gap:8px}.academy-page .academy-shell{padding-inline:clamp(10px,3vw,17px)}}
+@media(prefers-reduced-motion:reduce){.academy-page :is(.academy-cta,.stage-card,.academy-modal){transition:none!important}}

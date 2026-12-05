@@ -379,8 +379,6 @@ footer {
 .academy-completion>div{flex:1;min-width:150px}
 .academy-completion strong{font-size:11px}
 .academy-completion p{font-size:9px;line-height:1.8;color:var(--muted);margin:5px 0 0}
-.academy-complete-btn{background:linear-gradient(135deg,#8bffb5,#25dc76)!important;color:#07140c!important;border:0!important}
-.academy-complete-btn.is-completed{background:rgba(57,255,136,.1)!important;color:var(--accent)!important;border:1px solid rgba(57,255,136,.25)!important;box-shadow:none!important}
 .academy-complete-btn:disabled,.academy-open-btn:disabled{opacity:.55}
 #academy-content>.home-message{padding:16px;border:1px solid rgba(57,255,136,.13);border-radius:13px;background:rgba(57,255,136,.035);line-height:2}
 @media(max-width:390px){

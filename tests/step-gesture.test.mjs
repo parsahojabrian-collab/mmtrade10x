@@ -48,13 +48,14 @@ test('pinch movement also changes the position, with clipping prevention',()=>{
  const b=boxes(375),p=g.stepPinch(old,1.2,25,-120,b.stage,b.mountain);
  assert.ok(p.top<old.top);assert.ok(p.right<old.right);assert.ok(within(p,b));
 });
-test('editing panel allows negative top and flexible dimensions',()=>{
- const html=readFileSync(new URL('../apps/api/public/admin.html',import.meta.url),'utf8');
+test('Home editing gestures allow negative top and flexible dimensions without clipping',()=>{
+ const html=readFileSync(new URL('../public/miniapp/p74/home.js',import.meta.url),'utf8');
  const css=readFileSync(new URL('../public/miniapp/p74/home.css',import.meta.url),'utf8');
- assert.match(html,/top:\[-178\.57,171\.57\]/);
- assert.match(html,/width:\[18,95\]/);
- assert.match(html,/height:\[7,28\]/);
- assert.match(html,/stepNormalize\(item\.position\)/);
+ assert.match(html,/const minTop=\(stage\.top-mountain\.top\)\*100\/mountain\.height/);
+ assert.match(html,/const maxTop=\(stage\.bottom-mountain\.top\)\*100\/mountain\.height-size\.height/);
+ assert.match(html,/stepWithinStage\(/);
+ assert.match(html,/STEP_GEOMETRY\.widthMin/);
+ assert.match(html,/STEP_GEOMETRY\.heightMax/);
  assert.match(css,/\.p76-step-resize-grip/);
  assert.match(css,/min-height:0!important/);
 });

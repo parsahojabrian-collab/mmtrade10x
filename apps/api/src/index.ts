@@ -1,8 +1,14 @@
+import { createRegistrationAuto } from './eplanet-registration-auto.js';
+import { eplanetVerifyOwnership } from './eplanet-member-check.js';
+import { registerMaintenanceRoutes } from './maintenance-routes.js';
+/* CH10X_FINAL_STUDIO_R1 CONTENT_API */
 import { recordStudioRelease, studioReleaseKey } from './studio-releases.js';
 import { contentRevision, assertContentRevision, withContentLock, ContentConflict } from './content-workflow.js';
 import { authenticateTeamAdmin } from './team-auth-p37.js';
 import { randomInt as quizCryptoRandomInt } from 'node:crypto';
+import { registerEplanetDepositEngineR1 } from './eplanet-deposit-vps-r2.js';
 import 'dotenv/config';
+import { createEplanetIbClient, EplanetIbError } from './eplanet-ib-client.js';
 import { timingSafeEqual, createHash as mmChallengeHash } from 'node:crypto';
 import Fastify from 'fastify';
 import fastifyStatic from '@fastify/static';
@@ -309,6 +315,8 @@ const p60OwnerOnly=async(request:FastifyRequest,reply:FastifyReply)=>{
   }
   return true;
 };
+// MMTRADE_MAINTENANCE_ROUTER_SAFE_R2
+registerMaintenanceRoutes(app, p60OwnerOnly);
 app.get('/admin/p60/section-admins',async(request,reply)=>{
   if(!(await p60OwnerOnly(request,reply)))return;
   const accounts=await prisma.adminUser.findMany({orderBy:{createdAt:'asc'},select:{id:true,email:true,role:true,isActive:true,createdAt:true}});
@@ -1411,16 +1419,438 @@ app.get('/admin/bot/logs', { preHandler: botControlGuard }, async (request: any,
 });
 // END SUPER_ADMIN_BOT_CONTROL_V1
 
+// MMTRADE_GLOBAL_PROMAX_R5_METRICS_BEGIN
+// Protected by the existing admin identity/session guard and SUPER_ADMIN check.
+let mmproCpuSample: { idle:number; total:number } | null = null;
+app.get('/admin/system/metrics', {
+  preHandler: botControlGuard,
+  config: { rateLimit: { max: 30, timeWindow: '1 minute' } }
+}, async (_request: any, reply: any) => {
+  reply.header('Cache-Control','no-store');
+  const os = await import('node:os');
+  const fs = await import('node:fs');
+  const next = os.cpus().reduce((v,c) => {
+    v.idle += c.times.idle;
+    v.total += Object.values(c.times).reduce((s,t)=>s+t,0);
+    return v;
+  }, {idle:0,total:0});
+  let cpuPercent: number | null = null;
+  if(mmproCpuSample){
+    const totalDelta=next.total-mmproCpuSample.total;
+    const idleDelta=next.idle-mmproCpuSample.idle;
+    if(totalDelta>0)cpuPercent=Math.max(0,Math.min(100,Math.round((1-idleDelta/totalDelta)*1000)/10));
+  }
+  mmproCpuSample=next;
+  const total=os.totalmem();
+  let available=os.freemem();
+  try {
+    const meminfo=fs.readFileSync('/proc/meminfo','utf8');
+    const match=/^MemAvailable:\s+(\d+)\s+kB/m.exec(meminfo);
+    if(match)available=Number(match[1])*1024;
+  } catch { /* OS fallback is freemem() */ }
+  const used=Math.max(0,Math.min(total,total-available));
+  return {
+    timestamp:new Date().toISOString(),
+    cpuPercent,
+    ramTotalBytes:total,
+    ramUsedBytes:used,
+    ramPercent:total>0?Math.round(used/total*1000)/10:null,
+    cores:os.cpus().length
+  };
+});
+// MMTRADE_GLOBAL_PROMAX_R5_METRICS_END
+
+
 
 // TENX_BOT_CONFIG_API_V1
 const BOT_CONFIG_KEY = 'BOT_CONTROL_CONFIG';
 
+// MMTRADE_BOT_MESSAGES_R7 API CATALOG
+const MM_R7_MESSAGE_CATALOG = [
+  {
+    "id": "main_menu_intro",
+    "group": "مسیر ورود",
+    "label": "پیام بین خوشامدگویی و کارت Mini App",
+    "default": "✅ ثبت‌نام اولیه شما انجام شده است. برای ورود به فضای اختصاصی MMTrade10X از دکمه زیر استفاده کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_7a1e151dbd08e",
+    "group": "ثبت‌نام و رضایت",
+    "label": "برای ادامه ثبت‌نام، لازم است با پردازش اطلاعاتی که در این مسیر ارسال می‌کن",
+    "default": "برای ادامه ثبت‌نام، لازم است با پردازش اطلاعاتی که در این مسیر ارسال می‌کنی موافقت کنی. شماره تلفن فقط پس از اقدام خودت و با دکمه رسمی تلگرام دریافت می‌شود. متن سیاست حریم خصوصی باید پیش از استقرار نهایی در وب‌سایت منتشر شود.",
+    "vars": []
+  },
+  {
+    "id": "msg_1db89e89dd189",
+    "group": "پشتیبانی",
+    "label": "برای ثبت‌نام و اشتراک‌گذاری امن شماره تلفن، لطفاً ربات را در گفتگوی خصوصی ",
+    "default": "برای ثبت‌نام و اشتراک‌گذاری امن شماره تلفن، لطفاً ربات را در گفتگوی خصوصی باز کن و /start را بزن.",
+    "vars": []
+  },
+  {
+    "id": "msg_a4bace1819588",
+    "group": "عضویت",
+    "label": "ثبت‌نام هنوز آماده ادامه نیست؛ کانال‌های الزامی در تنظیمات ربات مشخص نشده‌",
+    "default": "ثبت‌نام هنوز آماده ادامه نیست؛ کانال‌های الزامی در تنظیمات ربات مشخص نشده‌اند. مدیر پروژه باید REQUIRED_CHANNELS را تنظیم کند.",
+    "vars": []
+  },
+  {
+    "id": "msg_a947ea34874c9",
+    "group": "عضویت",
+    "label": "برای ادامه، ابتدا در کانال‌های الزامی عضو شو و سپس روی «بررسی مجدد عضویت» ",
+    "default": "برای ادامه، ابتدا در کانال‌های الزامی عضو شو و سپس روی «بررسی مجدد عضویت» بزن.",
+    "vars": []
+  },
+  {
+    "id": "msg_3d55d397e7009",
+    "group": "خطا و اطلاع‌رسانی",
+    "label": "در اجرای درخواست خطایی رخ داد. چند لحظه دیگر دوباره /start را بزن.",
+    "default": "در اجرای درخواست خطایی رخ داد. چند لحظه دیگر دوباره /start را بزن.",
+    "vars": []
+  },
+  {
+    "id": "msg_0cc3bc7660439",
+    "group": "عضویت",
+    "label": "کانال‌های الزامی هنوز در تنظیمات ربات تعریف نشده‌اند.",
+    "default": "کانال‌های الزامی هنوز در تنظیمات ربات تعریف نشده‌اند.",
+    "vars": []
+  },
+  {
+    "id": "msg_7229760725352",
+    "group": "عضویت",
+    "label": "بررسی عضویت انجام نشد. لطفاً بعداً تلاش کن.",
+    "default": "بررسی عضویت انجام نشد. لطفاً بعداً تلاش کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_668ec34b8f199",
+    "group": "ثبت‌نام و رضایت",
+    "label": "بدون رضایت، شماره تلفن دریافت نمی‌شود. هر زمان آماده بودی با /start می‌توا",
+    "default": "بدون رضایت، شماره تلفن دریافت نمی‌شود. هر زمان آماده بودی با /start می‌توانی ادامه بدهی.",
+    "vars": []
+  },
+  {
+    "id": "msg_7c2d83e015a7a",
+    "group": "عضویت",
+    "label": "قبل از ادامه ثبت‌نام، عضویت کانال‌های الزامی باید تأیید شود.",
+    "default": "قبل از ادامه ثبت‌نام، عضویت کانال‌های الزامی باید تأیید شود.",
+    "vars": []
+  },
+  {
+    "id": "msg_0cf7fd7192c42",
+    "group": "ثبت‌نام و رضایت",
+    "label": "برای ثبت‌نام، دکمه زیر را بزن تا شماره تلفنت را مستقیماً از طریق قابلیت رس",
+    "default": "برای ثبت‌نام، دکمه زیر را بزن تا شماره تلفنت را مستقیماً از طریق قابلیت رسمی تلگرام ارسال کنی. شماره تایپ‌شده یا شماره شخص دیگر پذیرفته نمی‌شود.",
+    "vars": []
+  },
+  {
+    "id": "msg_7dd4884825ccf",
+    "group": "ثبت‌نام و رضایت",
+    "label": "ثبت رضایت انجام نشد. لطفاً دوباره تلاش کن.",
+    "default": "ثبت رضایت انجام نشد. لطفاً دوباره تلاش کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_0e909da6aa939",
+    "group": "ثبت‌نام و رضایت",
+    "label": "لطفاً فقط با دکمه رسمی تلگرام شماره متعلق به حساب خودت را به اشتراک بگذار.",
+    "default": "لطفاً فقط با دکمه رسمی تلگرام شماره متعلق به حساب خودت را به اشتراک بگذار.",
+    "vars": []
+  },
+  {
+    "id": "msg_e39379d5fe32c",
+    "group": "ثبت‌نام و رضایت",
+    "label": "ابتدا باید با پردازش اطلاعات موافقت کنی. دستور /start را بزن.",
+    "default": "ابتدا باید با پردازش اطلاعات موافقت کنی. دستور /start را بزن.",
+    "vars": []
+  },
+  {
+    "id": "msg_df9a98d073745",
+    "group": "عضویت",
+    "label": "برای تکمیل ثبت‌نام، عضویت کانال‌های الزامی باید تأیید شود.",
+    "default": "برای تکمیل ثبت‌نام، عضویت کانال‌های الزامی باید تأیید شود.",
+    "vars": []
+  },
+  {
+    "id": "msg_795b06f956b07",
+    "group": "سایر پیام‌ها",
+    "label": "ثبت‌نام شما قبلاً انجام شده است. اطلاعات جدیدی ایجاد نشد.",
+    "default": "ثبت‌نام شما قبلاً انجام شده است. اطلاعات جدیدی ایجاد نشد.",
+    "vars": []
+  },
+  {
+    "id": "msg_9e59af05b5a44",
+    "group": "ثبت‌نام و رضایت",
+    "label": "شماره تلفن معتبر به نظر نمی‌رسد. دوباره از دکمه اشتراک‌گذاری استفاده کن.",
+    "default": "شماره تلفن معتبر به نظر نمی‌رسد. دوباره از دکمه اشتراک‌گذاری استفاده کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_4ff3d9666eb66",
+    "group": "ثبت‌نام و رضایت",
+    "label": "✅ ثبت‌نام اولیه با موفقیت ثبت شد. شماره تلفن ذخیره شد و مرحله فعلی حساب به",
+    "default": "✅ ثبت‌نام اولیه با موفقیت ثبت شد. شماره تلفن ذخیره شد و مرحله فعلی حساب به‌روزرسانی شد.",
+    "vars": []
+  },
+  {
+    "id": "msg_f3ee62bb2d725",
+    "group": "پشتیبانی",
+    "label": "ذخیره ثبت‌نام با خطا مواجه شد. لطفاً دوباره تلاش کن یا با پشتیبانی تماس بگ",
+    "default": "ذخیره ثبت‌نام با خطا مواجه شد. لطفاً دوباره تلاش کن یا با پشتیبانی تماس بگیر.",
+    "vars": []
+  },
+  {
+    "id": "msg_a047eb69b4310",
+    "group": "سایر پیام‌ها",
+    "label": "نمایش وضعیت موقتاً در دسترس نیست.",
+    "default": "نمایش وضعیت موقتاً در دسترس نیست.",
+    "vars": []
+  },
+  {
+    "id": "msg_e59d6517d2c62",
+    "group": "پشتیبانی",
+    "label": "💬 گفتگوی پشتیبانی باز است. پیام خودت را همین‌جا ارسال کن؛ برای بستن گفتگو ",
+    "default": "💬 گفتگوی پشتیبانی باز است. پیام خودت را همین‌جا ارسال کن؛ برای بستن گفتگو /closesupport را بزن.",
+    "vars": []
+  },
+  {
+    "id": "msg_61f379639cbcd",
+    "group": "پشتیبانی",
+    "label": "💬 گفتگوی پشتیبانی ایجاد شد. پیامت را همین‌جا بنویس؛ برای بستن گفتگو /close",
+    "default": "💬 گفتگوی پشتیبانی ایجاد شد. پیامت را همین‌جا بنویس؛ برای بستن گفتگو /closesupport را بزن.",
+    "vars": []
+  },
+  {
+    "id": "msg_06237a51a5f65",
+    "group": "پشتیبانی",
+    "label": "اتصال به پشتیبانی موقتاً در دسترس نیست.",
+    "default": "اتصال به پشتیبانی موقتاً در دسترس نیست.",
+    "vars": []
+  },
+  {
+    "id": "msg_5776946c8ae5a",
+    "group": "خطا و اطلاع‌رسانی",
+    "label": "دریافت وضعیت انجام نشد. لطفاً دوباره تلاش کن.",
+    "default": "دریافت وضعیت انجام نشد. لطفاً دوباره تلاش کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_8e8d31f43c5db",
+    "group": "آکادمی و چالش",
+    "label": "آکادمی داخل Mini App باز می‌شود، ولی لینک Mini App هنوز توسط مدیر تنظیم نش",
+    "default": "آکادمی داخل Mini App باز می‌شود، ولی لینک Mini App هنوز توسط مدیر تنظیم نشده است.",
+    "vars": []
+  },
+  {
+    "id": "msg_727116ebc42a5",
+    "group": "آکادمی و چالش",
+    "label": "آکادمی 10X داخل Mini App باز می‌شود. محتوا آموزشی است و هیچ سودی تضمین نمی",
+    "default": "آکادمی 10X داخل Mini App باز می‌شود. محتوا آموزشی است و هیچ سودی تضمین نمی‌شود.",
+    "vars": []
+  },
+  {
+    "id": "msg_8cc11f9ea1a98",
+    "group": "Mini App",
+    "label": "لینک Mini App هنوز توسط مدیر تنظیم نشده است.",
+    "default": "لینک Mini App هنوز توسط مدیر تنظیم نشده است.",
+    "vars": []
+  },
+  {
+    "id": "msg_0d63891a6cebc",
+    "group": "آکادمی و چالش",
+    "label": "برای مشاهده محتوای چالش 10X وارد آکادمی شو. فعالیت در بازارهای مالی با ریس",
+    "default": "برای مشاهده محتوای چالش 10X وارد آکادمی شو. فعالیت در بازارهای مالی با ریسک همراه است و هیچ سودی تضمین نمی‌شود.",
+    "vars": []
+  },
+  {
+    "id": "msg_21403d52341b1",
+    "group": "آکادمی و چالش",
+    "label": "درس معرفی چالش 10X را مشاهده کن. این محتوا تضمین‌کننده سود نیست و فعالیت د",
+    "default": "درس معرفی چالش 10X را مشاهده کن. این محتوا تضمین‌کننده سود نیست و فعالیت در بازارهای مالی با ریسک همراه است.",
+    "vars": []
+  },
+  {
+    "id": "msg_c593c00c2c732",
+    "group": "پشتیبانی",
+    "label": "یک گفتگوی پشتیبانی باز داری. پیام خودت را همین‌جا بفرست. برای بستن گفتگو ا",
+    "default": "یک گفتگوی پشتیبانی باز داری. پیام خودت را همین‌جا بفرست. برای بستن گفتگو از /closesupport استفاده کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_2e9d16972a9a7",
+    "group": "پشتیبانی",
+    "label": "گفتگوی پشتیبانی ایجاد شد. پیام خودت را همین‌جا بفرست. برای بستن گفتگو از /",
+    "default": "گفتگوی پشتیبانی ایجاد شد. پیام خودت را همین‌جا بفرست. برای بستن گفتگو از /closesupport استفاده کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_5cfd703294b73",
+    "group": "پشتیبانی",
+    "label": "ایجاد درخواست پشتیبانی انجام نشد. لطفاً دوباره تلاش کن.",
+    "default": "ایجاد درخواست پشتیبانی انجام نشد. لطفاً دوباره تلاش کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_b6cbc635e3c85",
+    "group": "پشتیبانی",
+    "label": "گفتگوی بازی پیدا نشد.",
+    "default": "گفتگوی بازی پیدا نشد.",
+    "vars": []
+  },
+  {
+    "id": "msg_63ceda47a1f3c",
+    "group": "پشتیبانی",
+    "label": "گفتگوی پشتیبانی بسته شد. هر زمان لازم بود دوباره از منوی پشتیبانی اقدام کن",
+    "default": "گفتگوی پشتیبانی بسته شد. هر زمان لازم بود دوباره از منوی پشتیبانی اقدام کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_953e1d42cdce9",
+    "group": "پشتیبانی",
+    "label": "بستن گفتگو انجام نشد.",
+    "default": "بستن گفتگو انجام نشد.",
+    "vars": []
+  },
+  {
+    "id": "msg_388ecb02503f0",
+    "group": "Mini App",
+    "label": "ورود به Mini App فعلاً غیرفعال است یا لینک آن تنظیم نشده است.",
+    "default": "ورود به Mini App فعلاً غیرفعال است یا لینک آن تنظیم نشده است.",
+    "vars": []
+  },
+  {
+    "id": "msg_40456dac14d56",
+    "group": "پشتیبانی",
+    "label": "پیام پشتیبانی حداکثر ۳۵۰۰ نویسه است. لطفاً کوتاه‌تر ارسال کن.",
+    "default": "پیام پشتیبانی حداکثر ۳۵۰۰ نویسه است. لطفاً کوتاه‌تر ارسال کن.",
+    "vars": []
+  },
+  {
+    "id": "msg_2767a5ad00ac8",
+    "group": "پشتیبانی",
+    "label": "پیامت در درخواست پشتیبانی ثبت شد.",
+    "default": "پیامت در درخواست پشتیبانی ثبت شد.",
+    "vars": []
+  },
+  {
+    "id": "msg_eaf264c435d9b",
+    "group": "پشتیبانی",
+    "label": "ذخیره پیام پشتیبانی انجام نشد.",
+    "default": "ذخیره پیام پشتیبانی انجام نشد.",
+    "vars": []
+  },
+  {
+    "id": "msg_155de66d8a141",
+    "group": "خطا و اطلاع‌رسانی",
+    "label": "لینک این گزینه معتبر یا تنظیم نشده است.",
+    "default": "لینک این گزینه معتبر یا تنظیم نشده است.",
+    "vars": []
+  },
+  {
+    "id": "msg_25724e6cd27ef",
+    "group": "سایر پیام‌ها",
+    "label": "برای ادامه روی دکمه زیر بزن.",
+    "default": "برای ادامه روی دکمه زیر بزن.",
+    "vars": []
+  },
+  {
+    "id": "msg_f4096cb0b5031",
+    "group": "آکادمی و چالش",
+    "label": "درس آکادمی برای این گزینه تنظیم نشده است.",
+    "default": "درس آکادمی برای این گزینه تنظیم نشده است.",
+    "vars": []
+  },
+  {
+    "id": "msg_42abaa1130074",
+    "group": "آکادمی و چالش",
+    "label": "برای مشاهده درس روی دکمه زیر بزن.",
+    "default": "برای مشاهده درس روی دکمه زیر بزن.",
+    "vars": []
+  },
+  {
+    "id": "msg_55300d96f9e8f",
+    "group": "سایر پیام‌ها",
+    "label": "محتوایی برای این گزینه ثبت نشده است.",
+    "default": "محتوایی برای این گزینه ثبت نشده است.",
+    "vars": []
+  },
+  {
+    "id": "msg_0a48c075c654f",
+    "group": "سایر پیام‌ها",
+    "label": "━━━━━━━━━━━━",
+    "default": "━━━━━━━━━━━━",
+    "vars": []
+  },
+  {
+    "id": "msg_719cf17ddf05c",
+    "group": "خطا و اطلاع‌رسانی",
+    "label": "نمایش منو انجام نشد. لطفاً دوباره تلاش کن.",
+    "default": "نمایش منو انجام نشد. لطفاً دوباره تلاش کن.",
+    "vars": []
+  },
+  {
+    "id": "followup_reminder",
+    "group": "یادآوری‌ها",
+    "label": "یادآوری ثبت‌نام ناقص",
+    "default": "یادآوری 10X: ثبت‌نامت هنوز کامل نشده است. برای ادامه، ربات را باز کن و /start را بزن. هیچ سودی تضمین نمی‌شود و مدیریت ریسک ضروری است.",
+    "vars": []
+  },
+  {
+    "id": "membership_missing",
+    "group": "عضویت",
+    "label": "هنوز عضویت همه کانال‌ها تأیید نشده است. موارد نیازمند بررسی: {{missing}}",
+    "default": "هنوز عضویت همه کانال‌ها تأیید نشده است. موارد نیازمند بررسی: {{missing}}",
+    "vars": [
+      "missing"
+    ]
+  },
+  {
+    "id": "status_inline",
+    "group": "ثبت‌نام",
+    "label": "📝 وضعیت ثبت‌نام: {{stage}} · آخرین فعالیت: {{time}}",
+    "default": "📝 وضعیت ثبت‌نام: {{stage}}\nآخرین فعالیت: {{time}}",
+    "vars": [
+      "stage",
+      "time"
+    ]
+  },
+  {
+    "id": "status_internal",
+    "group": "ثبت‌نام",
+    "label": "وضعیت ثبت‌نام: {{stage}} · شناسه داخلی: {{id}} · آخرین فعالیت: {{time}}",
+    "default": "وضعیت ثبت‌نام: {{stage}}\nشناسه داخلی: {{id}}\nآخرین فعالیت: {{time}}",
+    "vars": [
+      "stage",
+      "id",
+      "time"
+    ]
+  },
+  {
+    "id": "menu_select",
+    "group": "مسیر ورود",
+    "label": "انتخاب گزینه در منوی ربات",
+    "default": "گزینه موردنظر را انتخاب کن:",
+    "vars": []
+  }
+] as const;
+const MM_R7_ALLOWED_MESSAGE_IDS = new Set<string>(MM_R7_MESSAGE_CATALOG.map(x => x.id));
+app.get('/admin/bot/messages/catalog', { preHandler: botControlGuard }, async () => ({ items: MM_R7_MESSAGE_CATALOG }));
+
+
 const defaultBotConfig = {
   enabled: true,
   welcomeMessage: 'به ربات 10X خوش آمدی.',
+  miniAppCard: {
+    enabled: true,
+    message: '✨ به دنیای 10X خوش آمدی\nبرای ورود به فضای اختصاصی، دکمه زیر را لمس کن:',
+    buttonLabel: '🚀 ورود به 10X Mini App',
+    style: 'default'
+  },
   challengeLessonId: null,
   autoReplies: [],
   customMenu: [],
+  botMessages: {},
   builtInButtons: [
     { id: 'registration_status', label: '📝 وضعیت ثبت‌نام', enabled: true, order: 1 },
     { id: 'academy', label: '🎓 آکادمی', enabled: true, order: 2 },
@@ -1451,11 +1881,30 @@ async function readBotConfig() {
     welcomeMessage: typeof saved.welcomeMessage === 'string'
       ? saved.welcomeMessage.slice(0, 2000)
       : defaultBotConfig.welcomeMessage,
+    miniAppCard: (() => {
+      const rawCard = saved.miniAppCard;
+      const card = rawCard && typeof rawCard === 'object' && !Array.isArray(rawCard)
+        ? rawCard as Record<string, unknown> : {};
+      return {
+        enabled: card.enabled !== false,
+        message: typeof card.message === 'string' && card.message.trim()
+          ? card.message.slice(0, 1000) : defaultBotConfig.miniAppCard.message,
+        buttonLabel: typeof card.buttonLabel === 'string' && card.buttonLabel.trim()
+          ? card.buttonLabel.slice(0, 60) : defaultBotConfig.miniAppCard.buttonLabel,
+        style: ['default', 'primary', 'success', 'danger'].includes(String(card.style))
+          ? String(card.style) : 'default'
+      };
+    })(),
     challengeLessonId: typeof saved.challengeLessonId === 'string'
       ? saved.challengeLessonId.slice(0, 128) : null,
     autoReplies: Array.isArray(saved.autoReplies)
       ? saved.autoReplies.slice(0, 50)
       : [],
+    botMessages: saved.botMessages && typeof saved.botMessages === 'object' && !Array.isArray(saved.botMessages)
+      ? Object.fromEntries(Object.entries(saved.botMessages as Record<string, unknown>)
+          .filter(([key, value]) => MM_R7_ALLOWED_MESSAGE_IDS.has(key) && typeof value === 'string' && value.trim().length > 0)
+          .map(([key, value]) => [key, String(value).slice(0, 2000)]))
+      : {},
     customMenu: Array.isArray(saved.customMenu)
       ? saved.customMenu.slice(0, 30)
       : [],
@@ -1473,6 +1922,18 @@ app.put('/admin/bot/config', { preHandler: botControlGuard }, async (request: an
   const parsed = z.object({
     enabled: z.boolean(),
     welcomeMessage: z.string().trim().min(1).max(2000),
+    miniAppCard: z.object({
+      enabled: z.boolean(),
+      message: z.string().trim().min(1).max(1000),
+      buttonLabel: z.string().trim().min(1).max(60),
+      style: z.enum(['default', 'primary', 'success', 'danger']).default('default')
+    }).strict().default({
+      enabled: true,
+      message: '✨ به دنیای 10X خوش آمدی\nبرای ورود به فضای اختصاصی، دکمه زیر را لمس کن:',
+      buttonLabel: '🚀 ورود به 10X Mini App',
+      style: 'default'
+    }),
+    botMessages: z.record(z.string().trim().min(1).max(2000)).optional().default({}),
     autoReplies: z.array(z.object({
       keyword: z.string().trim().min(1).max(100),
       response: z.string().trim().min(1).max(2000),
@@ -1521,7 +1982,8 @@ app.put('/admin/bot/config', { preHandler: botControlGuard }, async (request: an
     '🏆 چالش 10X',
     '💬 پشتیبانی',
     '🚀 ورود به 10X Mini App',
-    '📱 اشتراک‌گذاری شماره تلفن'
+    '📱 اشتراک‌گذاری شماره تلفن',
+    parsed.data.miniAppCard.buttonLabel
   ]);
 
   if (parsed.data.customMenu.some(item => reserved.has(item.label))) {
@@ -1530,8 +1992,13 @@ app.put('/admin/bot/config', { preHandler: botControlGuard }, async (request: an
     });
   }
 
+  if (Object.keys(parsed.data.botMessages).some(id => !MM_R7_ALLOWED_MESSAGE_IDS.has(id))) {
+    return reply.code(400).send({ error: 'UNKNOWN_BOT_MESSAGE_ID' });
+  }
   const config = parsed.data;
 
+  // BOT_CONFIG_SAVE_FIX_R1
+  // A stale challenge lesson must not block unrelated bot settings.
   if (config.challengeLessonId) {
     const lesson = await prisma.lesson.findFirst({
       where: {
@@ -1541,8 +2008,12 @@ app.put('/admin/bot/config', { preHandler: botControlGuard }, async (request: an
       },
       select: { id: true }
     });
+
     if (!lesson) {
-      return reply.code(400).send({ error: 'CHALLENGE_LESSON_NOT_PUBLISHED' });
+      config.challengeLessonId = null;
+      request.log.warn(
+        'Invalid challengeLessonId cleared while saving bot config'
+      );
     }
   }
 
@@ -4727,7 +5198,7 @@ app.post('/admin/challenge/results/:userId/sync',async(request,reply)=>{
 // MMTrade Stage 1 routes end.
 
 // ---- Page builder + popups ----
-const PAGE_SLUGS = ['index', 'academy', 'stage2', 'crypto', 'copy-trading', 'challenge', 'support', 'profile', 'mmtrade10x', 'eplanet', 'copytrade-academy'] as const;
+const PAGE_SLUGS = ['index', 'academy', 'stage2', 'crypto', 'copy-trading', 'challenge', 'support', 'profile', 'mmtrade10x', 'eplanet', 'copytrade-academy', 'challenge10x-guide'] as const;
 
 // TENX_CUSTOM_PAGES_V1: custom pages use existing ContentPage*, SystemSetting and ContentPageVersion tables.
 // Public path is always /p/:publicSlug; built-in physical pages and their routes are not mutated.
@@ -4792,13 +5263,16 @@ function tenxCustomBackupIdOk(v: any): v is string {
 // All write operations below require SUPER_ADMIN and use one DB transaction.
 const rm6PageInfo: Record<string, { label: string; defaultPath: string; target: string; legacy: string[] }> = {
   index: {label:'خانه',defaultPath:'/miniapp/index.html',target:'/miniapp/index.html',legacy:['/miniapp/index.html','/miniapp/']},
-  academy: {label:'آموزش / مرحله اول',defaultPath:'/academy',target:'/miniapp/p74/learning/stage1.html',legacy:['/miniapp/academy.html','/miniapp/index.html?view=academy']},
+  academy: {label:'آکادمی MMTRADE',defaultPath:'/academy',target:'/miniapp/p74/learning/academy-home.html',legacy:['/miniapp/academy.html','/miniapp/index.html?view=academy']},
+  stage2: {label:'آموزش مرحله دوم',defaultPath:'/marhaleh2',target:'/miniapp/p74/learning/stage2.html',legacy:['/miniapp/p74/learning/stage2.html']},
   crypto: {label:'رمزارز',defaultPath:'/crypto',target:'/miniapp/crypto.html',legacy:['/miniapp/crypto.html']},
   'copy-trading': {label:'کپی‌ترید',defaultPath:'/copy-trading',target:'/miniapp/copy-trading.html',legacy:['/miniapp/copy-trading.html']},
   challenge: {label:'چالش',defaultPath:'/challenge',target:'/miniapp/index.html?view=mmtrade10x',legacy:['/miniapp/challenge.html']},
   support: {label:'پشتیبانی',defaultPath:'/support',target:'/miniapp/p74/support/support.html',legacy:['/miniapp/support.html','/miniapp/p74/support/support.html']},
   profile: {label:'پروفایل',defaultPath:'/profile',target:'/miniapp/p74/profile/profile.html',legacy:['/miniapp/profile.html','/miniapp/p74/profile/profile.html']},
-  mmtrade10x: {label:'چالش 10X در مینی‌اپ',defaultPath:'/mmtrade10x',target:'/miniapp/index.html?view=mmtrade10x',legacy:[]}
+  mmtrade10x: {label:'چالش 10X در مینی‌اپ',defaultPath:'/mmtrade10x',target:'/miniapp/p74/mmtrade-r3-preview/index.html?view=mmtrade10x',legacy:[]},
+  eplanet: {label:'مرکز فعال‌سازی ePlanet',defaultPath:'/eplanet',target:'/miniapp/p74/eplanet/index.html',legacy:['/miniapp/p74/eplanet/index.html']},
+  'copytrade-academy': {label:'آموزش کپی‌ترید ۱۰ایکس',defaultPath:'/copytrade-academy',target:'/miniapp/p74/copytrade-academy/index.html',legacy:['/miniapp/p74/copytrade-academy/index.html']}
 };
 const rm6Slugs = Object.keys(rm6PageInfo);
 const rm6AliasesKey='MM_ROUTE_ALIASES_R6';
@@ -5041,14 +5515,21 @@ app.post('/admin/route-manager/publish',async(request,reply)=>{
   },{timeout:20000});
   if('error' in result)return reply.code(409).send(result);
   rm6Cache=null;
+  r10InvalidatePayloadCache();
   return result;
 });
 // MMTRADE_ROUTE_MANAGER_R6_API_END
 // MMTRADE_PAGE_LIFECYCLE_R10_API_BEGIN
 // Reversible registry of published and archived pages. No Prisma schema change.
 const r10Key='MM_PAGE_LIFECYCLE_R10';
+let r10PayloadCache:{at:number;value:any;generation:number}|null=null;
+let r10PayloadGeneration=0;
+function r10InvalidatePayloadCache(){
+  r10PayloadGeneration++;
+  r10PayloadCache=null;
+}
 const r10SlugSchema=z.string().regex(/^[a-z][a-z0-9-]{2,39}$/);
-const r10Builtins=['index','academy','crypto','copy-trading','challenge','support','profile','mmtrade10x'];
+const r10Builtins=['index','academy','stage2','crypto','copy-trading','challenge','support','profile','mmtrade10x','eplanet','copytrade-academy'];
 const r10Engine=z.enum(['p74','p62','legacy']);
 const r10Status=z.enum(['DRAFT','PUBLISHED','ARCHIVED']);
 const r10CustomSchema=z.object({slug:r10SlugSchema,title:z.string().min(1).max(120),status:r10Status,previousStatus:z.enum(['DRAFT','PUBLISHED']).optional()}).strict();
@@ -5092,12 +5573,22 @@ function r10ValidStart(state:R10State,slug:string):boolean{
  if(r10Builtins.includes(slug))return state.builtins[slug]==='PUBLISHED';
  return state.custom.some(c=>c.slug===slug&&c.status==='PUBLISHED');
 }
-async function r10Payload(db:any=prisma){
- const [state,routes]=await Promise.all([r10Read(db),rm6State(db,true)]);
+async function r10Payload(db:any=prisma,force=false){
+ const generation=r10PayloadGeneration;
+ if(!force&&db===prisma&&r10PayloadCache&&
+    Date.now()-r10PayloadCache.at<30000&&
+    r10PayloadCache.generation===generation){
+  return r10PayloadCache.value;
+ }
+ const [state,routes]=await Promise.all([r10Read(db),rm6State(db,force)]);
  const pages=r10Entries(state,routes);
  let chosen=pages.find(p=>p.slug===state.start&&p.status==='PUBLISHED');
  if(!chosen)chosen=pages.find(p=>p.slug==='index');
- return {version:state.version,start:chosen?.slug||'index',startPath:chosen?.path||'/miniapp/index.html',engine:state.engine,pages};
+ const payload={version:state.version,start:chosen?.slug||'index',startPath:chosen?.path||'/miniapp/index.html',engine:state.engine,pages};
+ if(db===prisma&&generation===r10PayloadGeneration){
+  r10PayloadCache={at:Date.now(),value:payload,generation};
+ }
+ return payload;
 }
 const r10EditSchema=z.object({status:z.enum(['DRAFT','PUBLISHED','ARCHIVED']).optional(),title:z.string().trim().min(1).max(120).optional()}).strict();
 app.get('/public/page-lifecycle',async(_request,reply)=>{
@@ -5105,7 +5596,7 @@ app.get('/public/page-lifecycle',async(_request,reply)=>{
 });
 app.get('/admin/page-lifecycle',async(request,reply)=>{
  if(!(await r10Owner(request,reply)))return;
- reply.header('Cache-Control','no-store');return await r10Payload();
+ reply.header('Cache-Control','no-store');return await r10Payload(prisma,true);
 });
 app.post('/admin/page-lifecycle',async(request,reply)=>{
  if(!(await r10Owner(request,reply)))return;
@@ -5126,6 +5617,7 @@ app.post('/admin/page-lifecycle',async(request,reply)=>{
   return {ok:true,path:'/p/'+slug,version:state.version};
  });
  if('error' in result)return reply.code(409).send(result);
+ r10InvalidatePayloadCache();
  return result;
 });
 app.patch('/admin/page-lifecycle/:slug',async(request,reply)=>{
@@ -5157,6 +5649,7 @@ app.patch('/admin/page-lifecycle/:slug',async(request,reply)=>{
   return {ok:true,version:state.version};
  });
  if('error' in result)return reply.code(409).send(result);
+ r10InvalidatePayloadCache();
  return result;
 });
 app.post('/admin/page-lifecycle/start',async(request,reply)=>{
@@ -5172,6 +5665,7 @@ app.post('/admin/page-lifecycle/start',async(request,reply)=>{
   return {ok:true,version:state.version};
  });
  if('error' in result)return reply.code(409).send(result);
+ r10InvalidatePayloadCache();
  return result;
 });
 app.get('/admin/page-lifecycle/:slug/draft',async(request,reply)=>{
@@ -5218,6 +5712,7 @@ app.post('/admin/page-lifecycle/:slug/publish',async(request,reply)=>{
   return {ok:true,version:state.version};
  });
  if('error' in result)return reply.code(409).send(result);
+ r10InvalidatePayloadCache();
  return result;
 });
 app.get('/public/page-lifecycle/content/:slug',async(request,reply)=>{
@@ -5318,7 +5813,7 @@ function eplanetStatuses(workflow:any,requests:any[]){
  const completed=eplanetWorkflowFields.map(field=>workflow?.[field]===true);
  let blocked=false;
  return Object.fromEntries(eplanetStepKeys.map((key,index)=>{
-  let status='locked';
+  let status=completed[index]?'completed':'locked';
   if(!blocked&&!completed[index]){
    const request=[...requests].reverse().find((item:any)=>item.step===key&&item.status==='pending');
    const rejected=[...requests].reverse().find((item:any)=>item.step===key&&item.status==='rejected');
@@ -5328,6 +5823,54 @@ function eplanetStatuses(workflow:any,requests:any[]){
   return [key,{status}];
  }));
 }
+
+// MMTRADE_EPLANET_IB_R1_BEGIN — IB data is accessible to SUPER_ADMIN only.
+const eplanetIb = createEplanetIbClient();
+function ibSafeReply(reply: FastifyReply, error: unknown) {
+  if (error instanceof EplanetIbError)
+    return reply.code(error.httpStatus).send({ok:false,error:error.code});
+  return reply.code(502).send({ok:false,error:'ib_unexpected_error'});
+}
+app.get('/miniapp/eplanet/ib/session', async (request,reply) => {
+  reply.header('Cache-Control','no-store');
+  if (!await p37SuperSession(request,reply)) return;
+  return {ok:true,...eplanetIb.status()};
+});
+app.post('/miniapp/eplanet/ib/connect', {config:{rateLimit:{max:5,timeWindow:'1 minute'}}}, async (request,reply) => {
+  reply.header('Cache-Control','no-store');
+  if (!await p37SuperSession(request,reply)) return;
+  try {return {ok:true,...await eplanetIb.connect()};}
+  catch(error){return ibSafeReply(reply,error);}
+});
+app.post('/miniapp/eplanet/ib/2fa', {config:{rateLimit:{max:5,timeWindow:'1 minute'}}}, async (request,reply) => {
+  reply.header('Cache-Control','no-store');
+  if (!await p37SuperSession(request,reply)) return;
+  const data = z.object({code:z.string().regex(/^\d{4,10}$/)}).strict().safeParse(request.body);
+  if(!data.success)return reply.code(400).send({ok:false,error:'ib_invalid_otp'});
+  try {return {ok:true,...await eplanetIb.verify2fa(data.data.code)};}
+  catch(error){return ibSafeReply(reply,error);}
+});
+app.get('/miniapp/eplanet/ib/links', async (request,reply) => {
+  reply.header('Cache-Control','no-store');
+  if (!await p37SuperSession(request,reply)) return;
+  try {return {ok:true,data:await eplanetIb.links()};}
+  catch(error){return ibSafeReply(reply,error);}
+});
+app.get('/miniapp/eplanet/ib/landing-pages', async (request,reply) => {
+  reply.header('Cache-Control','no-store');
+  if (!await p37SuperSession(request,reply)) return;
+  try {return {ok:true,data:await eplanetIb.landingPages()};}
+  catch(error){return ibSafeReply(reply,error);}
+});
+app.get('/miniapp/eplanet/ib/performance', async (request,reply) => {
+  reply.header('Cache-Control','no-store');
+  if (!await p37SuperSession(request,reply)) return;
+  const data=z.object({from:z.string(),to:z.string(),currency:z.string().optional()}).strict().safeParse(request.query);
+  if(!data.success)return reply.code(400).send({ok:false,error:'ib_invalid_report_filter'});
+  try {return {ok:true,data:await eplanetIb.performance(data.data.from,data.data.to,data.data.currency||'USD')};}
+  catch(error){return ibSafeReply(reply,error);}
+});
+// MMTRADE_EPLANET_IB_R1_END
 
 app.get('/miniapp/eplanet/config',async(_request,reply)=>{
  reply.header('Cache-Control','no-store');
@@ -5356,16 +5899,26 @@ app.post('/miniapp/eplanet/status',async(request,reply)=>{
  };
 });
 
+// MMTRADE_EPLANET_EMAIL_MATCH_VPS_R3_BEGIN
+// Adapted to VPS eplanetSerialize(async()=>{}) / eplanetWrite(prisma,state).
+// Save the request before a bounded network probe; never automatically approve.
+const registrationAuto=createRegistrationAuto({prisma,miniUser,eplanetSerialize});
+registrationAuto.register(app);
 app.post('/miniapp/eplanet/submit',async(request,reply)=>{
+ reply.header('Cache-Control','no-store');
  const parsed=z.object({
   initData:z.string().min(1).max(10000),
   step:z.enum(eplanetStepKeys),
-  accountId:z.string().trim().max(100).optional()
+  accountId:z.string().trim().max(100).optional(),
+  brokerEmail:z.string().trim().toLowerCase().email().max(254).optional()
  }).strict().safeParse(request.body);
  if(!parsed.success)return reply.code(400).send({error:'invalid_request'});
  const user=await miniUser(parsed.data.initData,false);
  if('code'in user)return reply.code(user.code).send({error:user.error});
  const index=eplanetStepKeys.indexOf(parsed.data.step);
+
+ if(index>0&&parsed.data.brokerEmail!==undefined)
+  return reply.code(400).send({error:'broker_email_not_allowed'});
  const record=await prisma.user.findUnique({
   where:{id:user.id},select:{id:true,eplanetWorkflow:true}
  });
@@ -5375,23 +5928,76 @@ app.post('/miniapp/eplanet/submit',async(request,reply)=>{
   return reply.code(409).send({error:'step_not_available'});
  if(index===0&&!parsed.data.accountId?.trim())
   return reply.code(400).send({error:'account_id_required'});
+ if(index===0)return registrationAuto.submit(reply,user.id,parsed.data.accountId??'',parsed.data.brokerEmail??'');
 
- return eplanetSerialize(async()=>{
+ const submitted=await eplanetSerialize(async()=>{
   const state=await eplanetRead();
   if(state.requests.some((item:any)=>
    item.userId===user.id&&item.step===parsed.data.step&&item.status==='pending'
   ))return reply.code(409).send({error:'request_already_pending'});
+  if(index===0&&state.requests.some((item:any)=>
+   item.step==='registration'&&
+   item.userId!==user.id&&
+   String(item.accountId||'').trim()===parsed.data.accountId&&
+   ['pending','approved'].includes(item.status)
+  ))return reply.code(409).send({error:'account_id_unavailable'});
+  // Unlike the original slice(-1500), don't silently discard older pending requests.
+  if(state.requests.filter((item:any)=>item.status==='pending').length>=1500)
+   return reply.code(503).send({error:'queue_full'});
   const requestId=customPageRandomUUID();
   state.requests.push({
    id:requestId,userId:user.id,step:parsed.data.step,
    accountId:parsed.data.accountId?.trim()||'',
+   ...(index===0?{
+    ...(parsed.data.brokerEmail?{brokerEmail:parsed.data.brokerEmail}:{}),
+    brokerCheck:{
+     status:parsed.data.brokerEmail?'CHECKING':'UNCONFIRMED',
+     checkedAt:null
+    }
+   }:{}),
    status:'pending',createdAt:new Date().toISOString()
   });
-  state.requests=state.requests.slice(-1500);
+  // Keep every pending request; trim *only* resolved history.
+  const pending=state.requests.filter((item:any)=>item.status==='pending');
+  const history=state.requests.filter((item:any)=>item.status!=='pending');
+  state.requests=[...history.slice(-Math.max(0,1500-pending.length)),...pending];
   await eplanetWrite(prisma,state);
-  return reply.code(201).send({ok:true,status:'pending',requestId});
+  return {ok:true,status:'pending',requestId};
  });
+ if(!submitted||!('requestId'in submitted))return submitted;
+
+ if(index===0&&parsed.data.brokerEmail){
+  let brokerCheck:{status:'MATCHED'|'UNCONFIRMED'|'UNAVAILABLE';checkedAt:string}={
+   status:'UNAVAILABLE',checkedAt:new Date().toISOString()
+  };
+  try{
+   const broker=await eplanetVerifyOwnership(parsed.data.brokerEmail);
+   brokerCheck={status:broker.verified?'MATCHED':'UNCONFIRMED',checkedAt:new Date().toISOString()};
+  }catch(_error){
+   // Fail closed; never reveal upstream details or client email in responses.
+   brokerCheck={status:'UNAVAILABLE',checkedAt:new Date().toISOString()};
+  }
+  try{
+   await eplanetSerialize(async()=>{
+    const state=await eplanetRead();
+    const item=state.requests.find((entry:any)=>
+     entry.id===submitted.requestId&&entry.userId===user.id&&
+     entry.step==='registration'&&entry.status==='pending'
+    );
+    if(item){
+     item.brokerCheck=brokerCheck;
+     await eplanetWrite(prisma,state);
+    }
+   });
+  }catch(_error){
+   // Request stays in original manager queue if evidence update fails.
+  }
+ }
+ // HMAC only checks IB membership of a supplied email, not email or Account ID ownership.
+ return reply.code(201).send(submitted);
 });
+// MMTRADE_EPLANET_EMAIL_MATCH_VPS_R2_END
+
 
 app.get('/miniapp/eplanet/admin/requests',async(request,reply)=>{
  const actor=await p37SuperSession(request,reply);
@@ -5523,6 +6129,10 @@ app.post('/miniapp/eplanet/admin/requests/:id/decision',async(request,reply)=>{
  });
 });
 // EPLANET_OFFICIAL_R2_END
+// MMTRADE_EPLANET_DEPOSIT_VPS_R2_BEGIN
+registerEplanetDepositEngineR1({app,prisma,miniUser,superSession:p37SuperSession});
+// MMTRADE_EPLANET_DEPOSIT_VPS_R2_END
+
 
 
 // MMVS_SPATIAL_R4_API_BEGIN

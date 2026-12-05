@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'none'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MMTrade Studio R3 • Isolated Preview</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/grapesjs@0.23.9/dist/css/grapes.min.css" />
+  <link rel="stylesheet" href="./style.css" />
+<!-- MMTRADE_GLOBAL_PROMAX_R5_HTML -->
+<link rel="stylesheet" href="/miniapp/shared/mm-promax-global-r5.css?v=5">
+
+<!-- MM_SUITE_R3_BEGIN --><link rel="stylesheet" href="/miniapp/shared/mm-suite-r3-miniapp.css?v=20261114R3"><!-- MM_SUITE_R3_END -->
+</head>
+<body data-mm-promax="r5" data-mmpro-section="studio">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brandmark">M<span>M</span></div>
+        <div><strong>MMTRADE <b>STUDIO</b></strong><small>VISUAL BUILDER / R3 PREVIEW</small></div>
+      </div>
+      <div class="workspace-title"><span class="green-dot"></span><span>فضای آزمایشی ایزوله</span><span class="status-pill">بدون اتصال به سرور زنده</span></div>
+      <div class="top-actions">
+        <button type="button" id="undo" title="برگشت Ctrl+Z">↶</button>
+        <button type="button" id="redo" title="تکرار Ctrl+Shift+Z">↷</button>
+        <button type="button" id="toggle-preview" title="پیش‌نمایش">◉ پیش‌نمایش</button>
+        <button type="button" id="save" class="accent">ذخیره پیش‌نویس</button>
+      </div>
+    </header>
+    <div class="subbar">
+      <div class="file-name"><span class="file-icon">◈</span><strong>Home Concept</strong><span class="file-muted">/ نسخه آزمایشی</span></div>
+      <div class="viewport" role="group" aria-label="اندازه صفحه">
+        <button type="button" data-device="desktop" class="selected">▣ دسکتاپ</button>
+        <button type="button" data-device="tablet">▤ تبلت</button>
+        <button type="button" data-device="mobile">▥ موبایل</button>
+      </div>
+      <div class="meta">نسخه آزمایشی • بدون Publish</div>
+    </div>
+    <main class="main">
+      <aside class="side-right">
+        <div class="side-header"><span>کتابخانه المان‌ها</span><small>BLOCKS</small></div>
+        <div id="blocks" class="blocks"></div>
+        <div class="side-help"><strong>نکته</strong><p>المان‌ها را به بوم وسط بکشید. این نمونه روی داده واقعی P74 اعمال نمی‌شود.</p></div>
+      </aside>
+      <section class="stage" aria-label="بوم ویرایشگر">
+        <div class="canvas-info"><div class="breadcrumbs">MMTRADE10X <span>/</span> DESIGN CANVAS <span>/</span> EDIT MODE</div><div class="canvas-tag">● EDITING</div></div>
+        <div class="canvas-frame"><div id="gjs" aria-label="GrapesJS Canvas"></div><div id="boot-message" class="boot-message">در حال بارگذاری موتور ویرایشگر...</div></div>
+        <footer class="stage-bottom"><span id="selection-state">هیچ المانی انتخاب نشده</span><span id="draft-state">Local Draft • ذخیره نشده</span></footer>
+      </section>
+      <aside class="side-left">
+        <div class="side-tabs" role="tablist" aria-label="پنل‌های ویرایشگر">
+          <button type="button" class="active" data-tab="layers">لایه‌ها</button>
+          <button type="button" data-tab="styles">استایل</button>
+          <button type="button" data-tab="traits">ویژگی‌ها</button>
+        </div>
+        <div class="inspector-pane active" id="pane-layers"><div class="pane-heading">LAYERS <small>ساختار صفحه</small></div><div id="layers"></div></div>
+        <div class="inspector-pane" id="pane-styles"><div class="pane-heading">DESIGN <small>استایل انتخاب</small></div><div id="selectors"></div><div id="styles"></div></div>
+        <div class="inspector-pane" id="pane-traits"><div class="pane-heading">PROPERTIES <small>تنظیمات المان</small></div><div id="traits"></div></div>
+        <div class="export-panel">
+          <div class="export-title">PROJECT TOOLS</div>
+          <button type="button" id="export-json">⇩ دریافت پروژه JSON</button>
+          <button type="button" id="export-html">⇩ دریافت HTML + CSS</button>
+          <button type="button" id="import-json">⇧ ورود پروژه JSON</button>
+          <button type="button" id="reset" class="danger">↺ بازنشانی آزمایشی</button>
+          <input id="project-file" type="file" accept=".json,application/json" hidden />
+        </div>
+      </aside>
+    </main>
+    <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/grapesjs@0.23.9/dist/grapes.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

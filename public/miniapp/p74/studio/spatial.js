@@ -12,7 +12,7 @@
   const animationKinds = new Set(['float','spin','sway','pulse']);
   const animationValid = a => a && animationKinds.has(a.kind) && Number.isInteger(a.durationMs) && a.durationMs>=400 && a.durationMs<=30000 && Number.isFinite(a.amplitude) && a.amplitude>=1 && a.amplitude<=150 && Number.isInteger(a.delayMs) && a.delayMs>=0 && a.delayMs<=10000 && typeof a.loop==='boolean';
   let animationPlaying=true,reviewLayout=null;
-  let page='academy', revision=0, published={items:[]}, draft=null;
+  let page='academy', revision=0, published={items:[]}, draft=null,loadedPage='';
   let doc={items:[],domMoves:[]}, initial='{"items":[],"domMoves":[]}', dirty=false;
   let mode=false,grid=false,selected='',ready=false,loading=false,history=[],session=0,publishing=false;
   let layerItems=[], overlapItems=[];
@@ -325,7 +325,7 @@
   }
   /* MMVS_HOME_PREVIEW_PARITY_R2: published spatial snapshot in live comparison */
   function preview(){
-    const liveHome=false;
+    const liveHome=Boolean(window.MMVSWorkspace?.isPublishedHomePreview?.());
     send('MMVS_SPATIAL_PREVIEW',{layout:clone(reviewLayout||(liveHome?published:doc))});
     send('MMVS_SPATIAL_MODE',{enabled:!liveHome&&!reviewLayout&&mode,grid});
     send('MMVS_SPATIAL_ANIMATION_PLAY',{playing:animationPlaying});
@@ -378,9 +378,82 @@ function put(p,sendSet=true){if(mmvsR11RootSelector(p?.selector))return;
     if(typeof url!=='string'||!url||url.length>2048||url.startsWith('//')||!/\.(?:png|jpe?g|webp|gif|svg|avif)(?:[?#]|$)/i.test(url))return false;
     try{const u=new URL(url,location.origin);return u.protocol==='https:'||(u.protocol==='http:'&&u.origin===location.origin)}catch{return false}
   }
+
+  function mmvsBgValidStop(stop){
+    return !!stop &&
+      /^#[0-9a-f]{6}$/i.test(stop.color||'') &&
+      Number.isFinite(stop.at) &&
+      stop.at>=0 && stop.at<=100 &&
+      (stop.alpha===undefined ||
+        (Number.isFinite(stop.alpha)&&stop.alpha>=0&&stop.alpha<=1));
+  }
+
+  function mmvsBgValidLayer(layer){
+    if(!layer ||
+      !/^bg-[A-Za-z0-9_-]{1,80}$/.test(layer.id||'') ||
+      typeof layer.enabled!=='boolean' ||
+      !Number.isFinite(layer.opacity)||layer.opacity<0||layer.opacity>1 ||
+      !Number.isFinite(layer.blur)||layer.blur<0||layer.blur>30 ||
+      !['normal','screen','multiply','overlay','soft-light'].includes(layer.blend)
+    )return false;
+
+    if(layer.type==='solid')
+      return /^#[0-9a-f]{6}$/i.test(layer.color||'');
+
+    const validStops=Array.isArray(layer.stops) &&
+      layer.stops.length>=2 && layer.stops.length<=5 &&
+      layer.stops.every(mmvsBgValidStop);
+
+    if(layer.type==='linear')
+      return Number.isFinite(layer.angle)&&
+        layer.angle>=0&&layer.angle<=360&&validStops;
+
+    if(layer.type==='radial')
+      return Number.isFinite(layer.centerX)&&
+        layer.centerX>=0&&layer.centerX<=100&&
+        Number.isFinite(layer.centerY)&&
+        layer.centerY>=0&&layer.centerY<=100&&
+        (layer.shape===undefined||['circle','ellipse'].includes(layer.shape))&&
+        validStops;
+
+    if(layer.type==='image')
+      return mmvsBgValidUrl(layer.url)&&
+        ['cover','contain','fill'].includes(layer.fit)&&
+        Number.isFinite(layer.positionX)&&layer.positionX>=0&&layer.positionX<=100&&
+        Number.isFinite(layer.positionY)&&layer.positionY>=0&&layer.positionY<=100;
+
+    return false;
+  }
+
   function mmvsBgValid(bg){
-    return !!bg&&mmvsBgValidUrl(bg.url)&&['cover','contain'].includes(bg.fit)&&['center','top','bottom'].includes(bg.position)&&Number.isFinite(bg.dim)&&bg.dim>=0&&bg.dim<=.8&&
-      (bg.sourceSelector===undefined||(typeof bg.sourceSelector==='string'&&bg.sourceSelector.length<=500&&bg.sourceSelector.length>0));
+    if(!bg||typeof bg!=='object')return false;
+
+    const legacy=
+      bg.url!==undefined &&
+      bg.fit!==undefined &&
+      bg.position!==undefined &&
+      bg.dim!==undefined &&
+      mmvsBgValidUrl(bg.url) &&
+      ['cover','contain'].includes(bg.fit) &&
+      ['center','top','bottom'].includes(bg.position) &&
+      Number.isFinite(bg.dim)&&bg.dim>=0&&bg.dim<=.8;
+
+    const layered=
+      Array.isArray(bg.layers)&&
+      bg.layers.length>=1&&
+      bg.layers.length<=8&&
+      bg.layers.every(mmvsBgValidLayer);
+
+    if(bg.url!==undefined&&!mmvsBgValidUrl(bg.url))return false;
+    if(bg.fit!==undefined&&!['cover','contain'].includes(bg.fit))return false;
+    if(bg.position!==undefined&&!['center','top','bottom'].includes(bg.position))return false;
+    if(bg.dim!==undefined&&(!Number.isFinite(bg.dim)||bg.dim<0||bg.dim>.8))return false;
+
+    if(bg.sourceSelector!==undefined&&
+      (typeof bg.sourceSelector!=='string'||
+       !bg.sourceSelector.length||bg.sourceSelector.length>500))return false;
+
+    return legacy||layered;
   }
   function mmvsBgChange(selector,bg){
     if(typeof selector!=='string'||!selector||selector.length>500||/^(?:html|body)$/i.test(selector)||selector.startsWith('#mmvs-')||loading||publishing||reviewLayout||window.MMVSWorkspace?.isPublishedHomePreview?.())return false;
@@ -870,15 +943,24 @@ function put(p,sendSet=true){if(mmvsR11RootSelector(p?.selector))return;
     if(!history.length)list.textContent='تاریخچه‌ای ثبت نشده.';
   }
   async function load(slug){
-    const id=++session;mmvsVisualPinned.clear();page=slug;loading=true;selected='';groupSelection=[];groupMode=false;groupSync();overlapItems=[];layerItems=[];state();
+    const id=++session;mmvsVisualPinned.clear();page=slug;loadedPage='';loading=true;selected='';groupSelection=[];groupMode=false;groupSync();overlapItems=[];layerItems=[];state();
     let result;try{result=await api('')}catch(e){loading=false;state();throw e}
     if(id!==session)return;
     revision=result.revision;
     published=clone(result.published||{items:[]});draft=result.draft?clone(result.draft):null;
     history=Array.isArray(result.history)?result.history:[];
     doc.items=clone(draft||published).items||[];doc.domMoves=clone(draft||published).domMoves||[];
-    initial=JSON.stringify(doc);loading=false;state();renderProps();renderBoundary();preview();drawHistory();mmvsVisualStackSchedule();
+    initial=JSON.stringify(doc);loading=false;loadedPage=slug;state();renderProps();renderBoundary();preview();drawHistory();mmvsVisualStackSchedule();
     toast('یک عنصر را انتخاب کن؛ روی خودش قفل، مخفی‌کردن و جلو/عقب بردن لایه را داری.');
+  }
+  function restoreLocal(layout){
+    if(loading||publishing||!!reviewLayout||!layout||!Array.isArray(layout.items)||!Array.isArray(layout.domMoves||[]))return false;
+    doc={items:clone(layout.items),domMoves:clone(layout.domMoves||[])};
+    selected='';groupSelection=[];groupMode=false;groupSync();state();renderProps();renderBoundary();preview();return true;
+  }
+  function usePublishedAsWorkingCopy(){
+    if(loadedPage!==page||loading||publishing||!!reviewLayout||!published||!Array.isArray(published.items))return false;
+    return restoreLocal(published);
   }
   async function save(){
     if(!dirty)return true;if(loading||publishing||!!reviewLayout)return false;loading=true;state();
@@ -1054,7 +1136,7 @@ function put(p,sendSet=true){if(mmvsR11RootSelector(p?.selector))return;
     window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
   }
   function start(){bind();groupSync();if(window.matchMedia('(max-width:650px)').matches)$('spatial-tools').open=false;state();renderProps();renderBoundary();$('frame')?.addEventListener('load',()=>{ready=true;preview();mmvsDomSchedule()})}
-  window.MMVS_Spatial={review:layout=>{reviewLayout=layout?clone(layout):null;preview();state();renderProps()},getDraftLayout:()=>clone(doc),getSelected:()=>selected,
+  window.MMVS_Spatial={restoreLocal,usePublishedAsWorkingCopy,isLoadedFor:slug=>loadedPage===slug&&!loading&&!publishing,review:layout=>{reviewLayout=layout?clone(layout):null;preview();state();renderProps()},getDraftLayout:()=>clone(doc),getSelected:()=>selected,
     getSectionBackground:s=>clone(doc.items.find(x=>x.selector===s)?.sectionBackground||null),
     setSectionBackground:(s,bg)=>mmvsBgChange(s,bg),
     clearSectionBackground:s=>mmvsBgChange(s,null),loadPage:load,saveIfDirty:save,publishIfPending:publish,

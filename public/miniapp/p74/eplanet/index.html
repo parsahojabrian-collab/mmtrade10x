@@ -1,9 +1,126 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#03100c"><title>MMTRADE 10X | ePlanet</title><link rel="stylesheet" href="styles.css?v=official-r1"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!doctype html><html lang="fa" dir="rtl" data-mm-r4-module="eplanet"><head>
+<!-- MMTRADE_TYPE_RETIRE_R1 -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#03100c"><title>MMTRADE 10X | ePlanet</title>
+<script>
+window.addEventListener('click',function(e){
+ const d=document.getElementById('stepDialog');
+ const b=document.getElementById('submitVerification');
+ if(!d?.open||!d.hasAttribute('data-mm-connect-active')||
+    !b||b.disabled||b.hidden||!b.contains(e.target))return;
+ if(window.mmtradeConnectDispatch?.()){
+  e.preventDefault();
+  e.stopImmediatePropagation();
+ }
+},true);
+</script>
+<style id="MMTRADE_CONNECT_INTERACTION">
+#stepDialog[data-mm-connect-active][open]{
+ pointer-events:auto!important;
+}
+#stepDialog[data-mm-connect-active]::before,
+#stepDialog[data-mm-connect-active]::after{
+ pointer-events:none!important;
+}
+#stepDialog[data-mm-connect-active] #submitVerification:not([hidden]),
+#stepDialog[data-mm-connect-active] #externalAction:not([hidden]){
+ position:relative!important;
+ z-index:60!important;
+ pointer-events:auto!important;
+ touch-action:manipulation!important;
+ visibility:visible!important;
+ display:flex!important;
+ justify-content:center!important;
+ align-items:center!important;
+}
+</style>
+
+<script>
+/* MMTRADE_OTP_INTERACTION */
+window.addEventListener('click',function(e){
+    const d=document.getElementById('stepDialog');
+    const b=document.getElementById('submitVerification');
+    if(!d||!d.open||!d.hasAttribute('data-mm-otp-active')||
+       !b||b.disabled||b.hidden||!b.contains(e.target))return;
+    if(typeof window.mmtradeOtpDispatch!=='function')return;
+    if(window.mmtradeOtpDispatch()){
+        e.preventDefault();
+        e.stopImmediatePropagation();
+    }
+},true);
+</script>
+<link rel="stylesheet" href="/miniapp/p74/eplanet/styles.css?v=EPLANET_GLASS_WEBVIEW_R3A"><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <!-- MMU_BOTTOM_NAV_R4_BEGIN -->
 <link rel="stylesheet" href="/miniapp/shared/mm-bottom-nav.css?v=MMU_R6_SUPERADMIN_STUDIO">
 <script defer src="/miniapp/shared/mm-bottom-nav.js?v=MMU_R6_SUPERADMIN_STUDIO"></script>
 <!-- MMU_BOTTOM_NAV_R4_END -->
-</head><body><main class="app-shell">
+<!-- MMTRADE_GLOBAL_PROMAX_R5_HTML -->
+<link rel="stylesheet" href="/miniapp/shared/mm-promax-global-r5.css?v=5">
+
+<!-- MM_SUITE_R3_BEGIN --><link rel="stylesheet" href="/miniapp/shared/mm-suite-r3-miniapp.css?v=20261114R3"><!-- MM_SUITE_R3_END -->
+
+<!-- MM_WORKSPACE_R4_BEGIN --><link rel="stylesheet" href="/miniapp/shared/mm-r4-miniapp.css?v=R4_20261114"><!-- MM_WORKSPACE_R4_END -->
+<link rel="stylesheet" href="/miniapp/p74/mm-uux-r1/mm-uiux-promax-r1.css?v=UIUX_PROMAX_R1_P74">
+<link rel="stylesheet" href="/miniapp/p74/mm-uux-r3/mm-r3.css?v=R3_20261118">
+<script defer src="/miniapp/p74/mm-uux-r3/mm-r3.js?v=R3_20261118"></script>
+<link rel="stylesheet" href="/miniapp/p74/mm-uux-r4/mm-r4.css?v=R4_20261118">
+<script defer src="/miniapp/p74/mm-uux-r4/mm-r4.js?v=R4_20261118"></script>
+<script defer src="/miniapp/p74/step-nav.js?v=R1"></script>
+<link rel="stylesheet" href="/miniapp/p74/eplanet/account-input-hit-test-r4.css?v=R4"><style id="MMTRADE_EPLANET_DIALOG_CLOSE_R5">
+/* The account form z-index was raised by R4. Keep close form on top. */
+dialog#stepDialog[open] > form.dialog-close {
+  z-index: 10000 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  touch-action: manipulation !important;
+}
+dialog#stepDialog[open] > form.dialog-close > button {
+  z-index: 10001 !important;
+  position: relative !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+</style>
+<style id="MMTRADE_OTP_INTERACTION">
+dialog#stepDialog[data-mm-otp-active][open] {
+    pointer-events:auto!important;
+}
+dialog#stepDialog[data-mm-otp-active]::before,
+dialog#stepDialog[data-mm-otp-active]::after {
+    pointer-events:none!important;
+}
+dialog#stepDialog[data-mm-otp-active] #submitVerification:not([hidden]) {
+    position:relative!important;
+    z-index:60!important;
+    pointer-events:auto!important;
+    touch-action:manipulation!important;
+    visibility:visible!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+}
+dialog#stepDialog[data-mm-otp-active] #brokerEmailField,
+dialog#stepDialog[data-mm-otp-active] #mmtradeOtpField:not([hidden]) {
+    position:relative!important;
+    z-index:25!important;
+    pointer-events:auto!important;
+}
+dialog#stepDialog[data-mm-otp-active] input,
+dialog#stepDialog[data-mm-otp-active] #mmtradeOtpResend {
+    pointer-events:auto!important;
+    touch-action:manipulation!important;
+}
+#mmtradeOtpField[hidden] {
+    display:none!important;
+}
+dialog#stepDialog[data-mm-otp-active] #dialogStatus {
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:none!important;
+}
+</style>
+</head><body data-mm-promax="r5" data-mmpro-section="eplanet"><main class="app-shell">
 <header class="topbar"><button class="back" aria-label="بازگشت" onclick="history.back()">‹</button><div class="brand"><div class="mountain">⌃⌃</div><div class="brand-name">MMTRADE <b>10X</b></div><small>BROKER ACTIVATION CENTER</small></div><span></span></header>
 <section class="hero"><img class="hero-coin" src="assets/icon-eplanet.webp" alt="ePlanet"><div class="hero-copy"><div class="eplanet-wordmark"><span class="e-mark">e</span>Planet</div><h1 id="pageTitle">مسیر اتصال به <span>ePlanet</span></h1><p id="pageSubtitle">از افتتاح حساب تا فعال‌سازی سیستم کپی‌ترید</p></div><div class="hero-glow"></div></section>
 <section class="progress-panel"><div class="progress-head"><h2>پیشرفت مسیر شما</h2><strong><span id="doneCount">۰</span> از ۴ مرحله</strong></div><div class="progress-track"><i id="progressFill"></i></div><p id="progressHint">در حال دریافت وضعیت…</p></section>
@@ -13,5 +130,5 @@
 <article class="step-card" data-step="2"><div class="step-icon"><img src="assets/icon-connect.webp" alt=""></div><div class="step-content"><div class="step-meta"><span class="step-tag">مرحله ۳</span><span class="state"></span></div><h3>Connect to MMTrade</h3><p>اتصال حساب به سیستم معاملاتی</p></div><button class="step-action" type="button">🔒</button></article>
 <article class="step-card" data-step="3"><div class="step-icon"><img src="assets/icon-activate.webp" alt=""></div><div class="step-content"><div class="step-meta"><span class="step-tag">مرحله ۴</span><span class="state"></span></div><h3>Activate Copy Trading</h3><p>فعال‌سازی کپی‌ترید</p></div><button class="step-action" type="button">🔒</button></article></section>
 <section class="completion"><img src="assets/icon-shield.webp" alt=""><div><h2>تکمیل مسیر و تأیید نهایی</h2><p>پس از تأیید هر مرحله، مرحله بعدی باز می‌شود. وضعیت پیشرفت شما ذخیره و قابل پیگیری است.</p></div></section><div class="flow-note" id="flowNote" role="status">در حال اتصال به سرویس…</div>
-<dialog id="stepDialog" class="step-dialog"><form method="dialog" class="dialog-close"><button aria-label="بستن">×</button></form><div class="dialog-kicker" id="dialogKicker">مرحله ۱</div><h2 id="dialogTitle">Registration</h2><p id="dialogDescription"></p><div id="accountField" class="account-field"><label for="accountId">شناسه حساب معاملاتی ePlanet</label><input id="accountId" maxlength="100" placeholder="شناسه حساب را وارد کنید"></div><div class="dialog-status" id="dialogStatus"></div><a id="externalAction" class="dialog-primary" href="#" target="_blank" rel="noopener" hidden>رفتن به ePlanet</a><button id="submitVerification" class="dialog-primary" type="button">درخواست تأیید این مرحله</button><p class="dialog-foot">مرحله بعد فقط پس از تأیید مدیر فعال می‌شود.</p></dialog>
-<footer><i></i><span>MMTRADE 10X</span><b>•</b><span>ePLANET ONBOARDING</span><i></i></footer></main><script src="/miniapp/p74/studio/spatial-bridge.js?v=MMVS_LAYER_V2_PILOT_20261110"></script><script src="app.js?v=official-r1"></script></body></html>
+<dialog id="stepDialog" class="step-dialog"><form method="dialog" class="dialog-close"><button aria-label="بستن">×</button></form><div class="dialog-kicker" id="dialogKicker">مرحله ۱</div><h2 id="dialogTitle">Registration</h2><p id="dialogDescription"></p><a id="externalAction" class="dialog-primary" href="#" target="_blank" rel="noopener" hidden>رفتن به ePlanet</a><div id="accountField" class="account-field"><label for="accountId">شناسه حساب معاملاتی ePlanet</label><input id="accountId" maxlength="100" placeholder="شناسه حساب را وارد کنید"></div><div id="brokerEmailField" class="account-field" hidden><label for="brokerEmail">ایمیل ثبت‌نامی ePlanet (الزامی)</label><input id="brokerEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="254" placeholder="you@example.com"><p class="dialog-foot">شماره حساب و ایمیل ثبت‌نامی را وارد کنید. پس از تأیید کد ایمیل و عضویت در مجموعه، مرحله بعد فعال می‌شود.</p></div><div class="dialog-status" id="dialogStatus"></div><button id="submitVerification" class="dialog-primary" type="button">درخواست تأیید این مرحله</button><p class="dialog-foot">فعال‌سازی مراحل بر اساس نتیجه بررسی انجام می‌شود.</p></dialog>
+<footer><i></i><span>MMTRADE 10X</span><b>•</b><span>ePLANET ONBOARDING</span><i></i></footer></main><script src="/miniapp/p74/studio/spatial-bridge.js?v=MMVS_LAYER_V2_PILOT_20261110"></script><script src="app.js?v=THREE_STEPS_f0fc1653fc84"></script><script src="/miniapp/p74/eplanet/deposit-ui-vps-r2.js?v=RELAY_AUTO_200_USD_1"></script></body></html>

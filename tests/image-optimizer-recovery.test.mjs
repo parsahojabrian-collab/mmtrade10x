@@ -65,9 +65,14 @@ test('never sends raw HEIC when browser cannot decode it', async () => {
   await assert.rejects(env.opt.optimize(large('image/heic', 'iphone.heic')), /JPG|PNG/);
 });
 
-test('provides explicit guidance when all image decoders fail', async () => {
+test('keeps an unchanged JPEG when all decoders fail without uploading a converted fake', async () => {
   const env = setup();
-  await assert.rejects(env.opt.optimize(large()), /JPG|PNG/);
+  const file = large();
+  const result = await env.opt.optimize(file);
+  assert.equal(result.file.type, 'image/jpeg');
+  assert.equal(result.file.size, file.size);
+  assert.equal(result.width, 0);
+  assert.equal(result.height, 0);
 });
 
 test('accepts a blank MIME for a correctly named PNG image', async () => {
