@@ -159,7 +159,22 @@ app.get('/p/:publicSlug', async (request, reply) => {
 });
 // TENX_CUSTOM_PAGE_PUBLIC_ROUTE_V1_END
 
-await app.register(fastifyStatic, { root: join(process.cwd(), 'public'), prefix: '/' });
+// MMTRADE_STATIC_CACHE_R1: without these headers every Mini App load re-fetched every CSS/JS/image.
+await app.register(fastifyStatic, {
+  root: join(process.cwd(), 'public'),
+  prefix: '/',
+  cacheControl: false,
+  setHeaders(res, filePath) {
+    const p = filePath.replace(/\\/g, '/');
+    if (/\.(?:webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|mp4)$/i.test(p)) {
+      res.setHeader('cache-control', 'public, max-age=604800');
+    } else if (/\.(?:css|js|mjs)$/i.test(p)) {
+      res.setHeader('cache-control', 'public, max-age=86400');
+    } else if (/\.html?$/i.test(p)) {
+      res.setHeader('cache-control', 'no-cache');
+    }
+  }
+});
 
 app.get('/health', async (_req, reply) => {
   try { await prisma.$queryRaw`SELECT 1`; return { status: 'ok', database: 'connected', timestamp: new Date().toISOString() }; }

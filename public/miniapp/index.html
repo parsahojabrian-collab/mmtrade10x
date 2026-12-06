@@ -2328,11 +2328,11 @@ var wf = user.eplanetWorkflow || {};
   var img=document.createElement('img');
   img.className='mm3d-real-logo';
   img.alt='MMTrade Challenge 10X';
-  img.src='/miniapp/mmtrade10x-logo.png';
+  img.src='/miniapp/mmtrade10x-logo-v5.webp';
   img.onerror=function(){
-   if(!img.dataset.jpg){
-    img.dataset.jpg='1';
-    img.src='/miniapp/mmtrade10x-logo.jpg';
+   if(!img.dataset.png){
+    img.dataset.png='1';
+    img.src='/miniapp/mmtrade10x-logo.png';
    }else{
     img.remove();
     if(old)scene.appendChild(old);

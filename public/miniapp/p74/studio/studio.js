@@ -347,7 +347,7 @@ function drawContentBlocks(){
 function makeContent(type){
  switch(type){case 'heading':return {type,text:'عنوان جدید'};
  case 'text':return {type,text:'توضیح جدید را اینجا بنویسید.'};
- case 'image':return {type,url:'/miniapp/mmtrade10x-logo.png',alt:'تصویر MMTrade'};
+ case 'image':return {type,url:'/miniapp/mmtrade10x-logo-v5.webp',alt:'تصویر MMTrade'};
  case 'button':return {type,text:'مشاهده چالش',url:'/challenge'};
  case 'banner':return {type,title:'بنر جدید',text:'توضیح بنر',url:'/challenge'};
  case 'progress':return {type,kind:'academy',title:'پیشرفت آموزش'};
