@@ -4,512 +4,255 @@
 @font-face{font-family:'MM-Peyda-FaNum';src:url('/miniapp/p74/mm-uux-r1/fonts/peyda/fanum/PeydaWebFaNum-ExtraBold.woff2') format('woff2');font-style:normal;font-weight:800;font-display:swap}
 @font-face{font-family:'MM-Peyda-FaNum';src:url('/miniapp/p74/mm-uux-r1/fonts/peyda/fanum/PeydaWebFaNum-Black.woff2') format('woff2');font-style:normal;font-weight:900;font-display:swap}
 
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#020a07;--green:#00f2a0;--green2:#00b979;--muted:#a9bbb4;--line:#18372e}
-*{box-sizing:border-box}html{background:#020806}body{margin:0;color:#f4fff9;font-family:MM-Peyda-FaNum,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 4%,#0b4938 0,#06251c 24%,#020a07 62%);min-height:100vh}.app-shell{width:min(100%,520px);margin:auto;min-height:100vh;padding:18px 18px 24px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 85% 18%,rgba(0,255,166,.12),transparent 28%),linear-gradient(180deg,rgba(0,0,0,.06),#020907 50%)}
-.topbar{height:92px;display:grid;grid-template-columns:44px 1fr 44px;align-items:start;position:relative;z-index:2}.topbar button{border:0;background:transparent;color:#eafff5;font-size:42px;line-height:1;cursor:pointer}.back{text-align:left}.next{text-align:right;color:var(--green)!important}.brand{text-align:center;line-height:1}.mountain{font-size:28px;font-weight:900;letter-spacing:-12px;padding-right:10px;color:#e7fff4;text-shadow:0 0 15px #00e79a}.brand-name{font-size:25px;font-weight:900;letter-spacing:-1.3px;margin-top:4px}.brand-name b{color:#00e995}.brand small{display:block;color:#b4f7d5;font-size:10px;letter-spacing:1.3px;margin-top:5px}
-.hero{height:260px;position:relative;display:flex;align-items:center;justify-content:space-between;overflow:hidden;margin:0 -18px 10px;padding:12px 22px 20px;background-image:linear-gradient(180deg,rgba(0,8,5,.12) 0%,rgba(0,10,7,.35) 48%,rgba(0,9,6,.88) 100%),url('assets/mountain-forest-backdrop.jpg');background-size:cover;background-position:center 42%;background-repeat:no-repeat;border-bottom:1px solid rgba(0,232,146,.22)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,9,6,.72)),radial-gradient(ellipse at 22% 20%,#174e38,transparent 44%);opacity:.42}.hero-copy{position:relative;z-index:1;flex:1;text-align:right}.eplanet-wordmark{font-size:49px;line-height:1;font-weight:900;font-style:italic;letter-spacing:-3px;color:#f4fff9;text-shadow:0 3px 14px #00d58b}.e-mark{display:inline-flex;align-items:center;justify-content:center;color:#00ef9c;font-size:64px;margin-left:-7px;text-shadow:0 0 18px #00ef9c}.hero h1{font-size:27px;line-height:1.5;margin:17px 0 2px;font-weight:900}.hero h1 span{color:#fff}.hero p{font-size:14px;color:#c0d4ca;margin:4px 0}.hero-coin{position:relative;z-index:1;width:34%;max-width:160px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(0,255,157,.45));mix-blend-mode:screen}.hero-glow{position:absolute;bottom:-34px;right:35%;width:200px;height:75px;background:#00ed9b;filter:blur(48px);opacity:.22}
-.progress-panel{border:1px solid rgba(0,221,137,.55);border-radius:24px;padding:17px 18px 14px;background:linear-gradient(135deg,rgba(0,54,37,.78),rgba(1,18,13,.95));box-shadow:inset 0 0 24px rgba(0,233,145,.08),0 10px 35px rgba(0,0,0,.25)}.progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.progress-head h2{font-size:18px;margin:0;font-weight:800}.progress-head strong{font-size:17px;color:var(--green)}.progress-track{height:14px;border-radius:30px;background:#0a3729;border:1px solid #08784e;overflow:hidden;margin:13px 0 9px;display:flex}.progress-track i{width:0;background:linear-gradient(90deg,#00a86e,#00ffc0);box-shadow:0 0 14px #00e99b;transition:width .35s}.progress-panel p{text-align:center;color:#b9c9c1;font-size:13px;margin:0}
-.steps{position:relative;padding:19px 0 8px;display:grid;gap:13px}.timeline{position:absolute;right:22px;top:48px;bottom:50px;width:3px;background:linear-gradient(#00d98e,#31564b);border-radius:5px}.timeline i{position:absolute;right:-9px;width:21px;height:21px;border-radius:50%;background:#203c33;border:3px solid #6a8980;box-shadow:0 0 0 4px #07140f}.timeline i:nth-child(1){top:0}.timeline i:nth-child(2){top:33%}.timeline i:nth-child(3){top:66%}.timeline i:nth-child(4){bottom:0}.timeline i.active{background:#00e99a;border-color:#c5ffea;box-shadow:0 0 0 5px #008f60,0 0 18px #00f5a4}
-.step-card{min-height:112px;margin-right:47px;padding:12px 12px 12px 14px;border:1px solid #214238;border-radius:23px;background:linear-gradient(110deg,rgba(11,37,30,.98),rgba(4,19,15,.97));display:grid;grid-template-columns:82px 1fr 28px;align-items:center;gap:8px;position:relative;box-shadow:inset 0 0 16px rgba(0,255,173,.035)}.step-card:before{content:"";position:absolute;right:-10px;top:48%;border-width:8px 10px 8px 0;border-style:solid;border-color:transparent #183d31 transparent transparent}.step-card.current{border:1.5px solid #00f5a0;box-shadow:0 0 0 1px rgba(0,255,161,.18),0 0 25px rgba(0,255,161,.28),inset 0 0 22px rgba(0,255,161,.09)}.step-icon{width:78px;height:78px;border-radius:19px;overflow:hidden;background:linear-gradient(145deg,#173c30,#071711);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 16px rgba(0,255,176,.13),0 7px 16px #000}.step-icon img{width:100%;height:100%;object-fit:cover;mix-blend-mode:screen}.step-content{min-width:0}.step-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:3px}.step-tag{font-size:11px;color:#effff7;background:#52635d;border-radius:20px;padding:3px 10px;white-space:nowrap}.current .step-tag{background:linear-gradient(90deg,#00b979,#00f3a0);color:#002217;font-weight:800}.state{font-size:10px;color:#00efa0;border:1px solid #087b51;border-radius:20px;padding:3px 7px;white-space:nowrap}.step-content h3{font-family:Arial,sans-serif;direction:ltr;text-align:left;font-size:20px;line-height:1.15;margin:3px 0 5px;font-weight:800;letter-spacing:-.6px}.step-content p{font-size:12px;color:#bdcec6;margin:0;white-space:normal}.step-action{border:0;background:transparent;color:#00f2a0;font-size:38px;cursor:pointer}.locked{opacity:.76;filter:saturate(.68)}.lock{font-size:24px;color:#8ba49a;text-align:center;transform:rotate(180deg)}
-.completion{margin-top:19px;border:1px solid #00d98c;border-radius:22px;min-height:118px;padding:12px 15px;background:linear-gradient(110deg,rgba(0,48,32,.94),rgba(0,15,11,.98));box-shadow:0 0 22px rgba(0,255,159,.18),inset 0 0 20px rgba(0,255,159,.06);display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px}.completion img{width:90px;height:100px;object-fit:contain;mix-blend-mode:screen}.completion h2{font-size:19px;margin:0 0 5px;font-weight:900}.completion p{font-size:12px;line-height:1.9;color:#d1e1d9;margin:0}footer{display:flex;align-items:center;justify-content:center;gap:12px;color:#a9bdb4;font:700 11px Arial,sans-serif;letter-spacing:.4px;margin-top:24px}footer i{height:1px;flex:1;background:linear-gradient(90deg,transparent,#00e99b)}footer i:last-child{transform:rotate(180deg)}footer b{color:#00e99b}
-@media(min-width:520px){.app-shell{border-left:1px solid #123328;border-right:1px solid #123328;box-shadow:0 0 80px #000}.hero{height:285px}.step-card{min-height:120px}.step-content h3{font-size:22px}}
-@media(max-width:360px){.app-shell{padding-inline:12px}.hero{margin-inline:-12px;padding-inline:14px}.hero h1{font-size:23px}.eplanet-wordmark{font-size:42px}.step-card{margin-right:39px;grid-template-columns:65px 1fr 22px;padding:9px}.step-icon{width:62px;height:62px}.step-content h3{font-size:17px}.step-content p{font-size:10px}.state{font-size:9px}}
-/* Sequential state styling */
-.step-card.completed{border-color:#00e99a;box-shadow:0 0 18px rgba(0,255,160,.22),inset 0 0 18px rgba(0,255,160,.07)}
+/* MMTrade 10X — ePlanet onboarding. One layout only.
+   Everything lives in normal document flow: nothing is absolutely positioned over
+   the hero, the progress panel, the stage cards or the completion panel. */
+
+:root{
+  --bg:#020a07;
+  --green:#00f2a0;
+  --green-2:#00b979;
+  --muted:#a9bbb4;
+  --line:#1d4438;
+  --card:#0a2419;
+  --card-2:#04130d;
+  --radius:22px;
+}
+
+*{box-sizing:border-box}
+html{background:#020806}
+body{
+  margin:0;
+  min-height:100vh;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));
+  color:#f4fff9;
+  font-family:MM-Peyda-FaNum,Tahoma,sans-serif;
+  background:radial-gradient(ellipse at 50% 0,#0b4938 0,#06251c 34%,#020a07 66%);
+  -webkit-text-size-adjust:100%;
+}
+
+.app-shell{
+  width:min(100%,520px);
+  margin:0 auto;
+  padding:0 16px 28px;
+}
+
+/* Top bar — plain flex row, never over the hero. */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:60px;
+  padding:8px 0;
+}
+.topbar button{
+  border:1px solid rgba(0,242,160,.24);
+  border-radius:12px;
+  background:rgba(3,26,19,.7);
+  color:#eafff5;
+  font-size:20px;
+  line-height:1;
+  padding:6px 12px;
+  cursor:pointer;
+}
+.brand{text-align:center;line-height:1.2;min-width:0}
+.brand .mountain{font-size:22px;font-weight:900;letter-spacing:-8px;padding-right:8px;color:#e7fff4;text-shadow:0 0 15px #00e79a}
+.brand .brand-name{font-size:19px;font-weight:900;letter-spacing:-1px;margin-top:2px}
+.brand .brand-name b{color:#00e995}
+.brand small{display:block;color:#b4f7d5;font-size:9px;letter-spacing:1.1px;margin-top:3px}
+
+/* Hero — auto height, so the logo can never be clipped. */
+.hero{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:4px 0 16px;
+  padding:20px 18px;
+  border:1px solid rgba(0,242,160,.26);
+  border-radius:26px;
+  overflow:hidden;
+  background:linear-gradient(135deg,rgba(0,56,38,.85),rgba(1,16,12,.96));
+}
+.hero-copy{flex:1;min-width:0;text-align:right}
+.hero-coin{
+  flex:0 0 36%;
+  max-width:150px;
+  height:auto;
+  object-fit:contain;
+  mix-blend-mode:screen;
+  filter:drop-shadow(0 0 18px rgba(0,255,157,.45));
+}
+.eplanet-wordmark{font-size:clamp(30px,8vw,44px);line-height:1.1;font-weight:900;letter-spacing:-2px;color:#f4fff9;text-shadow:0 3px 14px #00d58b}
+.e-mark{display:inline-block;color:#00ef9c;font-size:1.1em;margin-left:-4px;text-shadow:0 0 18px #00ef9c}
+.hero h1{font-size:clamp(20px,5.4vw,26px);line-height:1.5;margin:10px 0 4px;font-weight:900}
+.hero h1 span{color:#fff}
+.hero p{font-size:clamp(11px,3.2vw,13px);line-height:1.8;margin:0;color:#c0d4ca}
+.hero-glow{position:absolute;bottom:-40px;right:20%;width:180px;height:70px;background:#00ed9b;filter:blur(48px);opacity:.18;pointer-events:none}
+
+/* Progress — normal flow block. */
+.progress-panel{
+  margin:0 0 18px;
+  padding:16px 18px;
+  border:1px solid rgba(0,221,137,.45);
+  border-radius:24px;
+  background:linear-gradient(135deg,rgba(0,54,37,.8),rgba(1,18,13,.95));
+  box-shadow:inset 0 0 24px rgba(0,233,145,.07);
+}
+.progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.progress-head h2{font-size:17px;margin:0;font-weight:800;min-width:0}
+.progress-head strong{font-size:16px;color:var(--green);white-space:nowrap}
+.progress-track{height:12px;border-radius:30px;background:#0a3729;border:1px solid #08784e;overflow:hidden;margin:12px 0 8px}
+.progress-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#00a86e,#00ffc0);box-shadow:0 0 14px #00e99b;transition:width .35s}
+.progress-panel p{text-align:center;color:#b9c9c1;font-size:12px;line-height:1.8;margin:0}
+
+/* Stage list — single column grid; the rail sits inside the list padding. */
+.steps{
+  position:relative;
+  display:grid;
+  gap:14px;
+  padding:6px 34px 6px 0;
+  margin:0 0 18px;
+}
+.timeline{
+  position:absolute;
+  right:16px;
+  top:26px;
+  bottom:26px;
+  width:3px;
+  border-radius:5px;
+  background:linear-gradient(#00d98e,#31564b);
+  pointer-events:none;
+}
+.timeline i{
+  position:absolute;
+  right:-9px;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  background:#203c33;
+  border:3px solid #6a8980;
+  box-shadow:0 0 0 4px #07140f;
+}
+.timeline i:nth-child(1){top:0}
+.timeline i:nth-child(2){top:33%}
+.timeline i:nth-child(3){top:66%}
+.timeline i:nth-child(4){bottom:0}
+.timeline i.done{background:#00e99a;border-color:#c5ffea;box-shadow:0 0 0 4px #075b3e,0 0 14px #00f5a4}
+.timeline i.active{background:#00e99a;border-color:#c5ffea;box-shadow:0 0 0 5px #008f60,0 0 18px #00f5a4}
+
+/* A stage card: icon, text and the action row inside the card border. */
+.step-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr);
+  align-items:center;
+  column-gap:12px;
+  row-gap:10px;
+  min-height:112px;
+  padding:14px;
+  border:1px solid #214238;
+  border-radius:22px;
+  background:linear-gradient(110deg,rgba(11,37,30,.98),rgba(4,19,15,.97));
+  box-shadow:inset 0 0 16px rgba(0,255,173,.03);
+}
+.step-card::before{
+  content:"";
+  position:absolute;
+  right:-1px;
+  top:26px;
+  bottom:26px;
+  width:3px;
+  border-radius:4px;
+  background:linear-gradient(#5bf6c8,#399ac6);
+  opacity:.6;
+}
+.step-icon{
+  grid-column:1;
+  grid-row:1 / span 2;
+  width:64px;
+  height:64px;
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#173c30,#071711);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:inset 0 0 14px rgba(0,255,176,.12),0 6px 14px #000;
+}
+.step-icon img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen}
+.step-content{grid-column:2;grid-row:1;min-width:0}
+.step-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.step-tag{font-size:10px;color:#effff7;background:#52635d;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.state{font-size:9px;color:#00efa0;border:1px solid #087b51;border-radius:20px;padding:2px 7px;white-space:nowrap}
+.step-content h3{font-family:MM-Peyda-FaNum,Tahoma,sans-serif;font-size:17px;line-height:1.3;margin:2px 0 4px;font-weight:800}
+.step-content p{font-size:11px;line-height:1.7;margin:0;color:#bdcec6}
+.step-action{
+  grid-column:1 / -1;
+  grid-row:2;
+  width:100%;
+  min-height:40px;
+  border:1px solid rgba(0,242,160,.4);
+  border-radius:12px;
+  background:rgba(0,72,48,.55);
+  color:#eafff5;
+  font:700 12px MM-Peyda-FaNum,Tahoma,sans-serif;
+  cursor:pointer;
+}
+.step-action:disabled{cursor:not-allowed;opacity:.7}
+
+/* Stage states keep the same geometry; only colours change. */
+.step-card.completed{border-color:#00e99a;box-shadow:0 0 18px rgba(0,255,160,.2),inset 0 0 18px rgba(0,255,160,.06)}
 .step-card.completed .step-tag,.step-card.completed .state{background:linear-gradient(90deg,#00a96d,#00e99a);color:#002417;border-color:#00e99a}
-.step-card.completed .step-action{color:#42f5ad;font-weight:900}
-.step-card.pending{border-color:#c5a85c;box-shadow:0 0 16px rgba(218,184,93,.12)}
+.step-card.current{border:1.5px solid #00f5a0;box-shadow:0 0 0 1px rgba(0,255,161,.16),0 0 22px rgba(0,255,161,.24),inset 0 0 20px rgba(0,255,161,.08)}
+.step-card.current .step-tag{background:linear-gradient(90deg,#00b979,#00f3a0);color:#002217;font-weight:800}
+.step-card.pending{border-color:#c5a85c}
 .step-card.pending .state{color:#f4d88b;border-color:#987a36}
 .step-card.rejected{border-color:#d77b65}
-.step-card .step-action{font-family:MM-Peyda-FaNum,Tahoma,sans-serif;font-size:12px;font-weight:800;white-space:nowrap;padding:6px 3px}
-.step-card .step-action:disabled{cursor:not-allowed;opacity:.75}
-.timeline{background:linear-gradient(to bottom,#00d98e 0%,#31564b 100%)}
-.timeline i.done{background:#00e99a;border-color:#c5ffea;box-shadow:0 0 0 4px #075b3e,0 0 16px #00f5a4}
-.flow-note{text-align:center;color:#8fb5a3;font-size:11px;padding:8px 4px 0;min-height:28px}
-.step-dialog{width:min(92vw,430px);border:1px solid rgba(0,242,160,.65);border-radius:24px;padding:25px 22px 20px;color:#f4fff9;background:linear-gradient(145deg,#0b3024,#03110c 78%);box-shadow:0 0 45px rgba(0,255,160,.2)}
+
+/* Completion — its own block below the list, never over a card. */
+.completion{
+  display:grid;
+  grid-template-columns:78px minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  margin:0 0 16px;
+  padding:14px 16px;
+  border:1px solid #00d98c;
+  border-radius:22px;
+  min-height:110px;
+  background:linear-gradient(110deg,rgba(0,48,32,.94),rgba(0,15,11,.98));
+  box-shadow:0 0 22px rgba(0,255,159,.16),inset 0 0 20px rgba(0,255,159,.05);
+}
+.completion img{width:74px;height:86px;object-fit:contain;mix-blend-mode:screen}
+.completion h2{font-size:17px;margin:0 0 5px;font-weight:900;line-height:1.4}
+.completion p{font-size:11px;line-height:1.9;color:#d1e1d9;margin:0}
+
+.flow-note{text-align:center;color:#8fb5a3;font-size:11px;line-height:1.8;padding:6px 4px 0;min-height:26px}
+
+footer{display:flex;align-items:center;justify-content:center;gap:10px;color:#a9bdb4;font:700 10px Arial,sans-serif;letter-spacing:.4px;margin:18px 0 6px}
+footer i{height:1px;flex:1;background:linear-gradient(90deg,transparent,#00e99b)}
+footer i:last-child{transform:rotate(180deg)}
+footer b{color:#00e99b}
+
+/* Verification dialog. */
+.step-dialog{width:min(92vw,430px);border:1px solid rgba(0,242,160,.6);border-radius:24px;padding:22px 20px 18px;color:#f4fff9;background:linear-gradient(145deg,#0b3024,#03110c 78%);box-shadow:0 0 45px rgba(0,255,160,.18)}
 .step-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}
-.dialog-close{display:flex;justify-content:flex-start;margin-top:-12px}.dialog-close button{border:0;background:transparent;color:#b9d8ca;font-size:30px;cursor:pointer}
-.dialog-kicker{color:#00efa0;font-size:12px;font-weight:800}.step-dialog h2{font:800 24px Arial,sans-serif;direction:ltr;text-align:right;margin:8px 0}.step-dialog>p{color:#c0d4ca;font-size:14px;line-height:1.9}
-.dialog-status{border:1px solid #245a43;border-radius:12px;background:#092219;padding:10px 12px;color:#bdebd4;font-size:12px;line-height:1.8;margin:14px 0}
+.dialog-close{display:flex;justify-content:flex-start;margin:-6px 0 0}
+.dialog-close button{border:0;background:transparent;color:#b9d8ca;font-size:28px;line-height:1;cursor:pointer}
+.dialog-kicker{color:#00efa0;font-size:11px;font-weight:800}
+.step-dialog h2{font:800 22px MM-Peyda-FaNum,Tahoma,sans-serif;margin:6px 0;text-align:right}
+.step-dialog > p{color:#c0d4ca;font-size:13px;line-height:1.9;margin:0 0 10px}
+.account-field{margin:12px 0}
+.account-field[hidden]{display:none}
+.account-field label{display:block;font-size:12px;color:#c7e9d8;margin-bottom:6px}
+.account-field input{width:100%;border:1px solid #28634a;border-radius:12px;background:#061b12;color:#fff;padding:11px 12px;font:inherit}
+.account-field input:focus{border-color:#00e99a;box-shadow:0 0 0 3px #00e99a22;outline:none}
+.dialog-status{border:1px solid #245a43;border-radius:12px;background:#092219;padding:9px 11px;color:#bdebd4;font-size:11px;line-height:1.8;margin:12px 0}
 .dialog-primary{display:block;width:100%;border:1px solid #00e99a;border-radius:14px;padding:12px;text-align:center;text-decoration:none;background:linear-gradient(90deg,#08794e,#00d98e);color:#001c11;font:800 14px MM-Peyda-FaNum,Tahoma,sans-serif;cursor:pointer;margin-top:10px}
-.dialog-primary[hidden]{display:none}.dialog-foot{font-size:10px!important;color:#78988a!important;margin-bottom:0}
-.demo-tools{position:fixed;z-index:10;bottom:10px;left:10px;right:10px;max-width:480px;margin:auto;padding:10px;border:1px dashed #e2c16d;border-radius:14px;background:#211b0b;color:#f7e7b5;display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:11px}
-.demo-tools b,.demo-tools span{grid-column:1/-1}.demo-tools button{border:1px solid #b8994a;border-radius:8px;padding:7px;background:#3b2f12;color:#fff1bd;font:700 11px MM-Peyda-FaNum,Tahoma,sans-serif}
+.dialog-primary[hidden]{display:none}
+.dialog-foot{font-size:10px;color:#78988a;line-height:1.8;margin:8px 0 0}
 
-/* Mobile reference alignment revision 2 */
-.app-shell{padding-top:0;background:linear-gradient(180deg,rgba(0,8,5,.08),#020907 55%)}
-.topbar{height:126px;margin:0 -18px;padding:12px 18px 8px;align-items:center;background-image:linear-gradient(180deg,rgba(0,12,8,.36),rgba(0,18,12,.76)),url('assets/mountain-forest-backdrop.jpg');background-size:cover;background-position:center 16%;border-bottom:1px solid rgba(0,238,150,.14)}
-.topbar button{align-self:center;font-size:38px}
-.brand{align-self:center}.mountain{font-size:25px}.brand-name{font-size:27px}.brand small{font-size:10px}
-.hero{height:276px;margin:0 -18px 12px;padding:12px 18px 18px;gap:5px;direction:rtl;background-position:center 47%;background-image:linear-gradient(180deg,rgba(0,8,5,.08),rgba(0,10,7,.48) 65%,rgba(0,9,6,.9)),url('assets/mountain-forest-backdrop.jpg')}
-.hero:before{background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,9,6,.2)),radial-gradient(ellipse at 78% 38%,rgba(0,255,160,.16),transparent 48%);opacity:.75}
-.hero-coin{width:43%;max-width:190px;flex:0 0 43%;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 20px rgba(0,255,157,.5));transform:translateY(3px)}
-.hero-copy{flex:1;min-width:0;text-align:center;padding:0 2px;z-index:2}
-.eplanet-wordmark{font-size:clamp(34px,9vw,47px);letter-spacing:-2.5px;white-space:nowrap}.e-mark{font-size:1.16em;margin-left:-5px}
-.hero h1{font-size:clamp(21px,5.6vw,27px);line-height:1.45;margin:13px 0 5px;white-space:normal}
-.hero p{font-size:clamp(11px,3.2vw,14px);line-height:1.8;margin:0 auto;max-width:260px}
-.hero-glow{right:45%;bottom:-35px}
-.progress-panel{padding:17px 18px 15px;border-radius:25px}.progress-head h2{font-size:19px}.progress-head strong{font-size:18px}.progress-track{height:16px;margin:14px 0 10px}.progress-panel p{font-size:13px;line-height:1.8}
-.steps{padding:20px 0 8px;gap:14px}.timeline{right:auto;left:21px;top:48px;bottom:50px;width:3px}.timeline i{right:auto;left:-9px}
-.step-card{margin-right:0;margin-left:43px;min-height:116px;padding:11px 12px;grid-template-columns:78px minmax(0,1fr) 25px;gap:7px;border-radius:24px}
-.step-card:before{right:auto;left:-10px;border-width:8px 0 8px 10px;border-color:transparent transparent transparent #183d31}
-.step-card.current{box-shadow:0 0 0 1px rgba(0,255,161,.2),0 0 27px rgba(0,255,161,.28),inset 0 0 24px rgba(0,255,161,.1)}
-.step-icon{width:76px;height:76px;border-radius:17px}.step-icon img{object-fit:contain;padding:1px}
-.step-meta{margin-bottom:5px}.step-tag{font-size:11px}.state{font-size:9px;padding:3px 6px}.step-content h3{font-size:clamp(16px,4.5vw,20px);margin:4px 0 6px}.step-content p{font-size:11px;line-height:1.7}.step-action{font-size:11px!important;padding:5px 2px!important}
-.completion{margin-top:18px;grid-template-columns:82px minmax(0,1fr);min-height:122px;padding:12px 13px;gap:9px}.completion img{width:80px;height:94px}.completion h2{font-size:18px}.completion p{font-size:11px;line-height:1.85}
-footer{margin-top:22px;font-size:10px;gap:8px;padding-bottom:12px}
-@media(max-width:390px){.topbar{height:119px}.hero{height:260px}.step-card{margin-left:39px;grid-template-columns:68px minmax(0,1fr) 23px;min-height:108px;padding:9px}.step-icon{width:66px;height:66px}.step-content h3{font-size:16px}.step-content p{font-size:10px}.state{font-size:8px}.step-tag{font-size:10px}.timeline{left:18px}}
-@media(min-width:520px){.topbar{height:136px}.hero{height:300px}.hero-coin{max-width:210px}.step-card{margin-left:47px;margin-right:0}}
-
-.account-field{margin:12px 0}.account-field[hidden]{display:none}.account-field label{display:block;font-size:12px;color:#c7e9d8;margin-bottom:7px}.account-field input{width:100%;border:1px solid #28634a;border-radius:12px;background:#061b12;color:#fff;padding:12px;font:inherit}.account-field input:focus{border-color:#00e99a;box-shadow:0 0 0 3px #00e99a22}.step-action:disabled{cursor:default}
-
-/* R5: live verification steps and statuses remain authoritative. */
-.app-shell{max-width:960px}
-.progress-panel{border-color:#81e6bb6e;border-radius:24px;box-shadow:inset 0 1px #ffffff20,0 14px 40px #0007}
-.step-card{border-color:#7fd6b360;border-radius:21px;box-shadow:inset 0 1px #ffffff18,0 10px 27px #0006}
-.step-action,.refresh-status,.dialog-primary{min-height:44px;touch-action:manipulation}
-.step-card .step-content{min-width:0;overflow-wrap:anywhere}
-:is(.step-action,.refresh-status,.dialog-primary,.back,.dialog-close button):focus-visible{outline:3px solid #b0ffde;outline-offset:3px}
-@media(min-width:960px){.app-shell{width:min(100%,960px);padding-inline:30px}.steps{gap:17px}.step-card{min-height:124px}}
-@media(max-width:380px){.step-card{padding-inline:8px}.step-action{font-size:12px}}
-
-/* MMTRADE UUPM: stable verification progress, non-overlapping step cards. */
-.app-shell .step-card{min-width:0;overflow-wrap:anywhere}
-.app-shell .step-card :is(button,a){min-width:44px;min-height:44px;touch-action:manipulation}
-.app-shell .step-content{min-width:0;overflow-wrap:anywhere}
-.app-shell :is(button,a,input):focus-visible{outline:3px solid #a5ffdb;outline-offset:3px}
-.app-shell .progress-track{overflow:hidden;}
-@media(max-width:800px){
- html[data-mm-r4-structural="eplanet"] .mm4-eplanet-layout{display:block;margin:12px;}
- html[data-mm-r4-structural="eplanet"] .mm4-eplanet-layout .progress-panel{position:static;margin:0 0 18px;}
- html[data-mm-r4-structural="eplanet"] .mm4-eplanet-layout .steps{width:100%;}
-}
-@media(max-width:390px){.app-shell .step-card{column-gap:7px}.app-shell .step-action{min-width:44px;font-size:12px}}
-
-/* MMTRADE_EPLANET_PROGRESS_FLOW_R5
-   Ensure the 4-step progress header, track, hint and stage timeline
-   remain in normal document flow on small Telegram mobile viewports.
-   No positioning or styling changes to individual stage cards. */
-html body .app-shell > .progress-panel {
-  position:relative!important;
-  inset:auto!important;
-  top:auto!important;
-  left:auto!important;
-  right:auto!important;
-  bottom:auto!important;
-  transform:none!important;
-  translate:none!important;
-  float:none!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  justify-content:flex-start!important;
-  gap:0!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  margin:0 0 20px!important;
-  padding:17px clamp(13px,3.5vw,20px) 18px!important;
-  overflow:visible!important;
-  box-sizing:border-box!important;
-  isolation:isolate!important;
-}
-html body .app-shell > .progress-panel > .progress-head {
-  position:relative!important;
-  inset:auto!important;
-  transform:none!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto!important;
-  align-items:center!important;
-  justify-content:stretch!important;
-  gap:8px!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:0!important;
-  white-space:normal!important;
-}
-html body .app-shell > .progress-panel .progress-head h2 {
-  min-width:0!important;
-  width:auto!important;
-  margin:0!important;
-  padding:0!important;
-  font-size:clamp(15px,4.3vw,19px)!important;
-  line-height:1.55!important;
-  text-align:right!important;
-  white-space:normal!important;
-}
-html body .app-shell > .progress-panel .progress-head strong {
-  min-width:0!important;
-  margin:0!important;
-  font-size:clamp(13px,3.6vw,17px)!important;
-  line-height:1.5!important;
-  white-space:nowrap!important;
-  text-align:left!important;
-}
-html body .app-shell > .progress-panel > .progress-track {
-  position:relative!important;
-  inset:auto!important;
-  transform:none!important;
-  display:block!important;
-  flex:none!important;
-  width:100%!important;
-  height:14px!important;
-  min-height:14px!important;
-  max-height:14px!important;
-  margin:13px 0 11px!important;
-  overflow:hidden!important;
-}
-html body .app-shell > .progress-panel > .progress-track > i {
-  display:block!important;
-  height:100%!important;
-}
-html body .app-shell > .progress-panel > #progressHint {
-  position:static!important;
-  inset:auto!important;
-  transform:none!important;
-  display:block!important;
-  clear:both!important;
-  flex:none!important;
-  width:100%!important;
-  height:auto!important;
-  max-height:none!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:visible!important;
-  text-align:center!important;
-  white-space:normal!important;
-  overflow-wrap:anywhere!important;
-  font-size:clamp(12px,3.2vw,14px)!important;
-  line-height:1.8!important;
-}
-html body .app-shell > .progress-panel + .steps {
-  position:relative!important;
-  clear:both!important;
-  transform:none!important;
-  margin-top:0!important;
-  padding-top:19px!important;
-}
-@media(max-width:360px){
- html body .app-shell > .progress-panel > .progress-head {
-  grid-template-columns:minmax(0,1fr) auto!important;
-  gap:5px!important;
- }
-}
-
-/* MMTRADE_EPLANET_GLASS_WEBVIEW_R3_BEGIN
-   Telegram WebView reliable liquid-glass dialog. Native content flow + cache-busting.
-   Scoped styles only; no logic/HTML modifications. */
-
-dialog#stepDialog.step-dialog:not([open]) { display: none !important; }
-dialog#stepDialog.step-dialog[open] {
-  box-sizing: border-box !important;
-  position: fixed !important;
-  inset: auto !important;
-  top: 50% !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  margin: 0 !important;
-  transform: translate(-50%, -50%) !important;
-  display: block !important;
-  line-height: 1.65 !important;
-  width: min(410px, calc(100vw - 28px)) !important;
-  min-width: 0 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: calc(100vh - 32px) !important;
-  max-height: calc(100dvh - 32px) !important;
-  overflow: hidden auto !important;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  scroll-padding-block: 12px;
-  padding: 23px 20px 18px !important;
-  border: 1px solid rgba(226,255,245,.30) !important;
-  border-radius: 25px !important;
-  background:
-    radial-gradient(ellipse 80% 40% at 90% 0%, rgba(91,233,183,.17), transparent 90%),
-    radial-gradient(ellipse 60% 35% at 0% 100%, rgba(214,176,115,.10), transparent 95%),
-    linear-gradient(155deg, rgba(21,62,50,.62), rgba(6,28,25,.70) 63%, rgba(5,20,21,.73)) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  isolation: isolate !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.27),
-    inset 0 -1px 0 rgba(236,255,247,.045),
-    0 26px 75px rgba(0,0,0,.64),
-    0 0 0 1px rgba(122,209,171,.075) !important;
-  color: #eefaf4 !important;
-  direction: rtl !important;
-  text-align: right !important;
-  font: 500 13px/1.65 Peyda, Vazirmatn, Tahoma, sans-serif !important;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(140,217,182,.3) transparent;
-}
-dialog#stepDialog[open]::backdrop {
-  background: rgba(0,8,7,.60) !important;
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
-}
-dialog#stepDialog[open]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgba(9,38,31,.04);
-  -webkit-backdrop-filter: blur(21px) saturate(145%);
-  backdrop-filter: blur(21px) saturate(145%);
-  pointer-events: none;
-  z-index: 0;
-}
-dialog#stepDialog[open] > * {
-  visibility: visible !important;
-  opacity: 1 !important;
-  filter: none !important;
-  clip-path: none !important;
-}
-dialog#stepDialog[open] > :not(.dialog-close) {
-  position: relative !important;
-  z-index: 1;
-}
-dialog#stepDialog[open] > #accountField:not([hidden]),
-dialog#stepDialog[open] > #brokerEmailField:not([hidden]),
-dialog#stepDialog[open] > #submitVerification:not([hidden]),
-dialog#stepDialog[open] > #dialogKicker,
-dialog#stepDialog[open] > #dialogTitle,
-dialog#stepDialog[open] > #dialogDescription {
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-dialog#stepDialog[open]::after { content: none !important; }
-dialog#stepDialog[open] [hidden] { display: none !important; }
-
-/* Eliminate any inherited flex-growth and auto spacing from the previous modal. */
-dialog#stepDialog[open] > :not(.dialog-close) {
-  box-sizing: border-box !important;
-  position: relative !important;
-  z-index: 1 !important;
-  flex: none !important;
-  flex-grow: 0 !important;
-  flex-shrink: 0 !important;
-  flex-basis: auto !important;
-  align-self: auto !important;
-  justify-self: auto !important;
-  width: 100% !important;
-  min-height: 0 !important;
-  height: auto !important;
-  max-height: none !important;
-  transform: none !important;
-}
-
-dialog#stepDialog[open] > .dialog-close {
-  position: absolute !important;
-  inset: 12px auto auto 12px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  width: 32px !important;
-  height: 32px !important;
-  z-index: 5;
-  background: transparent !important;
-  border: 0 !important;
-}
-dialog#stepDialog[open] > .dialog-close > button {
-  display: grid !important;
-  place-items: center !important;
-  width: 32px !important;
-  height: 32px !important;
-  padding: 0 0 2px !important;
-  margin: 0 !important;
-  font: 400 23px/1 Arial, sans-serif !important;
-  color: #e2f6eb !important;
-  background: rgba(245,255,251,.09) !important;
-  border: 1px solid rgba(220,255,241,.18) !important;
-  border-radius: 11px !important;
-}
-dialog#stepDialog[open] > #dialogKicker {
-  display: inline-flex !important;
-  justify-self: start !important;
-  align-items: center !important;
-  width: max-content !important;
-  max-width: calc(100% - 44px) !important;
-  margin: 0 0 10px !important;
-  padding: 4px 10px !important;
-  border: 1px solid rgba(228,189,133,.29) !important;
-  border-radius: 99px !important;
-  background: rgba(229,189,123,.11) !important;
-  color: #f2d3a5 !important;
-  font-size: 11px !important;
-  line-height: 1.6 !important;
-  font-weight: 800 !important;
-}
-dialog#stepDialog[open] > #dialogKicker::before { content: '✦'; color: #e8c58b; margin-left: 6px; }
-dialog#stepDialog[open] > #dialogTitle {
-  display: block !important;
-  margin: 0 0 4px !important;
-  padding: 0 !important;
-  color: #f5fff8 !important;
-  font: 800 23px/1.25 Arial, sans-serif !important;
-  direction: ltr !important;
-  text-align: right !important;
-  letter-spacing: -.6px !important;
-}
-dialog#stepDialog[open] > #dialogDescription {
-  display: block !important;
-  margin: 0 0 16px !important;
-  padding: 0 !important;
-  color: #c4d9cf !important;
-  font-size: 12px !important;
-  line-height: 1.75 !important;
-  white-space: normal !important;
-}
-
-/* The broker link stays prominently visible and is not recreated. */
-dialog#stepDialog[open] > #externalAction {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 46px !important;
-  margin: 0 0 16px !important;
-  padding: 10px 14px !important;
-  border: 1px solid rgba(255,236,190,.55) !important;
-  border-radius: 13px !important;
-  background: linear-gradient(112deg, #f1d39c, #d7a76a 55%, #f2d7a9) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 8px 21px rgba(160,114,49,.15) !important;
-  color: #152820 !important;
-  font: 800 13px/1.35 Peyda, Vazirmatn, Tahoma, sans-serif !important;
-  text-decoration: none !important;
-  text-align: center !important;
-}
-dialog#stepDialog[open] > #externalAction::after {
-  content: '↗';
-  font: 700 16px/1 Arial,sans-serif;
-  margin-right: 9px;
-}
-dialog#stepDialog[open] > #externalAction[hidden] { display: none !important; }
-
-dialog#stepDialog[open] > .account-field {
-  display: block !important;
-  min-width: 0 !important;
-  padding: 0 !important;
-  margin: 0 0 11px !important;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-dialog#stepDialog[open] > .account-field[hidden] { display: none !important; }
-dialog#stepDialog[open] > .account-field > label {
-  display: flex !important;
-  align-items: center !important;
-  margin: 0 0 6px !important;
-  padding: 0 !important;
-  font: 700 12px/1.5 Peyda, Vazirmatn, Tahoma, sans-serif !important;
-  color: #e9f7ef !important;
-}
-dialog#stepDialog[open] > .account-field > label::before {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-left: 7px;
-  border: 1px solid rgba(124,215,173,.3);
-  border-radius: 7px;
-  background: rgba(72,170,131,.12);
-  color: #aee6c9;
-  font: 800 10px/1 Arial,sans-serif;
-}
-dialog#stepDialog[open] > #accountField > label::before { content: '01'; }
-dialog#stepDialog[open] > #brokerEmailField > label::before { content: '02'; }
-dialog#stepDialog[open] > .account-field > input {
-  display: block !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  height: 45px !important;
-  min-height: 45px !important;
-  padding: 10px 13px !important;
-  margin: 0 !important;
-  border: 1px solid rgba(171,237,207,.20) !important;
-  border-radius: 12px !important;
-  background: rgba(0,16,16,.42) !important;
-  color: #f5fff9 !important;
-  box-shadow: inset 0 1px 7px rgba(0,0,0,.12) !important;
-  outline: none !important;
-  font: 500 14px/1.4 Arial, Tahoma, sans-serif !important;
-  direction: ltr !important;
-  text-align: left !important;
-}
-dialog#stepDialog[open] > .account-field > input::placeholder { color: #9aafa6 !important; opacity: 1 !important; }
-dialog#stepDialog[open] > .account-field > input:focus {
-  border-color: #83e5b8 !important;
-  box-shadow: 0 0 0 3px rgba(43,216,146,.16), inset 0 1px 7px rgba(0,0,0,.15) !important;
-}
-dialog#stepDialog[open] > #brokerEmailField > .dialog-foot {
-  margin: 6px 0 0 !important;
-  color: #a8c4b8 !important;
-  font-size: 10px !important;
-  line-height: 1.6 !important;
-}
-
-dialog#stepDialog[open] > #dialogStatus {
-  display: block !important;
-  margin: 0 0 12px !important;
-  padding: 9px 10px !important;
-  border: 1px solid rgba(133,204,173,.18) !important;
-  border-radius: 10px !important;
-  background: rgba(121,196,168,.07) !important;
-  color: #c2e8d8 !important;
-  font-size: 11px !important;
-  line-height: 1.6 !important;
-}
-dialog#stepDialog[open] > #dialogStatus:empty { display: none !important; }
-
-dialog#stepDialog[open] > #submitVerification {
-  position: relative !important;
-  z-index: 2 !important;
-  display: grid !important;
-  place-items: center !important;
-  min-height: 47px !important;
-  height: 47px !important;
-  margin: 0 !important;
-  padding: 8px 13px !important;
-  border: 1px solid rgba(130,255,201,.60) !important;
-  border-radius: 13px !important;
-  background: linear-gradient(115deg, #1dbb84, #39dfa5 55%, #169f70) !important;
-  color: #062a1f !important;
-  font: 900 13px/1.4 Peyda, Vazirmatn, Tahoma, sans-serif !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.29), 0 10px 21px rgba(10,132,91,.15) !important;
-  cursor: pointer;
-}
-dialog#stepDialog[open] > #submitVerification[hidden] { display: none !important; }
-dialog#stepDialog[open] > #submitVerification:disabled { opacity: .65 !important; cursor: wait !important; }
-dialog#stepDialog[open] > .dialog-foot {
-  display: block !important;
-  margin: 10px 0 0 !important;
-  padding: 0 !important;
-  color: #a7c4b5 !important;
-  font-size: 10px !important;
-  line-height: 1.55 !important;
-  text-align: center !important;
-}
-
-@media (max-width: 390px), (max-height: 720px) {
-  dialog#stepDialog[open] {
-    width: calc(100vw - 22px) !important;
-    max-height: calc(100dvh - 24px) !important;
-    padding: 17px 15px 14px !important;
-    border-radius: 21px !important;
-  }
-  dialog#stepDialog[open] > #dialogDescription { margin-bottom: 11px !important; }
-  dialog#stepDialog[open] > #externalAction { min-height: 44px !important; margin-bottom: 11px !important; }
-  dialog#stepDialog[open] > .account-field { margin-bottom: 9px !important; }
-  dialog#stepDialog[open] > #brokerEmailField > .dialog-foot { font-size: 9px !important; }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  dialog#stepDialog[open] {
-    background: linear-gradient(145deg, rgba(16,55,43,.97), rgba(4,23,20,.98)) !important;
-  }
-}
-/* MMTRADE_EPLANET_GLASS_WEBVIEW_R3_END */
+button:focus-visible,a:focus-visible,input:focus-visible,.dialog-primary:focus-visible{outline:3px solid #a5ffdb;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
