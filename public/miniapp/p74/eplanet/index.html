@@ -48,7 +48,9 @@ window.addEventListener('click',function(e){
     }
 },true);
 </script>
-<link rel="stylesheet" href="/miniapp/p74/eplanet/styles.css?v=EPLANET_GLASS_WEBVIEW_R3A"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="/miniapp/p74/eplanet/styles.css?v=20261206C1">
+<!-- MMTRADE_EPLANET_DEFER_TELEGRAM_R1: telegram-web-app.js used to load synchronously in <head>, so a slow or unreachable telegram.org held the first paint for seconds. It now loads at the end of the body, just before the page scripts, so the layout paints first. -->
+
 <!-- MMU_BOTTOM_NAV_R4_BEGIN -->
 <link rel="stylesheet" href="/miniapp/shared/mm-bottom-nav.css?v=MMU_R6_SUPERADMIN_STUDIO">
 <script defer src="/miniapp/shared/mm-bottom-nav.js?v=MMU_R6_SUPERADMIN_STUDIO"></script>
@@ -57,7 +59,7 @@ window.addEventListener('click',function(e){
      step cards (grid columns, 62–76px icons, full-width step action). They were stacked on top of the page's own styles.css and pushed the icon and
      button outside the card. This page now uses only its own styles.css; fonts and colours live there. -->
 
-<link rel="stylesheet" href="/miniapp/p74/eplanet/account-input-hit-test-r4.css?v=R4"><style id="MMTRADE_EPLANET_DIALOG_CLOSE_R5">
+<link rel="stylesheet" href="/miniapp/p74/eplanet/account-input-hit-test-r4.css?v=R4-20261206C1"><style id="MMTRADE_EPLANET_DIALOG_CLOSE_R5">
 /* The account form z-index was raised by R4. Keep close form on top. */
 dialog#stepDialog[open] > form.dialog-close {
   z-index: 10000 !important;
@@ -123,4 +125,4 @@ dialog#stepDialog[data-mm-otp-active] #dialogStatus {
 <article class="step-card" data-step="3"><div class="step-icon"><img src="assets/icon-activate.webp" alt=""></div><div class="step-content"><div class="step-meta"><span class="step-tag">مرحله ۴</span><span class="state"></span></div><h3>Activate Copy Trading</h3><p>فعال‌سازی کپی‌ترید</p></div><button class="step-action" type="button">🔒</button></article></section>
 <section class="completion"><img src="assets/icon-shield.webp" alt=""><div><h2>تکمیل مسیر و تأیید نهایی</h2><p>پس از تأیید هر مرحله، مرحله بعدی باز می‌شود. وضعیت پیشرفت شما ذخیره و قابل پیگیری است.</p></div></section><div class="flow-note" id="flowNote" role="status">در حال اتصال به سرویس…</div>
 <dialog id="stepDialog" class="step-dialog"><form method="dialog" class="dialog-close"><button aria-label="بستن">×</button></form><div class="dialog-kicker" id="dialogKicker">مرحله ۱</div><h2 id="dialogTitle">Registration</h2><p id="dialogDescription"></p><a id="externalAction" class="dialog-primary" href="#" target="_blank" rel="noopener" hidden>رفتن به ePlanet</a><div id="accountField" class="account-field"><label for="accountId">شناسه حساب معاملاتی ePlanet</label><input id="accountId" maxlength="100" placeholder="شناسه حساب را وارد کنید"></div><div id="brokerEmailField" class="account-field" hidden><label for="brokerEmail">ایمیل ثبت‌نامی ePlanet (الزامی)</label><input id="brokerEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="254" placeholder="you@example.com"><p class="dialog-foot">شماره حساب و ایمیل ثبت‌نامی را وارد کنید. پس از تأیید کد ایمیل و عضویت در مجموعه، مرحله بعد فعال می‌شود.</p></div><div class="dialog-status" id="dialogStatus"></div><button id="submitVerification" class="dialog-primary" type="button">درخواست تأیید این مرحله</button><p class="dialog-foot">فعال‌سازی مراحل بر اساس نتیجه بررسی انجام می‌شود.</p></dialog>
-<footer><i></i><span>MMTRADE 10X</span><b>•</b><span>ePLANET ONBOARDING</span><i></i></footer></main><script src="/miniapp/p74/studio/spatial-bridge.js?v=MMVS_LAYER_V2_PILOT_20261110"></script><script src="app.js?v=THREE_STEPS_f0fc1653fc84"></script><script src="/miniapp/p74/eplanet/deposit-ui-vps-r2.js?v=RELAY_AUTO_200_USD_1"></script></body></html>
+<footer><i></i><span>MMTRADE 10X</span><b>•</b><span>ePLANET ONBOARDING</span><i></i></footer></main><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="/miniapp/p74/studio/spatial-bridge.js?v=MMVS_LAYER_V2_PILOT_20261110"></script><script src="app.js?v=THREE_STEPS_f0fc1653fc84"></script><script src="/miniapp/p74/eplanet/deposit-ui-vps-r2.js?v=RELAY_AUTO_200_USD_1"></script></body></html>
