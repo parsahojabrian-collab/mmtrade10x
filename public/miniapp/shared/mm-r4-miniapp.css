@@ -66,7 +66,6 @@ body:has(#support-page,#pageTitle,#course-index) :is(button,a,[role=button]){tou
  body:has(#support-page) .main-actions .new-ticket{min-height:130px!important;padding:17px!important}
  body:has(#support-page) .main-actions .action-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  body:has(#support-page) .action-grid .glass-card{flex-direction:column!important;text-align:center!important;padding:15px 10px!important}
- body:has(#course-index) #course-index .list{grid-template-columns:1fr!important}
  body.academy-page .academy-header{padding:16px!important;border-radius:17px!important}
 }
 @media(max-width:390px){body:has(#support-page) .main-actions .action-grid{grid-template-columns:1fr!important}}
