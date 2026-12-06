@@ -169,7 +169,10 @@ await app.register(fastifyStatic, {
     if (/\.(?:webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|mp4)$/i.test(p)) {
       res.setHeader('cache-control', 'public, max-age=604800');
     } else if (/\.(?:css|js|mjs)$/i.test(p)) {
-      res.setHeader('cache-control', 'public, max-age=86400');
+      // MMTRADE_STYLE_REVALIDATE_R1: style files change often during the Peyda
+      // rollout, so they must revalidate (cheap 304s) instead of being reused
+      // from a one-day cache after a fix.
+      res.setHeader('cache-control', 'no-cache');
     } else if (/\.html?$/i.test(p)) {
       res.setHeader('cache-control', 'no-cache');
     }
