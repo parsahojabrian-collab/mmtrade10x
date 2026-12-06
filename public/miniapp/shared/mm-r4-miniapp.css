@@ -3,26 +3,12 @@
 :root{--mm4-void:#05131e;--mm4-deep:#071b29;--mm4-surface:#0e2c3c;--mm4-raised:#14384a;--mm4-line:#346779;--mm4-text:#f2fffc;--mm4-muted:#a8c7cf;--mm4-mint:#51eec2;--mm4-blue:#80c7ff;--mm4-gold:#e6c28a;--mm4-radius:22px;--mm4-focus:#95ffde}
 /* Restricted to known DOM routes. Do not blanket-retheme all 3D or visual-studio pages. */
 body:has(#support-page),body:has(#pageTitle):has(.step-card),body.academy-page,body:has(#course-index),body:has(#profile-view),body:has(#p77-app){color-scheme:dark}
-/* ePlanet: meaningful progress-first layout, with responsive two-column journey stages. */
-body:has(#pageTitle):has(.step-card){background:radial-gradient(circle at 74% 0,#0a493a 0,transparent 35%),linear-gradient(170deg,#04111b,#0b2730 64%,#071521)!important;color:var(--mm4-text)!important}
-body:has(#pageTitle):has(.step-card) .app-shell{max-width:1160px!important;margin-inline:auto!important;padding-inline:clamp(15px,3vw,35px)!important}
-body:has(#pageTitle):has(.step-card) .topbar{background:#091e2b!important;border:1px solid #285165!important;border-radius:17px!important;padding:12px 19px!important;margin:12px 0 18px!important;min-height:69px!important}
-body:has(#pageTitle):has(.step-card) .hero{border:1px solid #397464!important;border-radius:25px!important;box-shadow:0 20px 70px #0008!important;background:radial-gradient(circle at 25% 60%,#1a655858,transparent 40%),linear-gradient(125deg,#112c3b,#071929)!important;padding:clamp(18px,4vw,39px)!important;overflow:hidden!important}
-body:has(#pageTitle):has(.step-card) .hero-copy h1{font-size:clamp(26px,4.1vw,43px)!important;line-height:1.45!important;letter-spacing:-.7px}
-body:has(#pageTitle):has(.step-card) .progress-panel{background:#102c3b!important;border:1px solid #397764!important;border-radius:21px!important;box-shadow:0 16px 45px #0004!important;padding:clamp(17px,2.8vw,28px)!important;margin:20px 0!important}
-body:has(#pageTitle):has(.step-card) .progress-track{height:10px!important;background:#061b2b!important;box-shadow:inset 0 2px 9px #0007!important;border-radius:99px!important}
-body:has(#pageTitle):has(.step-card) #progressFill{background:linear-gradient(90deg,#31bc9d,#a3fddd)!important;box-shadow:0 0 22px #3ef3b666!important}
-body:has(#pageTitle):has(.step-card) .steps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important;margin:18px 0 28px!important}
-body:has(#pageTitle):has(.step-card) .timeline{display:none!important}
-body:has(#pageTitle):has(.step-card) .step-card{position:relative!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:1fr auto!important;align-items:center!important;gap:13px!important;min-width:0!important;min-height:180px!important;border:1px solid #31586c!important;border-radius:22px!important;padding:22px!important;background:linear-gradient(145deg,#112d3e,#091b2b)!important;box-shadow:0 18px 48px #0005!important;transform:none!important;overflow:hidden!important}
-body:has(#pageTitle):has(.step-card) .step-card::before{content:"";position:absolute;right:0;top:20px;bottom:20px;width:3px;border-radius:6px;background:linear-gradient(#5bf6c8,#399ac6);opacity:.78}
-body:has(#pageTitle):has(.step-card) .step-icon{width:62px!important;height:62px!important;min-width:62px!important;border:1px solid #468d77!important;border-radius:15px!important;box-shadow:0 0 25px #3deabb13!important;grid-column:1;grid-row:1}
-body:has(#pageTitle):has(.step-card) .step-content{min-width:0!important;grid-column:2;grid-row:1}
-body:has(#pageTitle):has(.step-card) .step-content h3{font-size:clamp(16px,2vw,20px)!important;color:#f3fff9!important;line-height:1.5!important}
-body:has(#pageTitle):has(.step-card) .step-content p{color:#b0cbd7!important;font-size:13px!important}
-body:has(#pageTitle):has(.step-card) .step-action{grid-column:1/-1!important;grid-row:2!important;width:100%!important;min-height:46px!important;justify-content:center!important;border:1px solid #4cb999!important;border-radius:12px!important;background:linear-gradient(120deg,#228b73,#40cbac)!important;color:#effff9!important;font-size:14px!important;font-weight:800!important;box-shadow:none!important}
-body:has(#pageTitle):has(.step-card) .step-action:disabled{opacity:.6!important}
-body:has(#pageTitle):has(.step-card) .completion{border-radius:21px!important;border:1px solid #427569!important;background:#0d2e34!important}
+/* ePlanet: MMTRADE_EPLANET_OWN_LAYOUT_R1 — the rules that were here forced
+   .steps into a 2-column grid, hid the timeline, sized .step-icon at 62px
+   (outside the card), made .step-action span the whole card and set fixed
+   min-heights. On the "مسیر اتصال به ePlanet" page this fought the page's own
+   styles.css, so the journey screen is back to its own layout. */
+
 /* Support: main ticket CTA becomes the high-priority action, secondary actions form a cohesive grid. */
 body:has(#support-page){background:linear-gradient(165deg,#051520,#0a2d35 70%,#061622)!important;color:var(--mm4-text)!important}
 body:has(#support-page) .page{max-width:1060px!important;margin-inline:auto!important;padding-inline:clamp(14px,3vw,30px)!important}
