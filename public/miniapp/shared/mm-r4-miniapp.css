@@ -45,13 +45,13 @@ body.academy-page .academy-stages{gap:14px!important;min-width:0!important}
 body.academy-page .academy-modal-panel{background:#092431!important;border:1px solid #5d9e8a!important;border-radius:24px!important;box-shadow:0 25px 85px #000a!important}
 body.academy-page .academy-cta{border-radius:14px!important;min-height:53px!important}
 /* Seven copytrade lessons: grid that remains a list on small screens. */
-body:has(#course-index) {background:radial-gradient(circle at 85% -10%,#12554988,transparent 34%),#061522!important}
-body:has(#course-index) #course-index{max-width:1050px!important;margin-inline:auto!important;padding:clamp(14px,2.8vw,28px)!important}
-body:has(#course-index) #course-index .hd{border-radius:23px!important;border:1px solid #4a917f!important;background:linear-gradient(145deg,#122f43,#091e2d)!important;overflow:hidden!important}
-body:has(#course-index) #course-index .list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;align-items:stretch!important}
-body:has(#course-index) #course-index .list .row{display:flex!important;min-width:0!important;min-height:117px!important;border-radius:18px!important;background:linear-gradient(140deg,#15384a,#0b2534)!important;border:1px solid #326e75!important;padding:16px!important;box-shadow:0 14px 40px #0005!important}
-body:has(#course-index) #course-index .list .row .t{color:#f4fffd!important;line-height:1.6!important}
-body:has(#course-index) #course-index .list .row .ic{max-width:62px!important;max-height:70px!important;object-fit:contain!important}
+/* MMTRADE_ACADEMY_CT_LIST_SAFE_R1: these rules forced the copy-trade academy
+   lesson list (#course-index) into a two-column grid with new row sizes, and
+   re-shaped the "اتصال به کپی‌ترید" (connect) lesson. That list is the sequence
+   users tap through, so it is back to its own layout; colours come from the
+   page's own style.css. */
+/* body:has(#course-index) #course-index .list{display:grid!important} (removed) */
+
 /* Profile/info journey — do not override P74 home canvas/absolute object positioning. */
 body:has(#profile-view) #profile-view:not(.hide) .card,body:has(#p77-app) .profile-card{background:linear-gradient(145deg,#132f41,#0a2032)!important;border:1px solid #3b7d79!important;border-radius:21px!important;box-shadow:0 18px 45px #0005!important}
 body:has(#profile-view) #profile-view:not(.hide) .row{gap:14px!important}
