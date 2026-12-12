@@ -459,31 +459,33 @@ function renderObjects(stage,cfg,editMode){
  stage.append(layer);
  stage.dataset.mmNativeDuplicateTextHidden=String(duplicateTextHidden);
 }
+/* MM_P74_HOME_WEBP_FIRST_R1: the studio uploads Home images as PNG, and several of them are
+   1–5 MB. Where a .webp sibling exists (made with cwebp on the server) it is used instead; when it
+   does not, the published PNG is loaded exactly as before. */
+function mmHomeSource(url,apply){
+ const webp=/\.png$/i.test(url)?url.replace(/\.png$/i,'.webp'):'';
+ const png=()=>{const i=new Image();i.decoding='async';i.onload=()=>apply(url);i.src=url};
+ if(!webp)return png();
+ const light=new Image();light.decoding='async';
+ light.onload=()=>apply(webp);light.onerror=png;light.src=webp;
+}
 function render(raw,payload){
  if(!window.MMTradeObjectModel){pendingRender={raw,payload};ensureObjectModel().then(()=>{const r=pendingRender;pendingRender=null;if(r)render(r.raw,r.payload)}).catch(()=>{console.warn('MMTrade Object Studio unavailable');if(!isPreview)document.documentElement.classList.remove('p74-enabled')});return;}
 const cfg=normalized(raw);if(!cfg.enabled){document.getElementById('p74-app')?.remove();document.documentElement.classList.remove('p74-enabled');return}current=cfg;lastPayload=payload||lastPayload;let root=document.getElementById('p74-app');if(!root){root=elem('div');root.id='p74-app';root.dataset.version=VERSION;document.body.append(root)}root.replaceChildren();const scroll=elem('div','p74-scroll');const stage=elem('main','p74-page');stage.setAttribute('dir','rtl');scroll.append(stage);root.append(scroll);
 const bg=cfg.backgrounds[String(cfg.stepCount)]||`/miniapp/p74/assets/mountain_steps_${cfg.stepCount}.webp`;
-// MM_P74_HOME_LIGHT_FIRST_R1: the published stage background is a studio PNG (the current one is
-// 1.6 MB), so the stage stayed empty until all of it had arrived. The bundled WebP of the same scene
-// paints immediately and the published image replaces it once it is downloaded.
+// MM_P74_HOME_LIGHT_FIRST_R1: the published stage background is a studio PNG (the one for four
+// steps is 4.3 MB), so the stage stayed empty until all of it had arrived. The bundled WebP of the
+// same scene paints immediately and the published image replaces it once it is downloaded.
 const lightBg=`/miniapp/p74/assets/mountain_steps_${cfg.stepCount}.webp`;
 stage.style.setProperty('--p76-background',`url('${lightBg}')`);stage.dataset.stepCount=String(cfg.stepCount);
-if(bg!==lightBg){
- const heavyBg=new Image();heavyBg.decoding='async';
- heavyBg.onload=()=>{if(stage.isConnected)stage.style.setProperty('--p76-background',`url('${bg}')`)};
- heavyBg.src=bg;
-}
+if(bg!==lightBg)mmHomeSource(bg,u=>{if(stage.isConnected)stage.style.setProperty('--p76-background',`url('${u}')`)});
 const brand=elem('header','p74-brand');const logo=elem('img','p74-emblem');logo.src='/miniapp/p74/assets/emblem.webp';logo.alt='نشان MM';logo.decoding='async';logo.fetchPriority='high';const cube=elem('div','p74-header-cube');cube.setAttribute('aria-hidden','true');cube.append(elem('i','p74-cube-face p74-cube-front'),elem('i','p74-cube-face p74-cube-top'),elem('i','p74-cube-face p74-cube-right'),logo);brand.append(cube,elem('strong','p74-brand-name',cfg.brand),elem('p','p74-brand-sub',cfg.tagline));stage.append(brand);
 const hero=elem('section','p74-hero');hero.setAttribute('aria-label','معرفی چالش');
  const poster=window.MMTradeObjectModel.assetUrl(cfg.videoPoster)||DEFAULT.videoPoster;
  // MM_P74_HOME_LIGHT_FIRST_R1: the published poster is a studio PNG (1.3 MB); the bundled one is
  // 16 KB. Show the bundled one, then swap the published one in when it arrives.
  hero.style.backgroundImage=`url("${DEFAULT.videoPoster}")`;
- if(poster!==DEFAULT.videoPoster){
-  const heavyPoster=new Image();heavyPoster.decoding='async';
-  heavyPoster.onload=()=>{if(hero.isConnected)hero.style.backgroundImage=`url("${poster}")`};
-  heavyPoster.src=poster;
- }
+ if(poster!==DEFAULT.videoPoster)mmHomeSource(poster,u=>{if(hero.isConnected)hero.style.backgroundImage=`url("${u}")`});
  hero.style.width=cfg.videoFrameWidth+'%';hero.style.height=cfg.videoFrameHeight+'%';hero.style.top=cfg.videoFrameTop+'%';
  hero.style.left=((100-cfg.videoFrameWidth)/2)+'%';const copyArea=elem('div','p74-hero-copy');copyArea.append(elem('span','p74-overline',cfg.heroEyebrow),elem('strong','p74-hero-title',cfg.heroTitle),elem('strong','p74-hero-desc',cfg.heroSubtitle),elem('span','p74-hero-underline'));hero.append(copyArea);const play=elem('button','p74-play');play.type='button';play.setAttribute('aria-label','پخش ویدیوی معرفی');play.append(icon('play'));play.addEventListener('click',()=>showModal(cfg.videoUrl,cfg.videoPoster));const badge=elem('span','p74-video-badge',faNum(cfg.videoDuration));badge.prepend(icon('video'));hero.append(play,badge);stage.append(hero);
 const title=elem('h2','p74-journey-title');title.textContent=cfg.journeyTitle;const sub=elem('p','p74-journey-sub',cfg.journeySubtitle);stage.append(title,sub);
