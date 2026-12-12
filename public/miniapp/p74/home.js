@@ -520,18 +520,43 @@ window.addEventListener('tenx:data',receivePublished);
   // /public/page-lifecycle answered, so two round trips ran one after the other. Starting it
   // here overlaps them; the redirect/engine checks in run() still decide whether to use it.
   const publishedHome = fetch('/public/p74-home-config',{cache:'no-store',credentials:'same-origin'});
+  // MM_P74_HOME_CACHE_FIRST_R1: Home stayed behind the dark overlay until page-lifecycle and then
+  // p74-home-config had both answered. The last published config is kept on the device, Home is
+  // drawn from it at once, and the fresh config replaces it only when it differs.
+  const CACHE_KEY='mm-p74-home-config-v1';
+  let cachedText=null;
+  try{cachedText=localStorage.getItem(CACHE_KEY)}catch(_){}
+  const dropCached=function(){
+    try{localStorage.removeItem(CACHE_KEY)}catch(_){}
+    if(cachedText){document.getElementById('p74-app')?.remove();document.documentElement.classList.remove('p74-enabled');current=null}
+    cachedText=null;
+  };
+  if(cachedText){
+    try{
+      const cached=JSON.parse(cachedText);
+      if(!cached||cached.version!==74)throw Error('stale');
+      canonicalPublishedHome=cached;
+      document.documentElement.classList.add('p74-enabled');
+      render(cached,lastPayload&&typeof lastPayload==='object'?lastPayload:{});
+      diag.status='rendered_from_cache';
+    }catch(_){dropCached()}
+  }
   const run = function(){
     if (window.__MM_PAGE_GATE_REDIRECT__) { diag.status='redirecting'; return; }
     if (window.__MM_PAGE_ENGINE__ && window.__MM_PAGE_ENGINE__ !== 'p74') {
-      diag.status='another_engine_selected'; return;
+      dropCached();diag.status='another_engine_selected'; return;
     }
     diag.status='fetching_published_home';
     publishedHome
       .then(function(res){if(!res.ok)throw Error('HTTP_'+res.status);return res.json()})
       .then(function(data){
         if (!data || data.enabled !== true || !data.config || data.config.version !== 74) {
-          diag.status = 'not_published'; return;
+          dropCached();diag.status = 'not_published'; return;
         }
+        const freshText=JSON.stringify(data.config);
+        if (cachedText===freshText && document.getElementById('p74-app')) { diag.status='rendered'; return; }
+        try{localStorage.setItem(CACHE_KEY,freshText)}catch(_){}
+        cachedText=freshText;
         canonicalPublishedHome=data.config;
         const activePayload=lastPayload&&typeof lastPayload==='object'?lastPayload:{};
         receivePublished({detail:{...activePayload,blocks:[{
