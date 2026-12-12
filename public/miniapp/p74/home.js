@@ -498,13 +498,17 @@ window.addEventListener('tenx:data',receivePublished);
   if (isPreview) return;
   const diag = { status: 'waiting_for_page_gate' };
   window.__MM_P74_ENTRY_DIAG__ = diag;
+  // MM_P74_HOME_PARALLEL_FETCH_R1: the published config used to be requested only after
+  // /public/page-lifecycle answered, so two round trips ran one after the other. Starting it
+  // here overlaps them; the redirect/engine checks in run() still decide whether to use it.
+  const publishedHome = fetch('/public/p74-home-config',{cache:'no-store',credentials:'same-origin'});
   const run = function(){
     if (window.__MM_PAGE_GATE_REDIRECT__) { diag.status='redirecting'; return; }
     if (window.__MM_PAGE_ENGINE__ && window.__MM_PAGE_ENGINE__ !== 'p74') {
       diag.status='another_engine_selected'; return;
     }
     diag.status='fetching_published_home';
-    fetch('/public/p74-home-config',{cache:'no-store',credentials:'same-origin'})
+    publishedHome
       .then(function(res){if(!res.ok)throw Error('HTTP_'+res.status);return res.json()})
       .then(function(data){
         if (!data || data.enabled !== true || !data.config || data.config.version !== 74) {

@@ -303,10 +303,13 @@ html.mm-p74-home-only #mm-p74-startup-error button {
 
   </main>
 
-  <script src="/miniapp/tenx-lesson-renderer.js?v=r13b1"></script>
-<script src="/miniapp/tenx-hybrid3d.js?v=r13d1"></script>
-<script src="/miniapp/tenx-hybrid3d-scenes.js?v=r13d12full50_f34d90522632"></script>
-<script src="/miniapp/tenx-hybrid3d-examples.js?v=r13d7"></script>
+  <!-- MM_P74_HOME_DEFER_3D_R1: these four used to load without defer, so they held the 2000-line
+       script below them until each had downloaded. Nothing in the first render needs them; a lesson
+       checks window.TenxLessonRenderer when it opens. -->
+  <script defer src="/miniapp/tenx-lesson-renderer.js?v=r13b1"></script>
+<script defer src="/miniapp/tenx-hybrid3d.js?v=r13d1"></script>
+<script defer src="/miniapp/tenx-hybrid3d-scenes.js?v=r13d12full50_f34d90522632"></script>
+<script defer src="/miniapp/tenx-hybrid3d-examples.js?v=r13d7"></script>
 <link rel="stylesheet" href="/miniapp/tenx-hybrid3d-premium.css?v=r13d10">
 <script>
   (function () {
@@ -2526,6 +2529,10 @@ var wf = user.eplanetWorkflow || {};
 
 
 <!-- P74_HOME_MATCH_R1 BODY START -->
+<!-- MM_P74_HOME_OBJECT_MODEL_FIRST_R1: home.js used to create this script itself, so it was a
+     third serialized request after page-lifecycle and p74-home-config. Loading it here removes
+     that round trip from the first paint; home.js reuses window.MMTradeObjectModel when present. -->
+<script defer src="/miniapp/p74/object-model.js?v=MMVS_P74_PREVIEW_LIBRARY_R4"></script>
 <script defer src="/miniapp/p74/home.js?v=STEP34_CANONICAL_R3_20261120"></script>
 <!-- P74_HOME_MATCH_R1 BODY END -->
 <script defer src="/miniapp/p74/studio/bridge.js?v=MMTRADE_HOME_STUDIO_OWNER_R5_20261120" data-mmvs-bridge="R3"></script>
