@@ -73,7 +73,7 @@ body{
   border:1px solid rgba(0,242,160,.26);
   border-radius:26px;
   overflow:hidden;
-  background:linear-gradient(135deg,rgba(0,56,38,.85),rgba(1,16,12,.96));
+  background:linear-gradient(180deg,rgba(0,10,7,.18),rgba(1,14,10,.58) 58%,rgba(1,10,7,.94)),url('assets/mountain-forest-backdrop.jpg') center 42%/cover no-repeat,linear-gradient(135deg,rgba(0,56,38,.85),rgba(1,16,12,.96));
 }
 .hero-copy{flex:1;min-width:0;text-align:right}
 .hero-coin{
@@ -84,7 +84,8 @@ body{
   mix-blend-mode:screen;
   filter:drop-shadow(0 0 18px rgba(0,255,157,.45));
 }
-.eplanet-wordmark{font-size:clamp(30px,8vw,44px);line-height:1.1;font-weight:900;letter-spacing:-2px;color:#f4fff9;text-shadow:0 3px 14px #00d58b}
+/* In an RTL document "e" + "Planet" was reordered to "Planete": keep the wordmark LTR. */
+.eplanet-wordmark{direction:ltr;unicode-bidi:isolate;text-align:right;font-size:clamp(30px,8vw,44px);line-height:1.1;font-weight:900;letter-spacing:-2px;color:#f4fff9;text-shadow:0 3px 14px #00d58b}
 .e-mark{display:inline-block;color:#00ef9c;font-size:1.1em;margin-left:-4px;text-shadow:0 0 18px #00ef9c}
 .hero h1{font-size:clamp(20px,5.4vw,26px);line-height:1.5;margin:10px 0 4px;font-weight:900}
 .hero h1 span{color:#fff}
@@ -236,8 +237,8 @@ footer i{height:1px;flex:1;background:linear-gradient(90deg,transparent,#00e99b)
 footer i:last-child{transform:rotate(180deg)}
 footer b{color:#00e99b}
 
-/* Verification dialog. */
-.step-dialog{width:min(92vw,430px);border:1px solid rgba(0,242,160,.6);border-radius:24px;padding:22px 20px 18px;color:#f4fff9;background:linear-gradient(145deg,#0b3024,#03110c 78%);box-shadow:0 0 45px rgba(0,255,160,.18)}
+/* Verification dialog — scrolls inside the viewport, so its head is never off screen. */
+.step-dialog{width:min(92vw,430px);max-height:calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(0,242,160,.6);border-radius:24px;padding:22px 20px 18px;color:#f4fff9;background:linear-gradient(145deg,#0b3024,#03110c 78%);box-shadow:0 0 45px rgba(0,255,160,.18)}
 .step-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}
 .dialog-close{display:flex;justify-content:flex-start;margin:-6px 0 0}
 .dialog-close button{border:0;background:transparent;color:#b9d8ca;font-size:28px;line-height:1;cursor:pointer}
