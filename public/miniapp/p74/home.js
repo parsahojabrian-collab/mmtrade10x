@@ -471,7 +471,6 @@ function mmHomeSource(url,apply){
 }
 function render(raw,payload){
  if(!window.MMTradeObjectModel){pendingRender={raw,payload};ensureObjectModel().then(()=>{const r=pendingRender;pendingRender=null;if(r)render(r.raw,r.payload)}).catch(()=>{console.warn('MMTrade Object Studio unavailable');if(!isPreview)document.documentElement.classList.remove('p74-enabled')});return;}
-window.__MM_P74_RENDER_AT__=window.__MM_P74_RENDER_AT__||Math.round(performance.now());
 const cfg=normalized(raw);if(!cfg.enabled){document.getElementById('p74-app')?.remove();document.documentElement.classList.remove('p74-enabled');return}current=cfg;lastPayload=payload||lastPayload;let root=document.getElementById('p74-app');if(!root){root=elem('div');root.id='p74-app';root.dataset.version=VERSION;document.body.append(root)}root.replaceChildren();const scroll=elem('div','p74-scroll');const stage=elem('main','p74-page');stage.setAttribute('dir','rtl');scroll.append(stage);root.append(scroll);
 const bg=cfg.backgrounds[String(cfg.stepCount)]||`/miniapp/p74/assets/mountain_steps_${cfg.stepCount}.webp`;
 // MM_P74_HOME_LIGHT_FIRST_R1: the published stage background is a studio PNG (the one for four
@@ -599,32 +598,6 @@ setTimeout(()=>{if(current||document.getElementById('p74-app'))return;const init
 /* MMTRADE_PAGE_LIFECYCLE_R10_HOME_GUARD */
 const gatedReady=()=>Promise.resolve(window.__MM_PAGE_GATE_READY__).then(()=>{if(!window.__MM_PAGE_GATE_REDIRECT__&&(isPreview||window.__MM_PAGE_ENGINE__==='p74'))ready()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gatedReady);else gatedReady();
-/* MM_P74_PERF_BEACON_R1: temporary load-time report from the user's own phone. Once per open the
-   page requests /miniapp/_perf?d=...; nginx answers 404 but writes the timings to its access log. */
-(function(){
- if(isPreview||!window.performance||!performance.getEntriesByType)return;
- let sent=false;
- const send=function(why){
-  if(sent)return;sent=true;
-  try{
-   const r=Math.round,n=performance.getEntriesByType('navigation')[0]||{};
-   const res=performance.getEntriesByType('resource');
-   const last=res.slice().sort((a,b)=>b.responseEnd-a.responseEnd).slice(0,12).map(e=>{
-    const p=String(e.name).replace(location.origin,'').split('?')[0].split('/').slice(-2).join('/').slice(-40);
-    return p+':'+r(e.startTime)+'-'+r(e.responseEnd)+':'+(e.transferSize||0);
-   });
-   const tg=window.Telegram&&window.Telegram.WebApp;
-   const d=['v1',why,'proto='+(n.nextHopProtocol||''),'rs='+r(n.responseStart||0),'re='+r(n.responseEnd||0),
-    'di='+r(n.domInteractive||0),'dcl='+r(n.domContentLoadedEventEnd||0),'load='+r(n.loadEventEnd||0),
-    'render='+(window.__MM_P74_RENDER_AT__||-1),'diag='+((window.__MM_P74_ENTRY_DIAG__||{}).status||''),
-    'n='+res.length,'cached='+res.filter(e=>e.transferSize===0).length,
-    'tg='+(tg?(tg.platform||'y')+'/'+(tg.version||''):'no'),'last='+last.join('|')].join(';');
-   new Image().src='/miniapp/_perf?d='+encodeURIComponent(d).slice(0,6000);
-  }catch(_){}
- };
- window.addEventListener('load',()=>setTimeout(()=>send('load'),0),{once:true});
- setTimeout(()=>send('t25'),25000);
-})();
 window.P74StepGeometry={STEP_GEOMETRY,stepPosition,stepWithinStage,stepDrag,stepResize,stepPinch};
 window.P74={version:VERSION,defaults:copy(DEFAULT),autoPositions,renderPreview:obj=>{if(isPreview)render(obj,null)}};
 })();
