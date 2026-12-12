@@ -45,38 +45,20 @@
 
 ## گام ۵ — nginx پشت CDN
 
-در بلوک `server` دامنه این خط‌ها را اضافه کنید تا آی‌پی واقعی کاربر در لاگ و
-محدودیت نرخ درست بماند (لیست رسمی Cloudflare در
-<https://www.cloudflare.com/ips/>):
+فایل آمادهٔ `docs/cloudflare-real-ip.conf` در همین مخزن است. آن را نصب و در بلوک `server`
+دامنه include کنید تا آی‌پی واقعی کاربر در لاگ و محدودیت نرخ درست بماند:
 
-```nginx
-# CLOUDFLARE_REAL_IP_R1
-set_real_ip_from 173.245.48.0/20;
-set_real_ip_from 103.21.244.0/22;
-set_real_ip_from 103.22.200.0/22;
-set_real_ip_from 103.31.4.0/22;
-set_real_ip_from 141.101.64.0/18;
-set_real_ip_from 108.162.192.0/18;
-set_real_ip_from 190.93.240.0/20;
-set_real_ip_from 188.114.96.0/20;
-set_real_ip_from 197.234.240.0/22;
-set_real_ip_from 198.41.128.0/17;
-set_real_ip_from 162.158.0.0/15;
-set_real_ip_from 104.16.0.0/13;
-set_real_ip_from 104.24.0.0/14;
-set_real_ip_from 172.64.0.0/13;
-set_real_ip_from 131.0.72.0/22;
-set_real_ip_from 2400:cb00::/32;
-set_real_ip_from 2606:4700::/32;
-set_real_ip_from 2803:f800::/32;
-set_real_ip_from 2405:b500::/32;
-set_real_ip_from 2405:8100::/32;
-set_real_ip_from 2a06:98c0::/29;
-set_real_ip_from 2c0f:f248::/32;
-real_ip_header CF-Connecting-IP;
+```bash
+sudo mkdir -p /etc/nginx/snippets
+sudo cp /srv/projects/mmtrade/docs/cloudflare-real-ip.conf /etc/nginx/snippets/cloudflare-real-ip.conf
+sudo sed -i '/# CLOUDFLARE_REAL_IP_R1/d' /etc/nginx/sites-available/mmtrade10x
+sudo sed -i '0,/listen \[::\]:443 ssl http2;/s//listen [::]:443 ssl http2;\n    include \/etc\/nginx\/snippets\/cloudflare-real-ip.conf; # CLOUDFLARE_REAL_IP_R1/' /etc/nginx/sites-available/mmtrade10x
+sudo nginx -t && sudo systemctl reload nginx
+grep -n 'cloudflare-real-ip' /etc/nginx/sites-available/mmtrade10x
 ```
 
-بعد `sudo nginx -t && sudo systemctl reload nginx`.
+فهرست رسمی این بازه‌ها در <https://www.cloudflare.com/ips/> است؛ اگر Cloudflare آن را
+عوض کرد، همان فایل snippet را به‌روز کنید.
 
 ## گام ۶ — بررسی
 
